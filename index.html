@@ -193,6 +193,42 @@ button { font-family: inherit; }
 .warn-in { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 2px; background: #f3ddd1; color: #9b3a22; font-size: 10px; font-weight: 800; line-height: 1.55; white-space: nowrap; }
 
 /* ============================================================
+   今日のひとくせ（日替わりの現場条件）と今週の重点目標
+   ============================================================ */
+.quirk {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px;
+  margin-top: 8px; padding: 5px 8px 5px 9px;
+  border-left: 3px solid #cf9414;
+  background: linear-gradient(90deg, rgba(242, 210, 100, .28), rgba(242, 210, 100, 0) 88%);
+  font-size: 11px; line-height: 1.6; font-weight: 700; color: var(--ink-2);
+}
+.quirk-k { font-size: 9.5px; font-weight: 900; letter-spacing: .08em; color: #8a5510; white-space: nowrap; }
+.quirk-name { font-size: 12.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+.quirk-desc { font-weight: 700; color: var(--ink-2); }
+
+.week-goal { margin-top: 9px; padding: 5px 0 5px; border-top: 1px dashed var(--rule); border-bottom: 1px solid var(--rule); }
+.wg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wg-kicker { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; color: var(--red); white-space: nowrap; }
+.wg-day { font-size: 10px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wg-main { display: flex; align-items: baseline; gap: 6px; margin-top: 1px; }
+.wg-emoji { flex: none; font-size: 14px; line-height: 1.3; }
+.wg-title { flex: 1; min-width: 0; font-size: 13px; font-weight: 900; color: var(--ink); line-height: 1.5; }
+.wg-count { flex: none; font-size: 12px; font-weight: 900; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wg-stamp { flex: none; font-size: 11px; font-weight: 900; letter-spacing: .08em; color: #1c5a3e; border: 1.5px solid currentColor; border-radius: 2px; padding: 0 5px; line-height: 1.5; transform: rotate(-3deg); white-space: nowrap; }
+.wg-stamp.ng { color: #9d2c1d; }
+.wg-bar { height: 4px; background: #e2d9c0; margin-top: 4px; overflow: hidden; }
+.wg-bar > i { display: block; height: 100%; background: #3e739f; transition: width .3s ease; }
+.week-goal.cleared .wg-bar > i { background: #3f8a63; }
+.week-goal.failed .wg-bar > i { background: #c9bfa4; }
+.wg-reward { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+
+.week-note { margin: 9px 0 0; padding: 3px 0 3px 10px; border-left: 3px solid #3e739f; font-size: 12px; font-weight: 800; color: var(--ink-2); line-height: 1.65; }
+.week-note.cleared { border-left-color: #cf9414; padding-right: 8px; background: linear-gradient(90deg, rgba(242, 210, 100, .34), rgba(242, 210, 100, 0) 90%); color: #5d3f0a; animation: chainPop .28s ease; }
+.week-note.cleared .wn-reward { display: block; font-size: 11px; font-weight: 800; color: #6b4a10; }
+.week-note.done { border-left-color: #3f8a63; color: #236348; }
+.week-note.failed { border-left-color: var(--red); color: #9d2c1d; }
+
+/* ============================================================
    問いと選択肢（紙片）
    ============================================================ */
 .question { margin-top: 15px; }
@@ -381,6 +417,7 @@ button { font-family: inherit; }
 .goal-score { font-size: 40px; font-weight: 900; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .goal-stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 10px; text-align: left; border-top: 1.5px solid var(--ink); }
 .goal-stats > div { padding: 6px 1px 5px; border-bottom: 1px dashed #c9bfa4; }
+.goal-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .goal-stats span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; }
 .goal-stats b { display: block; font-size: 15.5px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
 .goal-next { font-size: 10px; font-weight: 600; color: var(--ink-soft); margin: 10px 0 0; line-height: 1.6; }
@@ -491,6 +528,8 @@ details.nb-item[open] summary::after { content: '−'; }
   .nb-title { font-size: 18px; }
   .goal-title { font-size: 21px; }
   #sheet { padding-left: 27px; padding-right: 14px; }
+  .wg-title { font-size: 12px; }
+  .quirk-desc { font-size: 10.5px; }
 }
 
 /* ============================================================
@@ -2445,7 +2484,7 @@ details.nb-item[open] summary::after { content: '−'; }
       rank: rk.rank, title: rk.title, comment: rk.comment,
       totalSales: s.totalSales, totalSites: s.totalSites,
       rep: s.rep, stars: starsOf(s.rep), trust: s.trust, money: s.money,
-      accidents: s.accidents, contractsDone: s.contractsDone, days: CFG.goalDays,
+      accidents: s.accidents, contractsDone: s.contractsDone, weeksCleared: s.weeksCleared || 0, days: CFG.goalDays,
       learned: Object.keys(s.learned).length, totalMemos: MEMOS.length,
       ending: STORY ? STORY.endingFor(s) : null
     };
@@ -3651,6 +3690,7 @@ details.nb-item[open] summary::after { content: '−'; }
       if (s.phase === 'evening' && !s.evening) { s.phase = 'day'; s.evening = null; }
       if (E.ensureStory) E.ensureStory(s);   // 物語の項目がない旧セーブも引き継ぐ
       if (s.phase === 'story' && !E.getStory(s)) s.phase = 'day';
+      if (E.ensureWeek) E.ensureWeek(s);     // 週目標の項目がない旧セーブも引き継ぐ
       return s;
     } catch (e) { return null; }
   }
@@ -3846,6 +3886,56 @@ details.nb-item[open] summary::after { content: '−'; }
     return '<div class="c-info"><div class="c-row"><span class="c-k">今夜</span><span class="c-v">夜 ・ <b>会社の決断</b>。今日の成果を、明日につながる力に変えよう。</span></div></div>';
   }
 
+  // ---------- 今日のひとくせ（その日だけの現場条件） ----------
+  function quirkHTML(dec) {
+    if (dec.kind !== 'field' || !E.quirkOf) return '';
+    var q = E.quirkOf(S);
+    if (!q) return '';
+    return '<div class="quirk"><span class="quirk-k">🃏 今日のひとくせ</span>' +
+      '<span class="quirk-name">' + q.emoji + ' ' + q.name + '</span>' +
+      '<span class="quirk-desc">' + q.desc + '</span></div>';
+  }
+
+  // ---------- 今週の重点目標（7日ごとの週目標） ----------
+  function fmtWeekVal(v, unit) {
+    var n = Math.round(v * 10) / 10;
+    var s = (Math.abs(n - Math.round(n)) < 0.05) ? String(Math.round(n)) : n.toFixed(1);
+    return s + (unit || '');
+  }
+  function weekGoalHTML(w) {
+    if (!w) return '';
+    var ratio = w.target > 0 ? Math.max(0, Math.min(1, w.progress / w.target)) : 0;
+    var right;
+    if (w.state === 'cleared') right = '<span class="wg-stamp">達成！</span>';
+    else if (w.state === 'failed') right = '<span class="wg-stamp ng">失敗</span>';
+    else right = '<span class="wg-count">' + fmtWeekVal(w.progress, w.unit) + ' / ' + fmtWeekVal(w.target, w.unit) + '</span>';
+    return '<section class="week-goal' + (w.state === 'cleared' ? ' cleared' : w.state === 'failed' ? ' failed' : '') + '">' +
+      '<div class="wg-head"><span class="wg-kicker">🎯 今週の重点目標</span><span class="wg-day">第' + w.n + '週 ・ ' + w.dayInWeek + '/' + w.weekDays + '日目</span></div>' +
+      '<div class="wg-main"><span class="wg-emoji">' + w.emoji + '</span><span class="wg-title">' + w.title + '</span>' + right + '</div>' +
+      '<div class="wg-bar"><i style="width:' + (w.state === 'cleared' ? 100 : Math.round(ratio * 100)) + '%"></i></div>' +
+      '<div class="wg-reward">達成報酬：' + w.rewardText + '</div>' +
+    '</section>';
+  }
+  function weekNoteHTML(w) {
+    if (!w) return '';
+    if (w.justCleared) {
+      return '<div class="week-note cleared">🎯 週目標を達成！「' + w.title + '」' +
+        '<span class="wn-reward">報酬：' + w.rewardText + '</span></div>';
+    }
+    if (w.state === 'cleared') {
+      return '<div class="week-note done">🎯 週目標「' + w.title + '」は達成済み！' + (w.ended && w.next ? ' 来週は「' + w.next.short + '」に挑戦。' : '') + '</div>';
+    }
+    if (w.state === 'failed') {
+      var msg;
+      if (w.ended && w.next) msg = '🎯 今週の目標「' + w.title + '」は未達成… 来週は「' + w.next.short + '」に挑戦！';
+      else if (w.justFailed) msg = '🎯 週目標「' + w.title + '」は失敗… 来週また挑戦しよう。';
+      else msg = '';
+      return msg ? '<div class="week-note failed">' + msg + '</div>' : '';
+    }
+    if (w.progress <= 0) return '';
+    return '<div class="week-note">🎯 週目標「' + w.title + '」 ' + fmtWeekVal(w.progress, w.unit) + ' / ' + fmtWeekVal(w.target, w.unit) + '</div>';
+  }
+
   // ============================================================
   // 判断（今日の現場・特別な出来事・会社の決断）
   // ============================================================
@@ -3865,7 +3955,7 @@ details.nb-item[open] summary::after { content: '−'; }
   function offerFoot(o) {
     if (o.kind === 'rest') return '休んで元気チャージ（売上なし）';
     var parts = ['信頼 +' + (o.trustGain || 0).toFixed(1)];
-    if (o.domain) parts.push(E.DOMAINS[o.domain].name + 'の経験 +1（Lv' + o.domainLv + '）');
+    if (o.domain) parts.push(E.DOMAINS[o.domain].name + 'の経験 +' + (o.expGain || 1) + '（Lv' + o.domainLv + '）');
     if (o.lost > 0) parts.push('作業班が足りず ' + o.lost + 'か所あふれる');
     return parts.join(' ／ ');
   }
@@ -3905,7 +3995,7 @@ details.nb-item[open] summary::after { content: '−'; }
     if (dec.phase === 'evening') {
       return stateHTML(m) + eveningInfoHTML() + decisionSectionHTML(dec, 'choose-evening') + pageFootHTML();
     }
-    return stateHTML(m) + todayInfoHTML(dec, m) + decisionSectionHTML(dec, 'choose') + pageFootHTML();
+    return stateHTML(m) + todayInfoHTML(dec, m) + quirkHTML(dec) + weekGoalHTML(E.currentWeekInfo(S)) + decisionSectionHTML(dec, 'choose') + pageFootHTML();
   }
 
   // ============================================================
@@ -4075,6 +4165,7 @@ details.nb-item[open] summary::after { content: '−'; }
       html += reportHTML(r);
       if (r.contract) html += contractNoteHTML(r.contract);
       if (r.chain && r.chain.length) html += chainHTML(r.chain);
+      if (r.week) html += weekNoteHTML(r.week);
       if (r.memo) html += lessonHTML(r.memo, '今日の学び');
     }
     if (er) {
@@ -4134,6 +4225,7 @@ details.nb-item[open] summary::after { content: '−'; }
           '<div><span>さいごの信頼</span><b>' + Math.round(g.trust) + '</b></div>' +
           '<div><span>事故の回数</span><b>' + g.accidents + '回</b></div>' +
           '<div><span>契約の完工</span><b>' + g.contractsDone + '件</b></div>' +
+          '<div><span>週目標の達成</span><b>' + (g.weeksCleared || 0) + '回</b></div>' +
           '<div><span>覚えた保線メモ</span><b>' + g.learned + ' / ' + g.totalMemos + '</b></div>' +
         '</div>' +
         '<div class="goal-next">ランクの目安：' + tiers + '</div>' +
@@ -4221,8 +4313,10 @@ details.nb-item[open] summary::after { content: '−'; }
         '<li><span class="num">4</span><div>つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるので、無理は禁物。事故ると売上・安全★・信頼が大きくダウンするよ。</div></li>' +
         '<li><span class="num">5</span><div>日によって、夜に<b>🌙会社の決断</b>がある（契約・新しい工事・設備投資）。これも2〜3この選択肢から選ぶだけ。</div></li>' +
         '<li><span class="num">6</span><div>3日ごとに<b>特別な出来事</b>が起きる。天気は明日の分まで予報でわかる。雨の日は屋外が不利で、🚇トンネル点検は雨に強いよ。</div></li>' +
-        '<li><span class="num">7</span><div>📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまる。いつでも開いて読み返せるよ。</div></li>' +
-        '<li><span class="num">8</span><div><b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
+        '<li><span class="num">7</span><div>ふつうの日は<b>🃏今日のひとくせ</b>（猛暑・急な雨・取材など）がつくことがある。効果は選択肢の数字に反映されるので、いつもとちがう現場の顔を見て選ぼう。</div></li>' +
+        '<li><span class="num">8</span><div>7日ごとに<b>🎯今週の重点目標</b>が出る。達成すると所持金や信頼などのボーナス！ 週ごとにちがう目標に合わせて立ち回ろう。</div></li>' +
+        '<li><span class="num">9</span><div>📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまる。いつでも開いて読み返せるよ。</div></li>' +
+        '<li><span class="num">10</span><div><b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
       '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
