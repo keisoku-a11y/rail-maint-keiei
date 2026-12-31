@@ -270,7 +270,7 @@ button { font-family: inherit; }
 .ochip.risk-mid { background: #fbedd0; color: #8a590e; }
 .ochip.risk-high { background: #fbe0da; color: #a33022; }
 
-.notebook-link { display: flex; justify-content: center; margin-top: 12px; }
+.notebook-link { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; }
 
 /* ============================================================
    結果画面
@@ -2378,7 +2378,10 @@ details.nb-item[open] summary::after { content: '−'; }
   // ============================================================
   function learnedCount() { return S ? Object.keys(S.learned).length : 0; }
   function notebookLinkHTML() {
-    return '<div class="notebook-link"><button type="button" class="btn ghost sm" data-act="notebook">📒 保線手帳（' + learnedCount() + ' / ' + E.MEMOS.length + '）</button></div>';
+    return '<div class="notebook-link">' +
+      '<button type="button" class="btn ghost sm" data-act="notebook">📒 保線手帳（' + learnedCount() + ' / ' + E.MEMOS.length + '）</button>' +
+      '<button type="button" class="btn ghost sm" data-act="open-title">🏠 タイトル</button>' +
+    '</div>';
   }
 
   function skillPill(name, lv) {
@@ -2746,6 +2749,7 @@ details.nb-item[open] summary::after { content: '−'; }
       return;
     }
     if (act === 'title-howto') { showHowto(); return; }
+    if (act === 'open-title') { save(); showTitleScreen(); return; }
     if (act === 'confirm-new') { startNew(); return; }
     if (act === 'close-sheet') { closeSheet(); return; }
     if (act === 'notebook') { showNotebook(); return; }
@@ -2805,7 +2809,19 @@ details.nb-item[open] summary::after { content: '−'; }
     window.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && overlayEl.classList.contains('center') && !overlayEl.classList.contains('hidden')) closeSheet();
     });
-    renderTitle();
+    boot();
+  }
+
+  // 起動時：タイトル画面は出さず、保存データがあれば続きから、なければ新規で開始する
+  function boot() {
+    var sv = loadSave();
+    if (sv) {
+      last = null;
+      S = sv;
+      showGame();
+    } else {
+      startNew();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
