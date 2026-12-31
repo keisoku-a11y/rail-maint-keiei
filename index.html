@@ -967,6 +967,380 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
 .chat-q .msg-narr .chat-col { flex: 1; width: 100%; max-width: 100%; margin-left: 0; }
 .goal-ending { border-radius: 4px 18px 18px 18px; box-shadow: 0 2px 0 rgba(34, 48, 60, .10); }
 
+/* ============================================================
+   表示フォーマット切替・自動送りコントロール
+   ============================================================ */
+.story-auto { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.auto-btn {
+  appearance: none; border: 1px solid #c3ccbf; background: rgba(255, 253, 245, .82); color: #44524b;
+  font-family: inherit; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 12px;
+  cursor: pointer; touch-action: manipulation; line-height: 1.6;
+}
+.auto-btn:active { opacity: .65; }
+
+.title-fmt-btn { width: 100%; min-height: 38px; padding: 5px 8px; font-size: 12px; }
+
+.fmt-list { display: flex; flex-direction: column; gap: 8px; }
+.fmt-item {
+  appearance: none; display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%;
+  background: #fffdf7; border: 1.5px solid #cfd8cf; border-radius: 14px; padding: 10px 12px;
+  font-family: inherit; color: var(--ink); cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(34, 48, 60, .08);
+}
+.fmt-item.on { border-color: var(--chat-h); background: #f1f8ed; box-shadow: 0 0 0 2px rgba(31, 90, 68, .14); }
+.fmt-item:active { transform: translateY(1px); }
+.fmt-emoji { flex: none; font-size: 22px; line-height: 1.2; }
+.fmt-body { flex: 1; min-width: 0; display: block; }
+.fmt-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; font-weight: 900; line-height: 1.4; }
+.fmt-on { font-size: 10px; font-weight: 900; color: #1c5a3e; background: #d9efd0; border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+.fmt-desc { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.65; }
+
+#tabbar .tab { font-size: 10px; }
+
+/* ---- 字幕（ゲーム風）の舞台パーツ（HTMLは novel のときだけ使う） ---- */
+#app[data-fmt="novel"] .vn { display: flex; flex-direction: column; gap: 9px; }
+#app[data-fmt="novel"] .vn-chapter { display: flex; justify-content: center; }
+#app[data-fmt="novel"] .vn-chapter span {
+  font-family: var(--mincho); font-size: 12px; letter-spacing: .14em; color: #ffe6a8;
+  background: rgba(255, 253, 245, .08); border: 1px solid rgba(255, 240, 200, .2); border-radius: 999px; padding: 2px 14px; line-height: 1.7;
+}
+#app[data-fmt="novel"] .vn-hud {
+  background: rgba(11, 22, 20, .64); border: 1px solid rgba(255, 240, 200, .16); border-radius: 12px;
+  padding: 7px 10px 8px; color: #eee3c8;
+}
+#app[data-fmt="novel"] .vn-stat-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 10.5px; font-weight: 700; color: rgba(238, 227, 200, .82); }
+#app[data-fmt="novel"] .vn-stat b { font-size: 14px; font-weight: 900; color: #fff5dc; margin-left: 1px; }
+#app[data-fmt="novel"] .vn-stat b.red { color: #ff9c8a; }
+#app[data-fmt="novel"] .vn-stat b.amber { color: #ffd27a; }
+#app[data-fmt="novel"] .vn-stat b.green { color: #bfeccd; }
+#app[data-fmt="novel"] .vn-stat.vn-lv { font-size: 10px; color: rgba(238, 227, 200, .72); }
+#app[data-fmt="novel"] .vn-wx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255, 240, 200, .14); font-size: 10.5px; font-weight: 700; color: rgba(238, 227, 200, .86); }
+#app[data-fmt="novel"] .vn-wx { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+#app[data-fmt="novel"] .vn-wx .illus { width: 15px; height: 15px; flex: none; }
+#app[data-fmt="novel"] .vn-wx b { color: #fff5dc; font-weight: 900; }
+#app[data-fmt="novel"] .vn-tags { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255, 240, 200, .14); }
+#app[data-fmt="novel"] .vn-tag { display: block; font-size: 10px; font-weight: 700; line-height: 1.55; color: #f1e5c8; white-space: normal; }
+#app[data-fmt="novel"] .vn-tag.q { color: #ffe0a0; }
+#app[data-fmt="novel"] .vn-tag.g { color: #d4efdc; }
+#app[data-fmt="novel"] .vn-q { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+#app[data-fmt="novel"] .vn-stage { display: flex; align-items: flex-end; gap: 12px; padding: 6px 2px 0; }
+#app[data-fmt="novel"] .vn-portrait {
+  flex: none; width: 108px; height: 108px; border-radius: 50%; border: 3px solid #f0d9a0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .4); overflow: hidden; background: #fffdf5;
+}
+#app[data-fmt="novel"] .vn-portrait .illus { width: 100%; height: 100%; display: block; }
+#app[data-fmt="novel"] .vn-nameplate { flex: 1; min-width: 0; }
+#app[data-fmt="novel"] .vn-name.spk-name.chat-who {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin: 0 0 4px;
+  font-size: 14px; font-weight: 900; color: #ffe6a8; line-height: 1.35;
+}
+#app[data-fmt="novel"] .vn-name.chat-who::before { background: #ffd98a; width: 7px; height: 7px; }
+#app[data-fmt="novel"] .vn-name.chat-who small { color: rgba(255, 230, 168, .72); font-size: 10px; }
+#app[data-fmt="novel"] .vn-subtitle.chat-bubble.q-bubble {
+  background: #fbf5e6; border: 1px solid #e2d2aa; border-radius: 6px 18px 18px 18px;
+  padding: 11px 13px 12px; box-shadow: 0 3px 0 rgba(0, 0, 0, .28), 0 8px 18px rgba(0, 0, 0, .28);
+  color: #21303a; max-width: 100%;
+}
+#app[data-fmt="novel"] .vn-subtitle .q-title { margin-top: 4px; font-family: var(--mincho); font-size: 18px; line-height: 1.5; }
+#app[data-fmt="novel"] .vn-subtitle .q-text { font-size: 12.5px; line-height: 1.7; }
+#app[data-fmt="novel"] .vn-subtitle .q-tag { font-size: 10px; }
+#app[data-fmt="novel"] .vn-event-ico {
+  flex: none; width: 80px; height: 80px; border-radius: 50%; background: rgba(255, 253, 245, .12);
+  border: 2px solid rgba(255, 230, 168, .5); display: flex; align-items: center; justify-content: center;
+  font-size: 40px; line-height: 1;
+}
+#app[data-fmt="novel"] .vn-choices { gap: 8px; margin-top: 2px; }
+#app[data-fmt="novel"] .vn-choices .replies-label { color: #ffe6a8; font-family: var(--mincho); font-size: 12px; letter-spacing: .1em; }
+#app[data-fmt="novel"] .vn-choices .opt { background: #fbf6e8; border: 1.5px solid #d8c69a; border-radius: 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, .22); }
+#app[data-fmt="novel"] .vn-choices .opt:active { background: #f3e8cc; }
+#app[data-fmt="novel"] .vn-choices .opt.rest { background: #f1ecdc; }
+
+/* ============================================================
+   フォーマット：台本（脚本風）
+   ============================================================ */
+#app[data-fmt="script"] {
+  background-color: #f7f1e2;
+  background-image: repeating-linear-gradient(180deg, rgba(70, 80, 90, 0) 0 31px, rgba(70, 80, 90, .035) 31px 32px);
+}
+#app[data-fmt="script"] #hud {
+  background: #f7f1e2; color: var(--ink); border-bottom: 3px double var(--ink);
+  box-shadow: none; padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
+}
+#app[data-fmt="script"] .room-avatar { background: var(--ink); }
+#app[data-fmt="script"] .room-title b { color: var(--ink); letter-spacing: .08em; }
+#app[data-fmt="script"] .room-title small { color: var(--ink-soft); }
+#app[data-fmt="script"] .room-mark { color: #8a3a22; border-color: rgba(138, 58, 34, .55); }
+#app[data-fmt="script"] #hud .hud-row { background: rgba(34, 48, 60, .05); border-radius: 0; padding: 3px 0 4px; }
+#app[data-fmt="script"] #hud .hud-pill { padding: 0 10px; }
+#app[data-fmt="script"] #hud .hud-pill.day { padding-left: 0; }
+#app[data-fmt="script"] #hud .hud-pill + .hud-pill { border-left-color: #c9bfa4; }
+#app[data-fmt="script"] #hud .hud-pill .pill-unit { color: var(--ink-soft); }
+#app[data-fmt="script"] #hud .hud-pill b { color: var(--ink); }
+#app[data-fmt="script"] #hud .hud-pill.money b { color: var(--ochre); }
+#app[data-fmt="script"] #hud .hud-pill.star b { color: #236348; }
+#app[data-fmt="script"] #hud .hud-bar { background: #ddd3b8; }
+#app[data-fmt="script"] #hud .hud-bar > i { background: var(--ink); }
+#app[data-fmt="script"] #tabbar { background: #f7f1e2; border-top: 1px solid #c9bfa4; }
+#app[data-fmt="script"] #tabbar .tab { color: #5a3a28; }
+#app[data-fmt="script"] #view { padding: 14px 18px 30px; }
+#app[data-fmt="script"] .chat { gap: 0; }
+#app[data-fmt="script"] .chat-daysep { justify-content: flex-start; margin: 14px 0 4px; }
+#app[data-fmt="script"] .chat-daysep span {
+  flex: 1; display: flex; align-items: center; gap: 10px; background: none; border: none; border-radius: 0; padding: 0;
+  font-family: var(--mincho); font-size: 12.5px; letter-spacing: .14em; color: var(--ink); white-space: nowrap;
+}
+#app[data-fmt="script"] .chat-daysep span::after { content: ''; flex: 1; height: 1px; background: #c9bfa4; }
+#app[data-fmt="script"] .chat-daysep.night span { color: var(--blue-d); background: none; border: none; }
+#app[data-fmt="script"] .story-head.chat-roomhead { background: none; border: none; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 0 0 8px; }
+#app[data-fmt="script"] .story-ch-label { font-size: 15px; }
+#app[data-fmt="script"] .story-chapter { margin: 10px 0 2px; border-left: 5px solid var(--red); border-radius: 2px; background: linear-gradient(90deg, rgba(191, 63, 45, .08), rgba(191, 63, 45, 0) 80%); padding: 10px 12px 11px; }
+#app[data-fmt="script"] .story-chapter-title { font-size: 25px; }
+#app[data-fmt="script"] .chat-sys-card { background: #fffdf5; border: 1px solid #d3c9ae; border-radius: 3px; box-shadow: 2px 2px 0 rgba(34, 48, 60, .06); }
+#app[data-fmt="script"] .state3.chat-sys-card, #app[data-fmt="script"] .c-info.chat-sys-card, #app[data-fmt="script"] .week-goal.chat-sys-card { margin-top: 8px; }
+#app[data-fmt="script"] .quirk.chat-sys-card { border-radius: 3px; }
+/* 台詞：名前を見出しに、本文は台本の一行として */
+#app[data-fmt="script"] .chat-feed { display: block; }
+#app[data-fmt="script"] .story-line.spk { display: block; padding: 9px 0 1px; border: none; background: none; }
+#app[data-fmt="script"] .chat-avatar { display: none; }
+#app[data-fmt="script"] .story-line.spk .chat-col,
+#app[data-fmt="script"] .story-line.spk.msg-out .chat-col,
+#app[data-fmt="script"] .chat-msg .chat-col,
+#app[data-fmt="script"] .msg-out .chat-col,
+#app[data-fmt="script"] .chat-msg.msg-out .chat-col,
+#app[data-fmt="script"] .chat-report-msg .chat-col { display: block; max-width: 100%; margin: 0; align-items: initial; }
+#app[data-fmt="script"] .chat-msg { display: block; padding: 7px 0 1px; margin: 0; background: none; border: none; }
+#app[data-fmt="script"] .chat-who, #app[data-fmt="script"] .spk-name.chat-who {
+  display: flex; align-items: baseline; gap: 6px; margin: 0 0 1px; padding-left: 10px;
+  border-left: 4px solid #b0522c; font-size: 12.5px; font-weight: 900; color: #8a3a22; line-height: 1.5;
+}
+#app[data-fmt="script"] .chat-who::before { display: none; }
+#app[data-fmt="script"] .chat-who small { font-size: 10px; font-weight: 700; color: #7d7564; }
+#app[data-fmt="script"] .who-you .spk-name.chat-who, #app[data-fmt="script"] .msg-out .chat-who { color: #2f4c7a; border-left-color: #2f4c7a; }
+#app[data-fmt="script"] .who-iwata .spk-name.chat-who { color: #5d4a24; border-left-color: #8b6b2e; }
+#app[data-fmt="script"] .who-hinata .spk-name.chat-who { color: #9a4a1f; border-left-color: #d9772b; }
+#app[data-fmt="script"] .who-takano .spk-name.chat-who { color: #7a2f2f; border-left-color: #8e3b3b; }
+#app[data-fmt="script"] .who-misaki .spk-name.chat-who { color: #2f5f86; border-left-color: #3e739f; }
+#app[data-fmt="script"] .who-toki .spk-name.chat-who { color: #3f6a32; border-left-color: #5c8a4a; }
+#app[data-fmt="script"] .spk-text.chat-bubble,
+#app[data-fmt="script"] .msg-out .chat-bubble {
+  display: block; background: none; border: none; border-radius: 0; box-shadow: none;
+  margin: 0; padding: 1px 0 2px 14px; font-family: var(--mincho); font-size: 14.5px; line-height: 1.95;
+  font-weight: 600; color: var(--ink); letter-spacing: .01em; max-width: 100%;
+}
+#app[data-fmt="script"] .chat-line-text { margin: 0; font-size: 12.5px; }
+#app[data-fmt="script"] .story-line.narr.chat-sys {
+  display: block; align-self: auto; max-width: 100%; margin: 7px 0; padding: 4px 2px 4px 12px;
+  border: none; border-left: 2px solid #cfc4a8; border-radius: 0; background: none;
+  font-size: 12.5px; line-height: 1.85; color: #5a5f58; font-weight: 600;
+}
+/* 問い・返事も台本の続きとして */
+#app[data-fmt="script"] .question.chat-q { display: block; margin-top: 6px; }
+#app[data-fmt="script"] .msg-narr .chat-col { max-width: 100%; margin: 0; }
+#app[data-fmt="script"] .q-bubble.chat-bubble, #app[data-fmt="script"] .question.evening .q-bubble {
+  background: #fbf6e8; border: 1px dashed #b9ad8e; border-radius: 3px; padding: 10px 12px 11px; box-shadow: none; margin-top: 3px;
+}
+#app[data-fmt="script"] .q-bubble .q-tag { font-size: 10.5px; }
+#app[data-fmt="script"] .q-bubble .q-title { font-family: var(--mincho); font-size: 18px; margin-top: 4px; }
+#app[data-fmt="script"] .q-bubble .q-text { font-size: 12.5px; }
+#app[data-fmt="script"] .offers.chat-replies { counter-reset: opt; gap: 7px; margin-top: 6px; }
+#app[data-fmt="script"] .replies-label {
+  text-align: left; font-family: var(--mincho); font-size: 12px; letter-spacing: .1em; color: var(--red);
+  border-bottom: 1px solid #c9bfa4; padding-bottom: 3px; margin: 8px 0 0;
+}
+#app[data-fmt="script"] .chat-replies .opt {
+  position: relative; border-radius: 3px; border: 1.5px solid #6b6555; background: #fffdf5;
+  box-shadow: 2px 2px 0 rgba(34, 48, 60, .12); padding: 11px 12px 10px 45px;
+}
+#app[data-fmt="script"] .chat-replies .opt::before {
+  display: flex; counter-increment: opt; content: counter(opt); position: absolute; left: 10px; top: 10px;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fbf4e2;
+  align-items: center; justify-content: center; font-size: 12px; font-weight: 900; line-height: 1;
+}
+#app[data-fmt="script"] .chat-replies .opt.rest { background: #f3efdf; border-style: dashed; }
+#app[data-fmt="script"] .chat-replies .opt.rest::before { background: #3f8a63; }
+#app[data-fmt="script"] .opt-name { font-size: 15px; }
+#app[data-fmt="script"] .chat-report-msg .report { border-radius: 3px; }
+#app[data-fmt="script"] .chat-report-msg .report-title { font-family: var(--mincho); font-size: 19px; }
+#app[data-fmt="script"] .msg-out .chat-bubble.chat-choice-bubble {
+  display: inline-block; background: #eef3fa; border: 1px solid #c2d0e2; border-radius: 3px;
+  padding: 4px 12px; font-family: var(--sans); font-size: 13px; font-weight: 800;
+}
+#app[data-fmt="script"] .story-outcome.chat-outcome { display: block; margin-top: 6px; }
+#app[data-fmt="script"] .story-outcome .msg-out .chat-col { display: block; text-align: left; }
+#app[data-fmt="script"] .story-outcome .outcome-kicker { text-align: left; }
+#app[data-fmt="script"] .story-outcome .outcome-choice.chat-bubble {
+  display: inline-flex; background: #eef3fa; border: 1px solid #c2d0e2; border-radius: 3px;
+  padding: 4px 10px; margin-top: 2px; font-family: var(--sans); font-size: 13.5px; font-weight: 800;
+}
+#app[data-fmt="script"] .story-outcome-card.chat-sys-card { margin-top: 8px; padding: 9px 12px 10px; }
+#app[data-fmt="script"] .story-next-btn.chat-more, #app[data-fmt="script"] .chat-nextbar { border-radius: 4px; min-height: 50px; font-size: 16px; box-shadow: 0 3px 0 var(--chat-h-d); }
+#app[data-fmt="script"] .story-done-btn.chat-nextbar { margin-top: 12px; }
+
+/* ============================================================
+   フォーマット：スレッド（投稿風）
+   ============================================================ */
+#app[data-fmt="thread"] { background-color: #edf0ee; background-image: none; }
+#app[data-fmt="thread"] #hud { background: #fff; color: var(--ink); border-bottom: 1px solid #d8ded9; box-shadow: 0 1px 3px rgba(30, 45, 38, .06); }
+#app[data-fmt="thread"] .room-avatar { background: #2f6b52; }
+#app[data-fmt="thread"] .room-title b { color: var(--ink); }
+#app[data-fmt="thread"] .room-title small { color: var(--ink-soft); }
+#app[data-fmt="thread"] .room-mark { color: #2f6b52; border-color: #a9c4b4; }
+#app[data-fmt="thread"] #hud .hud-row { background: #f1f5f2; }
+#app[data-fmt="thread"] #hud .hud-pill .pill-unit { color: var(--ink-soft); }
+#app[data-fmt="thread"] #hud .hud-pill b { color: var(--ink); }
+#app[data-fmt="thread"] #hud .hud-pill.money b { color: var(--ochre); }
+#app[data-fmt="thread"] #hud .hud-pill.star b { color: #236348; }
+#app[data-fmt="thread"] #hud .hud-pill + .hud-pill { border-left-color: #d8ded9; }
+#app[data-fmt="thread"] #hud .hud-bar { background: #dfe6e1; }
+#app[data-fmt="thread"] #hud .hud-bar > i { background: #2f6b52; }
+#app[data-fmt="thread"] #tabbar { background: #fff; border-top-color: #d8ded9; }
+#app[data-fmt="thread"] #tabbar .tab { color: #2f6b52; }
+#app[data-fmt="thread"] #view { padding: 12px 11px 26px; }
+#app[data-fmt="thread"] .chat { gap: 8px; }
+#app[data-fmt="thread"] .chat-feed { gap: 8px; }
+#app[data-fmt="thread"] .chat-daysep span { background: #dfe7e1; border-color: #d3ddd6; color: #3c5347; }
+#app[data-fmt="thread"] .chat-daysep.night span { background: #e0e6f0; border-color: #ccd5e4; color: #2f4c7a; }
+#app[data-fmt="thread"] .story-line.narr.chat-sys { display: block; align-self: stretch; max-width: 100%; background: #e4e9e5; border: none; border-radius: 10px; padding: 8px 12px; color: #43504a; font-size: 12px; }
+#app[data-fmt="thread"] .chat-msg,
+#app[data-fmt="thread"] .story-line.spk { display: flex; align-items: flex-start; gap: 9px; background: #fff; border: 1px solid #dce2dd; border-radius: 12px; padding: 10px 11px; margin: 0; }
+#app[data-fmt="thread"] .story-line.spk.msg-out,
+#app[data-fmt="thread"] .chat-msg.msg-out { background: #f5fbf6; border-color: #c4dfcd; }
+#app[data-fmt="thread"] .chat-avatar { width: 38px; height: 38px; border: none; box-shadow: none; }
+#app[data-fmt="thread"] .story-line.spk.msg-out .chat-col,
+#app[data-fmt="thread"] .msg-out .chat-col { align-items: flex-start; margin-left: 0; max-width: calc(100% - 47px); }
+#app[data-fmt="thread"] .chat-msg.msg-out .chat-col { flex: 1; }
+#app[data-fmt="thread"] .msg-in .chat-col { max-width: calc(100% - 47px); }
+#app[data-fmt="thread"] .chat-who { color: #2c3e35; font-size: 11.5px; margin-bottom: 1px; }
+#app[data-fmt="thread"] .chat-who small { color: #8a917f; }
+#app[data-fmt="thread"] .chat-bubble,
+#app[data-fmt="thread"] .msg-out .chat-bubble,
+#app[data-fmt="thread"] .spk-text.chat-bubble {
+  display: block; background: none; border: none; border-radius: 0; box-shadow: none; padding: 0; margin: 0;
+  font-size: 13.5px; line-height: 1.8; font-weight: 600; color: var(--ink); max-width: 100%;
+}
+#app[data-fmt="thread"] .question.chat-q { display: flex; flex-direction: column; gap: 8px; margin-top: 0; }
+#app[data-fmt="thread"] .chat-q-msg { display: flex; }
+#app[data-fmt="thread"] .q-bubble.chat-bubble, #app[data-fmt="thread"] .question.evening .q-bubble { background: #f7faf8; border: 1px solid #d3e2d8; border-radius: 10px; padding: 9px 11px 10px; }
+#app[data-fmt="thread"] .msg-narr .chat-col { max-width: 100%; margin-left: 0; flex: 1; }
+#app[data-fmt="thread"] .msg-narr .q-bubble.chat-bubble { background: none; border: none; padding: 0; border-radius: 0; }
+#app[data-fmt="thread"] .q-bubble .q-title { font-size: 16.5px; }
+#app[data-fmt="thread"] .replies-label { text-align: left; margin: 2px 2px -2px; color: #3c5347; font-size: 10.5px; }
+#app[data-fmt="thread"] .chat-replies .opt { border-radius: 12px; border: 1.5px solid #c3d2c8; background: #fff; box-shadow: 0 1px 0 rgba(34, 48, 60, .08); }
+#app[data-fmt="thread"] .chat-replies .opt:active { background: #f1f8f3; }
+#app[data-fmt="thread"] .chat-replies .opt.rest { background: #f5f7f3; }
+#app[data-fmt="thread"] .chat-sys-card { background: #fff; border: 1px solid #dce2dd; border-radius: 12px; box-shadow: none; }
+#app[data-fmt="thread"] .quirk.chat-sys-card { background: #fffaeb; border-color: #eadfb8; }
+#app[data-fmt="thread"] .chat-report-msg { display: flex; }
+#app[data-fmt="thread"] .chat-report-msg .report { background: none; border: none; border-radius: 0; box-shadow: none; padding: 0; }
+#app[data-fmt="thread"] .chat-report-msg .report-title { font-size: 17px; }
+#app[data-fmt="thread"] .story-outcome.chat-outcome { display: flex; flex-direction: column; gap: 8px; }
+#app[data-fmt="thread"] .story-outcome .msg-out .chat-col { align-items: flex-start; }
+#app[data-fmt="thread"] .story-outcome .outcome-kicker { text-align: left; }
+#app[data-fmt="thread"] .story-outcome .outcome-choice.chat-bubble,
+#app[data-fmt="thread"] .chat-choice-bubble { display: inline-block; background: #eaf5ec; border: 1px solid #c4dfcd; border-radius: 10px; padding: 5px 11px; color: #23372b; font-weight: 800; width: auto; }
+
+/* ============================================================
+   フォーマット：字幕（ゲーム風）
+   ============================================================ */
+#app[data-fmt="novel"] {
+  background-color: #10201d;
+  background-image: radial-gradient(125% 75% at 50% 0%, #2e5048 0%, #182d29 52%, #0e1b19 100%);
+}
+#app[data-fmt="novel"] #hud { background: rgba(8, 17, 15, .78); border-bottom: 1px solid rgba(255, 220, 150, .22); box-shadow: none; color: #f3ead2; }
+#app[data-fmt="novel"] .room-avatar { background: #f3ead2; }
+#app[data-fmt="novel"] .room-title b { color: #fbf1d8; }
+#app[data-fmt="novel"] .room-title small { color: rgba(251, 241, 216, .62); }
+#app[data-fmt="novel"] .room-mark { color: #ffd98a; border-color: rgba(255, 217, 138, .5); }
+#app[data-fmt="novel"] #hud .hud-row { background: rgba(255, 253, 245, .08); }
+#app[data-fmt="novel"] #hud .hud-pill .pill-unit { color: rgba(251, 241, 216, .62); }
+#app[data-fmt="novel"] #hud .hud-pill b { color: #fdf3da; }
+#app[data-fmt="novel"] #hud .hud-pill.money b { color: #ffd98a; }
+#app[data-fmt="novel"] #hud .hud-pill.star b { color: #bfeccd; }
+#app[data-fmt="novel"] #hud .hud-pill + .hud-pill { border-left-color: rgba(251, 241, 216, .22); }
+#app[data-fmt="novel"] #hud .hud-bar { background: rgba(251, 241, 216, .18); }
+#app[data-fmt="novel"] #hud .hud-bar > i { background: #ffd98a; }
+#app[data-fmt="novel"] #tabbar { background: #0f1c1a; border-top-color: rgba(255, 220, 150, .16); }
+#app[data-fmt="novel"] #tabbar .tab { color: #ecdcb8; }
+#app[data-fmt="novel"] #tabbar .tab-lbl small { color: rgba(236, 220, 184, .6); }
+#app[data-fmt="novel"] #view { padding: 12px 13px 26px; }
+#app[data-fmt="novel"] .chat-daysep span { background: rgba(255, 253, 245, .13); border-color: rgba(255, 240, 200, .22); color: #f3e7c8; }
+#app[data-fmt="novel"] .chat-daysep.night span { background: rgba(140, 170, 230, .16); border-color: rgba(160, 185, 235, .3); color: #dbe6fb; }
+#app[data-fmt="novel"] .chat-who { color: #ffe6a8; }
+#app[data-fmt="novel"] .chat-who small { color: rgba(255, 230, 168, .7); }
+#app[data-fmt="novel"] .chat-story .story-head.chat-roomhead { background: rgba(255, 253, 245, .09); border: 1px solid rgba(255, 240, 200, .2); border-radius: 12px; padding: 8px 12px; }
+#app[data-fmt="novel"] .chat-story .story-ch-label { color: #f7e9c4; }
+#app[data-fmt="novel"] .chat-story .story-ch-no { color: rgba(247, 233, 196, .72); }
+#app[data-fmt="novel"] .chat-story .story-day { background: #ffd98a; color: #20302a; }
+#app[data-fmt="novel"] .chat-story .story-place { color: rgba(247, 233, 196, .85); }
+#app[data-fmt="novel"] .chat-story .story-chapter { background: rgba(255, 253, 245, .08); border-left: 4px solid #ffd98a; border-radius: 4px 14px 14px 4px; }
+#app[data-fmt="novel"] .chat-story .story-chapter-kicker { color: #ffd98a; }
+#app[data-fmt="novel"] .chat-story .story-chapter-title { color: #fff8e6; }
+#app[data-fmt="novel"] .chat-story .story-chapter-sub { color: rgba(255, 248, 230, .82); }
+#app[data-fmt="novel"] .chat-story .story-log { display: flex; flex-direction: column; justify-content: center; min-height: 250px; gap: 0; }
+#app[data-fmt="novel"] .chat-story .story-log .story-line { display: none; }
+#app[data-fmt="novel"] .chat-story .story-log .story-line.new { display: flex; }
+#app[data-fmt="novel"] .chat-story .story-log .story-line.narr.new { display: block; }
+#app[data-fmt="novel"] .chat-story .story-line.spk.new { gap: 12px; align-items: flex-start; }
+#app[data-fmt="novel"] .chat-story .story-line.spk.new .chat-col { flex: 1; max-width: calc(100% - 100px); align-items: flex-start; }
+#app[data-fmt="novel"] .chat-story .chat-avatar { width: 86px; height: 86px; border-width: 3px; border-color: #f0d9a0; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+#app[data-fmt="novel"] .chat-story .story-line.spk.msg-out.new .chat-col { max-width: 100%; flex: none; width: 100%; }
+#app[data-fmt="novel"] .chat-story .spk-name.chat-who { font-size: 14px; color: #ffe6a8; margin-bottom: 5px; }
+#app[data-fmt="novel"] .chat-story .spk-text.chat-bubble,
+#app[data-fmt="novel"] .chat-story .msg-out .chat-bubble {
+  background: #fbf5e6; border: 1px solid #e2d2aa; border-radius: 6px 18px 18px 18px;
+  color: #21303a; font-size: 16px; line-height: 1.85; font-weight: 700; padding: 13px 15px 14px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .28), 0 8px 18px rgba(0, 0, 0, .28);
+  font-family: var(--mincho); letter-spacing: .01em;
+}
+#app[data-fmt="novel"] .chat-story .story-line.spk.msg-out .chat-bubble { background: #cdeab9; border-color: #8cc178; border-radius: 18px 6px 18px 18px; }
+#app[data-fmt="novel"] .chat-story .story-line.narr.new {
+  align-self: stretch; max-width: 100%; background: rgba(255, 253, 245, .10); border: 1px solid rgba(255, 240, 200, .18);
+  border-left: 1px solid rgba(255, 240, 200, .18); border-radius: 14px; padding: 16px 16px; color: #f3ead4;
+  font-size: 15px; line-height: 1.9; font-weight: 600; text-align: center;
+}
+#app[data-fmt="novel"] .chat-story .story-line.narr.new p { margin: 0; }
+#app[data-fmt="novel"] .chat-story .story-next-btn.chat-more { background: #f3d68a; border-color: #f3d68a; color: #1e3129; box-shadow: 0 3px 0 #a8853f, 0 6px 12px rgba(0, 0, 0, .3); }
+#app[data-fmt="novel"] .chat-story .story-auto .auto-btn { background: rgba(255, 253, 245, .10); border-color: rgba(255, 240, 200, .28); color: #efe3c6; }
+#app[data-fmt="novel"] .chat-story .outcome-kicker { color: #ffe6a8; }
+#app[data-fmt="novel"] .chat-story .story-outcome .outcome-choice.chat-bubble {
+  font-family: var(--sans); font-size: 14px; font-weight: 800; padding: 9px 13px;
+  border-radius: 18px 6px 18px 18px; background: #cdeab9; border-color: #8cc178;
+}
+#app[data-fmt="novel"] .chat-story .story-outcome-card.chat-sys-card { background: #fbf5e6; border-color: #e2d2aa; }
+
+/* ============================================================
+   フォーマット：ボード＋トーク
+   ============================================================ */
+#app[data-fmt="panel"] {
+  background-color: #e7ebef;
+  background-image: linear-gradient(180deg, #dfe6ec 0, #e9edf1 180px, #e7ebef 100%);
+}
+#app[data-fmt="panel"] #hud { background: #23405c; }
+#app[data-fmt="panel"] #hud .hud-bar > i { background: #ffd98a; }
+#app[data-fmt="panel"] #tabbar { background: #f7f9fb; border-top-color: #cfd8e2; }
+#app[data-fmt="panel"] #tabbar .tab { color: #23405c; }
+#app[data-fmt="panel"] .chat-sys-card { background: #f6f8fa; border-color: #d3dde8; }
+#app[data-fmt="panel"] .board-wrap .chat-sys-card { background: #fff; }
+.board-wrap { margin-bottom: 12px; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2px 2px 7px; }
+.board-title { font-size: 12.5px; font-weight: 900; letter-spacing: .04em; color: var(--ink); }
+.board-sub { font-size: 10px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.board-wrap .chat-sys-card { background: #fff; border: 1px solid #d3dde8; border-radius: 12px; margin-top: 8px; box-shadow: 0 1px 0 rgba(34, 48, 60, .05); }
+.board-head + .chat-sys-card { margin-top: 0; }
+.chat-panel-talk { margin-top: 2px; }
+.chat-panel-talk .question.chat-q { margin-top: 0; }
+
+@media (max-width: 340px) {
+  #tabbar .tab { font-size: 9.5px; }
+  .tab-ico { font-size: 16px; }
+  #app[data-fmt="novel"] .vn-portrait { width: 88px; height: 88px; }
+  #app[data-fmt="novel"] .chat-story .chat-avatar { width: 70px; height: 70px; }
+  #app[data-fmt="novel"] .chat-story .story-line.spk.new .chat-col { max-width: calc(100% - 84px); }
+  #app[data-fmt="novel"] .vn-event-ico { width: 64px; height: 64px; font-size: 32px; }
+  #app[data-fmt="novel"] .chat-story .spk-text.chat-bubble { font-size: 15px; padding: 11px 13px 12px; }
+  #app[data-fmt="script"] #view { padding: 12px 14px 28px; }
+}
+
 </style>
 </head>
 <body>
@@ -3999,6 +4373,17 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
   var I = window.ILLUS;
   var SAVE_KEY = 'rail-maint-keiei-v3';
   var OLD_KEYS = ['rail-maint-keiei-v2', 'rail-maint-keiei-v1'];
+  var FMT_KEY = 'rail-maint-keiei-fmt';
+
+  // ---------- 表示フォーマット（会話の見せ方） ----------
+  var FORMATS = [
+    { id: 'chat',   emoji: '💬', name: 'トーク（LINE風）',   desc: '吹き出しが左右に並ぶチャット。返事も吹き出しの下に並びます。' },
+    { id: 'script', emoji: '📖', name: '台本（脚本風）',     desc: '話し手の名前と台詞が、1本の台本のように並びます。朝のトークはぜんぶまとめて表示。返事も番号つきの台詞として続きます。' },
+    { id: 'novel',  emoji: '🎬', name: '字幕（ゲーム風）',   desc: '顔アップと大きな字幕で1行ずつ進む、ゲームの会話シーン風。自動送り。返事も字幕の下に選択肢として出ます。' },
+    { id: 'thread', emoji: '🧵', name: 'スレッド（投稿風）', desc: '顔アイコンつきの投稿が上から並ぶ、掲示板・SNS風。岩田さんの問いかけに返信する形で選びます。' },
+    { id: 'panel',  emoji: '🗂', name: 'ボード＋トーク',     desc: '会社の状態や天気は上のボードにまとめ、下は会話だけ。会話はLINE風の吹き出しのままです。' }
+  ];
+  var FMT = 'chat';
 
   function $(sel) { return document.querySelector(sel); }
   var viewEl, hudEl, tabEl, overlayEl, sheetEl, titleEl, toastEl;
@@ -4009,8 +4394,60 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
   var toastTimer = null;
   var storyIdx = 1;        // 物語でいま何行目まで開いたか（保存はしない）
   var storyDayShown = null; // どの日の物語を開いているか
+  var autoTimer = null;     // 朝のトークの自動送りタイマー
+  var autoPaused = false;   // 自動送りを止めているか
 
   function fmt(n) { return E.fmtMoney(n); }
+
+  // ---------- 表示フォーマットの読み書き ----------
+  function isFmtId(id) {
+    for (var i = 0; i < FORMATS.length; i++) if (FORMATS[i].id === id) return true;
+    return false;
+  }
+  function fmtDef(id) {
+    for (var i = 0; i < FORMATS.length; i++) if (FORMATS[i].id === id) return FORMATS[i];
+    return FORMATS[0];
+  }
+  function loadFmt() {
+    try {
+      var f = localStorage.getItem(FMT_KEY);
+      if (f && isFmtId(f)) return f;
+    } catch (e) {}
+    return 'chat';
+  }
+  function saveFmt(f) {
+    try { localStorage.setItem(FMT_KEY, f); } catch (e) {}
+  }
+  function applyFmt() {
+    var app = document.getElementById('app');
+    if (app) app.setAttribute('data-fmt', FMT);
+  }
+
+  // ---------- 朝のトークの自動送り ----------
+  function clearAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+  function autoDelayFor(line) {
+    var len = (line && line.text) ? String(line.text).length : 20;
+    return Math.max(1500, 1100 + len * 75);   // 読む時間をとる（長い台詞ほどゆっくり）
+  }
+  function scheduleAuto(sc) {
+    clearAuto();
+    if (!sc || FMT === 'script') return;
+    if (!S || S.phase !== 'story' || last || autoPaused) return;
+    if (storyIdx >= sc.lines.length) return;
+    var line = sc.lines[storyIdx - 1];
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      if (!S || S.phase !== 'story' || last || autoPaused) return;
+      var cur = E.getStory(S);
+      if (!cur) return;
+      if (storyIdx < cur.lines.length) {
+        storyIdx += 1;
+        render(false);
+      }
+    }, autoDelayFor(line));
+  }
 
   // ---------- セーブ・ロード ----------
   function save() {
@@ -4057,6 +4494,7 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
 
   // ---------- ボトムシート ----------
   function openSheet(html, center) {
+    clearAuto();   // シートを開いている間は自動送りを止める
     sheetSeq++;
     sheetEl.innerHTML = html;
     overlayEl.classList.toggle('center', !!center);
@@ -4073,6 +4511,10 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
       if (seq !== sheetSeq) return;
       overlayEl.classList.add('hidden');
       sheetEl.innerHTML = '';
+      if (S && (!last && S.phase === 'story')) {
+        var sc = E.getStory(S);
+        if (sc) scheduleAuto(sc);
+      }
     }, 230);
   }
 
@@ -4096,10 +4538,12 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
       '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>' +
       '<button class="btn ghost" data-act="open-cast">👥 登場人物</button>' +
     '</div>';
+    html += '<button class="btn ghost title-fmt-btn" data-act="open-formats">🎨 表示フォーマット：' + fmtDef(FMT).emoji + ' ' + fmtDef(FMT).name + '</button>';
     btns.innerHTML = html;
   }
 
   function showTitleScreen() {
+    clearAuto();
     last = null;
     S = null;
     titleEl.classList.remove('hidden');
@@ -4148,6 +4592,7 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
     tabEl.innerHTML =
       '<button type="button" class="link-btn tab" data-act="notebook"><span class="tab-ico">📒</span><span class="tab-lbl">保線手帳<small>' + learnedCount() + ' / ' + E.MEMOS.length + '</small></span></button>' +
       '<button type="button" class="link-btn tab" data-act="open-cast"><span class="tab-ico">👥</span><span class="tab-lbl">人物名鑑</span></button>' +
+      '<button type="button" class="link-btn tab" data-act="open-formats"><span class="tab-ico">🎨</span><span class="tab-lbl">フォーマット</span></button>' +
       '<button type="button" class="link-btn tab" data-act="open-title"><span class="tab-ico">🏠</span><span class="tab-lbl">タイトル</span></button>';
   }
 
@@ -4192,15 +4637,27 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
 
   function render(keepScroll) {
     var st = viewEl.scrollTop;
+    clearAuto();
     renderHUD();
     renderTabbar();
     var sc = (!last && S.phase === 'story') ? E.getStory(S) : null;
     if (sc) {
       // 同じ日の物語を開き直したときは続きから。選択ずみで再開したときは結果まで開いておく
-      if (storyDayShown !== S.day) { storyDayShown = S.day; storyIdx = sc.picked ? sc.lines.length : 1; }
+      if (storyDayShown !== S.day) {
+        storyDayShown = S.day;
+        storyIdx = sc.picked ? sc.lines.length : 1;
+        autoPaused = false;
+      }
+      // 台本フォーマットは、その日のトークをぜんぶまとめて表示する
+      if (FMT === 'script') storyIdx = sc.lines.length;
       if (storyIdx > sc.lines.length) storyIdx = sc.lines.length;
       viewEl.innerHTML = viewStory(sc);
-      viewEl.scrollTop = viewEl.scrollHeight;   // いちばん新しい台詞まで送る
+      // 台本は最初から、字幕は選択が出たときは最後の台詞から読めるように上へ。
+      // 1行目も章見出しから読めるように上へ。それ以外は、いちばん新しい台詞まで送る。
+      var atChoiceTop = (FMT === 'novel' && !sc.picked && sc.choice && storyIdx >= sc.lines.length);
+      var atFirstLine = (!sc.picked && storyIdx <= 1);
+      viewEl.scrollTop = (FMT === 'script' || atChoiceTop || atFirstLine) ? 0 : viewEl.scrollHeight;
+      scheduleAuto(sc);
       return;
     }
     viewEl.innerHTML = last ? viewResult() : viewDecision();
@@ -4403,9 +4860,102 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
     '</section>';
   }
 
+  // ---------- 字幕（ゲーム風）フォーマット用の「舞台」 ----------
+  function vnHudHTML(dec, m) {
+    var trust = Math.round(S.trust), fatigue = Math.round(S.fatigue);
+    var lv = m.levels;
+    var lvTxt = '軌道Lv' + lv.track + ' ・ 構造物Lv' + lv.structure + ' ・ 安全管理Lv' + lv.safety + (S.cert ? ' ・ 🎓軌道整備士' : '');
+    var w = m.weather, wn = m.weatherNext;
+    var fTone = fatigue >= 70 ? 'red' : fatigue >= 50 ? 'amber' : 'green';
+    var html = '<div class="vn-hud">' +
+      '<div class="vn-stat-row">' +
+        '<span class="vn-stat">信頼 <b>' + trust + '</b></span>' +
+        '<span class="vn-stat">つかれ <b class="' + fTone + '">' + fatigue + '%</b></span>' +
+        '<span class="vn-stat vn-lv">' + lvTxt + '</span>' +
+      '</div>' +
+      '<div class="vn-wx-row">' +
+        '<span class="vn-wx">' + I.weather(w.key, '') + '今日 <b>' + w.label + '</b></span>' +
+        '<span class="vn-wx">' + I.weather(wn.key, '') + '明日 <b>' + wn.label + '</b></span>' +
+        (dec.phase === 'evening' ? '' : (dec.kind === 'event' ? '<span class="vn-wx">特別な出来事の日</span>'
+          : '<span class="vn-wx">現場 約<b>' + dec.brief.demand + 'か所</b>（班' + dec.brief.capacity + 'か所まで）' + (dec.brief.full ? ' ⚠' : '') + '</span>')) +
+      '</div>';
+    var extras = [];
+    if (dec.kind === 'field' && E.quirkOf) {
+      var q = E.quirkOf(S);
+      if (q) extras.push('<span class="vn-tag q">🃏 ' + q.emoji + ' ' + q.name + '：' + q.desc + '</span>');
+    }
+    if (dec.phase !== 'evening') {
+      var wk = E.currentWeekInfo(S);
+      if (wk) extras.push('<span class="vn-tag g">🎯 ' + wk.emoji + ' ' + wk.title + '（' + fmtWeekVal(wk.progress, wk.unit) + ' / ' + fmtWeekVal(wk.target, wk.unit) + '）</span>');
+    }
+    if (extras.length) html += '<div class="vn-tags">' + extras.join('') + '</div>';
+    return html + '</div>';
+  }
+
+  function vnQuestionHTML(dec, act) {
+    var isEvening = dec.phase === 'evening';
+    var ico = isEvening ? '🌙' : (dec.kind === 'event' ? '📌' : '📋');
+    var tagText = isEvening ? '会社の決断' : (dec.kind === 'event' ? '特別な出来事' : '本日の判断');
+    var head = '<div class="q-head"><span class="q-tag">' + ico + ' ' + tagText + '</span><span class="q-day">' + dec.options.length + '択から選ぶ</span></div>' +
+      '<h2 class="q-title">' + dec.title + '</h2>' +
+      '<p class="q-text">' + dec.text + '</p>';
+    var stage;
+    if (dec.kind === 'event') {
+      stage = '<div class="vn-stage vn-stage-event">' +
+        '<div class="vn-event-ico">' + (dec.emoji || '📌') + '</div>' +
+        '<div class="vn-nameplate"><div class="vn-subtitle chat-bubble q-bubble">' + head + '</div></div>' +
+      '</div>';
+    } else {
+      var sp = spkOf('iwata');
+      stage = '<div class="vn-stage who-iwata">' +
+        '<div class="vn-portrait spk-face chat-avatar">' + faceHTML('iwata') + '</div>' +
+        '<div class="vn-nameplate">' +
+          '<div class="vn-name spk-name chat-who">' + sp.name + '<small>' + sp.role + '</small></div>' +
+          '<div class="vn-subtitle chat-bubble q-bubble">' + head + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<section class="question' + (isEvening ? ' evening' : '') + ' chat-q vn-q">' + stage +
+      '<div class="offers chat-replies vn-choices">' +
+        '<div class="replies-label">▼ あなたの返事をえらぶ</div>' +
+        dec.options.map(function (o) { return optionButtonHTML(o, act); }).join('') +
+      '</div>' +
+    '</section>';
+  }
+
+  function boardWrapHTML(title, sub, inner) {
+    return '<section class="board-wrap">' +
+      '<div class="board-head"><span class="board-title">' + title + '</span><span class="board-sub">' + sub + '</span></div>' +
+      inner +
+    '</section>';
+  }
+
   function viewDecision() {
     var dec = E.getDecision(S);
     var m = E.calc(S);
+    // 字幕（ゲーム風）：1画面の会話シーンとして出す（状況は上の小さなHUDへ）
+    if (FMT === 'novel') {
+      return '<div class="vn vn-day' + (dec.phase === 'evening' ? ' vn-evening' : '') + '">' +
+        '<div class="vn-chapter"><span>' + (dec.phase === 'evening' ? '🌙 夜 ・ 会社の決断' : 'DAY ' + S.day + ' ・ 昼 ・ ' + m.weather.label) + '</span></div>' +
+        vnHudHTML(dec, m) +
+        vnQuestionHTML(dec, dec.phase === 'evening' ? 'choose-evening' : 'choose') +
+      '</div>';
+    }
+    // ボード＋トーク：会社の状態や天気は上のボードに分け、下は会話だけにする
+    if (FMT === 'panel') {
+      if (dec.phase === 'evening') {
+        return boardWrapHTML('🌙 夜のボード', 'DAY ' + S.day, stateHTML(m) + eveningInfoHTML()) +
+          '<div class="chat chat-day chat-day-evening chat-panel-talk">' +
+            chatDaySepHTML('🌙 夜 ・ 会社の決断', true) +
+            decisionSectionHTML(dec, 'choose-evening') +
+          '</div>';
+      }
+      return boardWrapHTML('📊 今日のボード', 'DAY ' + S.day + ' ・ ' + m.weather.label, stateHTML(m) + todayInfoHTML(dec, m) + quirkHTML(dec) + weekGoalHTML(E.currentWeekInfo(S))) +
+        '<div class="chat chat-day chat-panel-talk">' +
+          chatDaySepHTML('DAY ' + S.day + ' ・ 昼 ・ ' + m.weather.label) +
+          decisionSectionHTML(dec, 'choose') +
+        '</div>';
+    }
     if (dec.phase === 'evening') {
       return '<div class="chat chat-day chat-day-evening">' +
         chatDaySepHTML('🌙 夜 ・ 会社の決断', true) +
@@ -4446,7 +4996,8 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
 
   function viewStory(sc) {
     var lines = sc.lines;
-    var shown = Math.max(1, Math.min(storyIdx, lines.length));
+    var shown = FMT === 'script' ? lines.length : Math.max(1, Math.min(storyIdx, lines.length));
+    if (FMT === 'script') storyIdx = lines.length;
     var allShown = shown >= lines.length;
     var html = '<section class="story chat chat-story" data-chapter="' + sc.chapter + '">';
     html += '<header class="story-head chat-roomhead">' +
@@ -4467,7 +5018,13 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
 
     if (!allShown) {
       html += '<button type="button" class="btn big story-next-btn chat-more" data-act="story-next">' +
-        '<span>▼ つづきを読む</span><span class="big-sub">タップで次のメッセージへ（' + shown + ' / ' + lines.length + '）</span></button>';
+        '<span>▼ つづきを読む</span><span class="big-sub">' + (autoPaused ? '自動送りは止まっています（タップで次へ）' : '自動で次へ進みます（' + shown + ' / ' + lines.length + '）') + '</span></button>';
+      if (FMT !== 'script') {
+        html += '<div class="story-auto">' +
+          '<button type="button" class="auto-btn" data-act="auto-toggle">' + (autoPaused ? '▶ 自動送りを再開' : '⏸ 自動送りを止める') + '</button>' +
+          '<button type="button" class="auto-btn" data-act="story-skip">⏭ この場面をぜんぶ表示</button>' +
+        '</div>';
+      }
     } else if (sc.picked) {
       html += storyOutcomeHTML(sc.picked);
       html += '<button type="button" class="btn big story-done-btn chat-nextbar" data-act="story-done">' +
@@ -4483,6 +5040,22 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
   }
 
   function storyChoiceHTML(choice) {
+    if (FMT === 'novel') {
+      return '<section class="question story-choice chat-q q-story vn-q">' +
+        '<div class="vn-stage vn-stage-event">' +
+          '<div class="vn-event-ico">📖</div>' +
+          '<div class="vn-nameplate"><div class="vn-subtitle chat-bubble q-bubble">' +
+            '<div class="q-head"><span class="q-tag">📖 物語の選択</span><span class="q-day">' + choice.options.length + '択から選ぶ</span></div>' +
+            '<h2 class="q-title">' + choice.title + '</h2>' +
+            '<p class="q-text">' + choice.text + '</p>' +
+          '</div></div>' +
+        '</div>' +
+        '<div class="offers chat-replies vn-choices">' +
+          '<div class="replies-label">▼ あなたの返事をえらぶ</div>' +
+          choice.options.map(function (o) { return optionButtonHTML(o, 'story-choice'); }).join('') +
+        '</div>' +
+      '</section>';
+    }
     return '<section class="question story-choice chat-q q-story">' +
       '<div class="chat-msg msg-in msg-narr">' +
         '<div class="chat-col">' +
@@ -4784,7 +5357,7 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
       return '<div class="howto-rank"><span class="rl ' + r.rank + '">' + r.rank + '</span><span class="rt">' + r.title + '</span><span class="rm">' + minTxt + '</span></div>';
     }).join('');
     var steps = [
-      ['hinata', '毎日の朝は、みんなとの<b>トーク</b>からはじまるよ。「▼ つづきを読む」でメッセージを読み進めよう。要所で出てくる<b>📖物語の選択</b>は、選んだ内容が物語のフラグになって、<b>30日目の結末</b>が変わるんだ。'],
+      ['hinata', '毎日の朝は、みんなとの<b>トーク</b>からはじまるよ。メッセージは<b>自動で次へ進む</b>から、読むだけでOK（タップですぐ次へ、「⏸自動送りを止める」「⏭ぜんぶ表示」も使えるよ）。要所で出てくる<b>📖物語の選択</b>は、選んだ内容が物語のフラグになって、<b>30日目の結末</b>が変わるんだ。'],
       ['hinata', 'トークのあとは、今日の<b>「1つの判断」</b>。チャットに届いた2〜3この返事から、いちばん良いと思うものをタップしよう。選ぶとすぐに日報と<b>保線メモ</b>が届くよ。'],
       ['iwata', '結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>だ。'],
       ['iwata', 'つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるから、無理は禁物だ。事故ると売上・安全★・信頼が大きくダウンするぞ。'],
@@ -4792,7 +5365,7 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
       ['hinata', '3日ごとに<b>特別な出来事</b>が起きるよ。天気は明日の分まで予報でわかるんだ。雨の日は屋外が不利で、🚇トンネル点検は雨に強いの。'],
       ['hinata', 'ふつうの日は<b>🃏今日のひとくせ</b>（猛暑・急な雨・取材など）がつくことがあるよ。効果は返事の数字に反映されるから、いつもとちがう現場の顔を見て選ぼう。'],
       ['iwata', '7日ごとに<b>🎯今週の重点目標</b>が出る。達成すると所持金や信頼などのボーナスだ。週ごとにちがう目標に合わせて立ち回れ。'],
-      ['hinata', '📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまるよ。画面下のタブからいつでも読み返せるんだ。'],
+      ['hinata', '📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまるよ。画面下のタブからいつでも読み返せるんだ。🎨<b>フォーマット</b>タブで、会話の見せ方（台本・字幕・スレッド・ボード＋トーク）も変えられるよ。'],
       ['hinata', '<b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まるよ。その後は「このままつづける」でエンドレスに遊べるんだ。']
     ];
     var li = steps.map(function (st, i) {
@@ -4812,6 +5385,30 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div></div>';
     openSheet(html, true);
+  }
+
+  // ============================================================
+  // 表示フォーマットをえらぶシート
+  // ============================================================
+  function showFormats() {
+    var items = FORMATS.map(function (f) {
+      var on = f.id === FMT;
+      return '<button type="button" class="fmt-item' + (on ? ' on' : '') + '" data-act="set-fmt" data-key="' + f.id + '">' +
+        '<span class="fmt-emoji">' + f.emoji + '</span>' +
+        '<span class="fmt-body">' +
+          '<span class="fmt-name">' + f.name + (on ? '<span class="fmt-on">✓ 使用中</span>' : '') + '</span>' +
+          '<span class="fmt-desc">' + f.desc + '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="sheet-chat fmt-sheet">' +
+      '<div class="nb-head"><div class="nb-title">🎨 表示フォーマット</div></div>' +
+      '<p class="nb-lead">会話の見せ方をえらべます。ゲームの進行・セーブデータはどれも同じです。朝のトークは「台本」以外は自動で進みます（タップですぐ次へ）。</p>' +
+      '<div class="fmt-list">' + items + '</div>' +
+      '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>' +
+      '</div>';
+    openSheet(html, false);
   }
 
   function showConfirmNew() {
@@ -4850,6 +5447,18 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
     if (act === 'close-sheet') { closeSheet(); return; }
     if (act === 'notebook') { showNotebook(); return; }
     if (act === 'open-cast') { showCast(); return; }
+    if (act === 'open-formats') { showFormats(); return; }
+    if (act === 'set-fmt') {
+      var nf = el.dataset.key;
+      if (!isFmtId(nf)) return;
+      FMT = nf;
+      saveFmt(FMT);
+      applyFmt();
+      closeSheet();
+      if (S) { save(); render(false); } else { renderTitle(); }
+      toast('表示フォーマットを「' + fmtDef(FMT).name + '」にしました');
+      return;
+    }
     if (act === 'show-goal') {
       var goal = last && ((last.evening && last.evening.goal) || (last.report && last.report.goal) || (last.eveningOnly && last.eveningOnly.goal));
       if (goal) showGoal(goal);
@@ -4872,6 +5481,18 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
         storyIdx = Math.min(sc.lines.length, storyIdx + 1);
         render(false);
       }
+      return;
+    }
+    if (act === 'story-skip') {
+      if (S.phase !== 'story' || last) return;
+      var ssk = E.getStory(S);
+      if (ssk) { storyIdx = ssk.lines.length; render(false); }
+      return;
+    }
+    if (act === 'auto-toggle') {
+      if (S.phase !== 'story' || last) return;
+      autoPaused = !autoPaused;
+      render(false);
       return;
     }
     if (act === 'story-choice') {
@@ -4930,6 +5551,9 @@ ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margi
     sheetEl = $('#sheet');
     titleEl = $('#title-screen');
     toastEl = $('#toast');
+
+    FMT = loadFmt();
+    applyFmt();
 
     document.addEventListener('click', onClick);
     window.addEventListener('keydown', function (ev) {
