@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4e7c4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="線路メンテ経営記">
+<meta name="description" content="線路のメンテナンス会社を30日でそだてる、スマホで遊べる経営シミュレーション。">
+<title>線路メンテ経営記 〜線路を守る会社を30日でそだてよう〜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   線路メンテ経営記（シンプル版） - スタイル
+   ============================================================ */
+:root {
+  --bg: #f7f4ea;
+  --bg-2: #ede8d8;
+  --card: #fffdf7;
+  --ink: #2c3642;
+  --ink-soft: #7b848f;
+  --line: #e6e0cf;
+  --navy: #2b3a4a;
+  --blue: #3e7cb1;
+  --blue-d: #2c5f8c;
+  --yellow: #f4c23c;
+  --yellow-d: #b07c10;
+  --green: #2f8057;
+  --green-bg: #e2f2e6;
+  --red: #c24a3c;
+  --red-bg: #fbe6e1;
+  --amber: #9c6410;
+  --amber-bg: #fcf0d6;
+  --radius: 20px;
+  --shadow: 0 4px 14px rgba(45, 58, 74, .08);
+  --nav: 0px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: #dfdccd; height: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+  color: var(--ink); font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overscroll-behavior: none;
+}
+button { font-family: inherit; }
+.hidden { display: none !important; }
+.illus { display: block; width: 100%; height: auto; }
+
+#app {
+  position: relative; width: 100%; max-width: 480px; height: 100vh; height: 100dvh;
+  margin: 0 auto; overflow: hidden;
+  background: linear-gradient(180deg, #faf7ee 0%, #eee9d9 100%);
+  box-shadow: 0 0 40px rgba(40, 52, 68, .2);
+}
+
+/* ============================================================
+   タイトル画面
+   ============================================================ */
+#title-screen {
+  position: absolute; inset: 0; z-index: 10; overflow: hidden;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, .42) 0 58px, transparent 59px),
+    radial-gradient(circle at 88% 31%, rgba(255, 255, 255, .36) 0 40px, transparent 41px),
+    linear-gradient(165deg, #d5e8f3 0%, #edf3ea 46%, #f8ecd0 100%);
+}
+.hazard {
+  flex: none; height: 24px; position: relative;
+  background: repeating-linear-gradient(-45deg, #f4c23c 0 15px, #2f3a46 15px 30px);
+  box-shadow: 0 4px 8px rgba(30, 42, 56, .22), inset 0 -3px 0 rgba(255, 255, 255, .28);
+}
+.title-body {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 26px 26px 8px; text-align: center;
+}
+.title-badge {
+  width: 132px; height: 132px; border-radius: 50%; padding: 5px;
+  background: #fffdf7; border: 4px solid #fffdf7;
+  box-shadow: 0 10px 24px rgba(40, 58, 80, .24), 0 0 0 5px #f4d886;
+  animation: floaty 3.6s ease-in-out infinite;
+}
+.title-badge .illus { border-radius: 50%; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.title-kicker { margin-top: 20px; font-size: 10.5px; font-weight: 800; letter-spacing: .26em; color: var(--blue-d); }
+.title-main {
+  margin: 6px 0 0; font-size: 44px; line-height: 1.12; font-weight: 900; letter-spacing: .05em;
+  color: var(--navy); text-shadow: 0 2px 0 #fff, 0 5px 14px rgba(40, 58, 80, .2);
+}
+.title-sub { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; color: #52627a; letter-spacing: .02em; }
+.title-buttons { width: 100%; max-width: 320px; margin-top: 26px; display: flex; flex-direction: column; gap: 11px; }
+.title-buttons .btn { width: 100%; }
+.title-save-note { font-size: 12px; color: var(--ink-soft); margin-top: -3px; font-weight: 600; }
+.title-foot { margin-top: 18px; font-size: 11px; color: #7c8896; }
+.title-deco { flex: none; display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding: 4px 0 18px; }
+.title-deco .illus { width: 74px; }
+.title-deco .illus:nth-child(2) { width: 88px; }
+
+/* ============================================================
+   ボタン
+   ============================================================ */
+.btn {
+  appearance: none; border: none; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: linear-gradient(180deg, #f6c63f 0%, #e2a51c 100%);
+  color: #3b2b08; font-weight: 800; font-size: 14.5px; letter-spacing: .02em;
+  padding: 10px 14px; min-height: 44px; border-radius: 15px;
+  box-shadow: 0 3px 0 #b07c10, 0 6px 12px rgba(165, 120, 20, .22);
+  transition: transform .06s ease, box-shadow .06s ease, filter .15s;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b07c10; }
+.btn[disabled], .btn.big[disabled] {
+  background: #ddd8c9; color: #9a9484; box-shadow: 0 3px 0 #c7c1b0; cursor: not-allowed;
+  transform: none; animation: none;
+}
+.btn.sec { background: #fffdf6; color: #2c4a66; box-shadow: 0 2px 0 #cfd8dd; border: 1px solid #d5dde2; }
+.btn.ghost { background: transparent; color: var(--blue-d); box-shadow: none; border: 1.5px dashed #a9c3d6; }
+.btn.sm { min-height: 38px; padding: 5px 11px; font-size: 12.5px; border-radius: 12px; box-shadow: 0 2px 0 #b07c10; white-space: nowrap; }
+.btn.big {
+  flex-direction: column; gap: 0; width: 100%; min-height: 64px; font-size: 20px; border-radius: 20px; letter-spacing: .05em;
+  background: linear-gradient(180deg, #f7c843 0%, #e3a41a 100%);
+  box-shadow: 0 5px 0 #b07c10, 0 10px 22px rgba(170, 125, 20, .3);
+}
+.btn.big:active { transform: translateY(3px); box-shadow: 0 2px 0 #b07c10; }
+.btn .big-sub { font-size: 10.5px; font-weight: 700; opacity: .82; letter-spacing: .02em; }
+
+/* ============================================================
+   HUD（3つの数字だけ）
+   ============================================================ */
+#game { position: absolute; inset: 0; display: flex; flex-direction: column; }
+#hud {
+  flex: none; z-index: 6;
+  background: #fffdf6;
+  border-bottom: 1px solid var(--line);
+  padding: calc(9px + env(safe-area-inset-top)) 12px 9px;
+  box-shadow: 0 2px 10px rgba(40, 56, 76, .06);
+}
+.hud-row { display: grid; grid-template-columns: 1fr 1.12fr .9fr; gap: 7px; }
+.hud-pill {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: #f4f1e6; border: 1px solid #e9e4d4; border-radius: 13px;
+  padding: 6px 4px; min-height: 42px; white-space: nowrap;
+  font-weight: 800; color: var(--navy); font-size: 15.5px; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hud-pill .pill-ico { font-size: 15px; }
+.hud-pill .pill-unit { font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-left: 1px; }
+.hud-pill.day { background: #eaf2fa; border-color: #d3e3f1; }
+.hud-pill.money { background: #fdf3d9; border-color: #f1dca6; color: #7a4c0d; }
+.hud-pill.star { background: #e9f5ec; border-color: #cfe6d5; color: #23613f; }
+.hud-pill.star b { font-size: 15px; }
+.hud-pill.star .pill-unit { color: #3d7d55; }
+.hud-bar { height: 5px; border-radius: 3px; background: #ebe5d4; margin-top: 8px; overflow: hidden; }
+.hud-bar > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #7fb7e0, #3e7cb1); transition: width .4s ease; }
+
+#view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 12px 14px 30px; }
+
+/* ============================================================
+   カード・共通
+   ============================================================ */
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 12px;
+  border: 1px solid rgba(230, 224, 207, .9); box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.sec-h {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin: 20px 4px 9px; font-size: 16px; font-weight: 900; color: var(--navy); line-height: 1.3;
+}
+.sec-h small { font-size: 11px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.note { border-radius: 13px; padding: 9px 12px; font-size: 12.5px; line-height: 1.6; font-weight: 700; background: #f1efe4; color: #5c6672; }
+.note.warn { background: var(--amber-bg); color: #80530f; }
+.note.good { background: var(--green-bg); color: #23613f; }
+.note.bad { background: var(--red-bg); color: #97352a; }
+
+/* ============================================================
+   ホーム（ヒーロー）
+   ============================================================ */
+.hero { padding: 10px 10px 12px; }
+.hero-art { border-radius: 16px; overflow: hidden; }
+.owner-row { display: flex; align-items: flex-start; gap: 8px; padding: 10px 2px 4px; }
+.owner-avatar {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); background: #EAF3F9;
+}
+.owner-avatar .illus { width: 100%; height: 100%; }
+.bubble {
+  position: relative; flex: 1; min-width: 0;
+  background: #f0f6fb; border: 1px solid #dbe7f0; border-radius: 16px; padding: 8px 11px 9px;
+  margin-top: 3px;
+}
+.bubble::before {
+  content: ""; position: absolute; left: -7px; top: 18px; width: 12px; height: 12px;
+  background: #f0f6fb; border-left: 1px solid #dbe7f0; border-bottom: 1px solid #dbe7f0;
+  transform: rotate(45deg);
+}
+.bubble-wx { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #5f7285; line-height: 1.4; }
+.bubble-wx .illus { width: 20px; height: 20px; flex: none; }
+.bubble-main { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.55; margin-top: 2px; }
+.bubble-main b { font-size: 17px; font-weight: 900; color: #b06f0a; }
+.bubble-main span { font-size: 12px; color: #58687a; font-weight: 700; }
+.bubble-main span b { font-size: 14px; color: var(--navy); }
+.bubble-warn { margin-top: 4px; font-size: 11.5px; font-weight: 800; color: #a24a2f; background: #fdeadd; border-radius: 9px; padding: 3px 7px; display: inline-block; line-height: 1.45; }
+.hero-open { margin-top: 8px; }
+.hero-goal { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-top: 9px; line-height: 1.5; }
+
+/* ============================================================
+   工事メニュー（横スクロール）
+   ============================================================ */
+.menu-scroll {
+  display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.menu-scroll::-webkit-scrollbar { display: none; }
+.menu-card {
+  flex: none; width: 142px; scroll-snap-align: start;
+  background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 8px 8px 9px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  min-height: 232px;
+}
+.menu-card.owned { background: #fffdf7; }
+.menu-card.locked { background: #f5f2e8; box-shadow: none; border-style: dashed; }
+.menu-card.locked .menu-illus { filter: grayscale(.6) opacity(.78); }
+.menu-illus { width: 100px; height: 100px; margin: 0 auto; }
+.menu-illus .illus { width: 100%; height: 100%; }
+.menu-name { font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.35; margin-top: 2px; min-height: 35px; display: flex; align-items: center; justify-content: center; }
+.menu-effect { font-size: 10.5px; font-weight: 700; color: #6d7a87; line-height: 1.45; min-height: 30px; margin-top: 1px; }
+.menu-foot { margin-top: auto; padding-top: 5px; width: 100%; display: flex; justify-content: center; }
+.menu-foot .btn { width: 100%; }
+.owned-badge {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 38px;
+  border-radius: 12px; background: var(--green-bg); color: var(--green); font-size: 12.5px; font-weight: 800;
+}
+
+/* ============================================================
+   会社グレードアップ
+   ============================================================ */
+.shop-list { display: flex; flex-direction: column; gap: 9px; }
+.shop-card {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 9px 10px;
+}
+.shop-card.maxed { background: #f6f4ea; box-shadow: none; }
+.shop-illus { flex: none; width: 66px; height: 66px; border-radius: 15px; overflow: hidden; }
+.shop-illus .illus { width: 100%; height: 100%; }
+.shop-card.maxed .shop-illus { filter: grayscale(.3) opacity(.85); }
+.shop-info { flex: 1; min-width: 0; }
+.shop-name { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.dots { font-size: 12px; letter-spacing: 1px; color: var(--blue); font-weight: 900; }
+.dots .off { color: #d3dbe2; }
+.shop-desc { font-size: 11.5px; font-weight: 600; color: #64717f; line-height: 1.5; margin-top: 2px; }
+.shop-btn { flex: none; min-width: 86px; }
+.shop-max { flex: none; min-width: 60px; text-align: center; font-size: 12px; font-weight: 900; color: var(--green); background: var(--green-bg); border-radius: 11px; padding: 7px 8px; }
+
+/* ============================================================
+   ボトムシート
+   ============================================================ */
+#overlay {
+  position: absolute; inset: 0; z-index: 50;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(22, 32, 44, .55); opacity: 0; transition: opacity .2s ease;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+#overlay.show { opacity: 1; }
+#sheet {
+  width: 100%; max-height: 92%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, #fffdf7 0%, #f8f5ea 100%);
+  border-radius: 26px 26px 0 0; padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 30px rgba(15, 25, 38, .32);
+  transform: translateY(26px); transition: transform .22s ease;
+}
+#overlay.show #sheet { transform: translateY(0); }
+#overlay.center { align-items: center; padding: 16px; }
+#overlay.center #sheet { border-radius: 24px; max-height: 88%; padding-top: 16px; }
+.sheet-handle { width: 42px; height: 5px; border-radius: 3px; background: #d8d2c0; margin: 2px auto 12px; }
+
+/* --- 1日の結果 --- */
+.res { text-align: center; }
+.res-head { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.res-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); }
+.res-day { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.res-wx { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #5f7285; margin-top: 2px; }
+.res-wx .illus { width: 20px; height: 20px; flex: none; }
+.res-label { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--blue-d); margin-top: 16px; }
+.res-money { font-size: clamp(38px, 12vw, 48px); font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-top: 2px; }
+.res-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; background: #eef2f6; border: 1px solid #dbe5ec; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: #4f6072; line-height: 1.5; }
+.tag b { color: var(--navy); font-weight: 900; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tag.warn { background: var(--amber-bg); border-color: #f1dcb4; color: #855611; }
+.res-rows { margin: 14px 0 0; background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 16px; padding: 6px 12px; text-align: left; }
+.res-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: #5c6773; border-bottom: 1px dashed #ddd7c5; }
+.res-row:last-child { border-bottom: none; }
+.res-row b { font-size: 15px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.res-row em { font-style: normal; font-size: 12px; font-weight: 800; margin-left: 3px; }
+.res-row em.up { color: var(--green); }
+.res .note { margin-top: 10px; text-align: left; }
+.sheet-action { margin-top: 16px; }
+.sheet-action .btn { width: 100%; }
+
+/* --- 30日目の成績発表 --- */
+.goal { text-align: center; }
+.goal-kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--blue-d); }
+.goal-top { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 2px; }
+.goal-illus { width: 138px; flex: none; }
+.goal-illus .illus { width: 100%; animation: floaty 3.4s ease-in-out infinite; }
+.goal-rank {
+  width: 92px; height: 92px; flex: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 54px; font-weight: 900; line-height: 1; color: #fff;
+  background: radial-gradient(circle at 34% 28%, #f6d47c, #d99a1f 75%);
+  box-shadow: 0 8px 20px rgba(160, 110, 20, .36), inset 0 -4px 0 rgba(120, 70, 10, .22), 0 0 0 5px #fff, 0 0 0 7px #ecd8b6;
+  animation: rankPop .55s cubic-bezier(.2, 1.5, .4, 1) both;
+  text-shadow: 0 2px 0 rgba(100, 60, 10, .28);
+}
+.goal-rank.A { background: radial-gradient(circle at 34% 28%, #f5aa6a, #cf6d28 75%); }
+.goal-rank.B { background: radial-gradient(circle at 34% 28%, #83d1a4, #318357 75%); }
+.goal-rank.C { background: radial-gradient(circle at 34% 28%, #88b4e2, #3f70a8 75%); }
+.goal-rank.D { background: radial-gradient(circle at 34% 28%, #b8aa9a, #7e6e5d 75%); }
+@keyframes rankPop { 0% { transform: scale(.4) rotate(-12deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.goal-title { font-size: 21px; font-weight: 900; color: var(--navy); line-height: 1.35; margin-top: 4px; }
+.goal-comment { font-size: 13px; font-weight: 600; color: #5c6672; margin: 5px 0 0; line-height: 1.65; }
+.goal-score-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--blue-d); margin-top: 12px; }
+.goal-score { font-size: 36px; font-weight: 900; color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.goal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; text-align: left; }
+.goal-stats > div { background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 14px; padding: 7px 11px; }
+.goal-stats span { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+.goal-stats b { display: block; font-size: 15.5px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+.goal-next { font-size: 10.5px; font-weight: 600; color: var(--ink-soft); margin: 9px 0 0; line-height: 1.5; }
+.goal .btn.big { margin-top: 14px; }
+.goal .btn.ghost { margin-top: 8px; width: 100%; }
+
+/* --- あそびかた --- */
+.howto-title { font-size: 18px; font-weight: 900; color: var(--navy); text-align: center; margin: 2px 0 12px; }
+.howto-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.howto-list li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.65; font-weight: 600; color: #4f5c6a; }
+.howto-list .num {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
+  font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.howto-list b { color: var(--navy); }
+.howto-ranks { margin-top: 14px; background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 16px; padding: 8px 12px; }
+.howto-rank { display: flex; align-items: center; gap: 9px; padding: 4px 0; font-size: 12.5px; font-weight: 700; color: #56616d; }
+.howto-rank .rl { width: 25px; height: 25px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; background: #9aa6b2; }
+.howto-rank .rl.S { background: linear-gradient(160deg, #f3c956, #d99a1f); }
+.howto-rank .rl.A { background: linear-gradient(160deg, #ef9b5d, #d4732d); }
+.howto-rank .rl.B { background: linear-gradient(160deg, #6fbf8d, #3d8f60); }
+.howto-rank .rl.C { background: linear-gradient(160deg, #7aa7d9, #4b7cb3); }
+.howto-rank .rl.D { background: #9aa6b2; }
+.howto-rank .rt { flex: 1; }
+.howto-rank .rm { font-weight: 800; font-size: 11.5px; color: #76818d; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* --- 確認 --- */
+.confirm-title { font-size: 17px; font-weight: 900; color: var(--navy); text-align: center; margin: 2px 0 10px; }
+.confirm-btns { display: flex; gap: 8px; margin-top: 14px; }
+.confirm-btns .btn { flex: 1; }
+
+/* ============================================================
+   トースト
+   ============================================================ */
+#toast {
+  position: absolute; left: 50%; bottom: 26px; z-index: 90;
+  transform: translate(-50%, 14px); width: max-content; max-width: 86%;
+  background: rgba(30, 42, 56, .95); color: #fdf6e3; font-size: 13px; font-weight: 700; line-height: 1.5;
+  padding: 10px 16px; border-radius: 15px; box-shadow: 0 6px 20px rgba(10, 18, 28, .35);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-height: 680px) {
+  .title-badge { width: 108px; height: 108px; }
+  .title-main { font-size: 38px; }
+  .title-buttons { margin-top: 18px; }
+  .title-foot { margin-top: 10px; }
+  .title-deco .illus { width: 58px; }
+  .title-deco .illus:nth-child(2) { width: 70px; }
+}
+@media (max-width: 340px) {
+  .hud-pill { font-size: 13.5px; padding: 6px 2px; gap: 2px; }
+  .hud-pill .pill-ico { font-size: 13px; }
+  .hud-pill.star b { font-size: 13.5px; }
+  .hud-pill .pill-unit { font-size: 10px; }
+  .menu-card { width: 132px; }
+  .shop-illus { width: 58px; height: 58px; }
+  .shop-btn { min-width: 78px; font-size: 12px; padding: 5px 8px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル画面 -->
+  <section id="title-screen">
+    <div class="hazard"></div>
+    <div class="title-body">
+      <div class="title-badge" id="title-badge"></div>
+      <div class="title-kicker">RAILWAY MAINTENANCE GAME</div>
+      <h1 class="title-main">線路メンテ<br>経営記</h1>
+      <p class="title-sub">線路を守る会社を、30日でそだてよう。</p>
+      <div class="title-buttons" id="title-buttons"></div>
+      <div class="title-foot">📱 スマホ・PC両対応　💾 自動保存</div>
+    </div>
+    <div class="title-deco" id="title-deco"></div>
+  </section>
+
+  <!-- ゲーム画面（1画面だけ） -->
+  <section id="game" class="hidden">
+    <header id="hud"></header>
+    <main id="view" aria-live="polite"></main>
+  </section>
+
+  <!-- ボトムシート -->
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="sheet"></div>
+  </div>
+
+  <!-- トースト -->
+  <div id="toast" role="status"></div>
+</div>
+<script>
+/* ============================================================
+   線路メンテ経営記（シンプル版） - ゲームエンジン
+   ブラウザ・Node 両対応。ここには計算だけを置く。
+   お金の単位は「万円」（整数）。
+   ============================================================ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Engine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const CFG = {
+    goalDays: 30,         // 30日でいったん成績発表
+    startMoney: 50,       // 万円
+    startRep: 20,         // 安全度 0〜100（★ = rep / 20）
+    baseTicket: 5,        // 最初の2業務での1現場あたり単価（万円）
+    baseSites: 6,         // 基本の依頼数
+    baseCapacity: 12,     // 1日に回れる現場数（作業班の数）
+    crewStep: 9,          // 作業班グレード1回で増える現場数（12→21→30→39）
+    machineSites: 2,      // 保線機械グレード1回で増える依頼
+    machineTicket: 1,     // 保線機械グレード1回で上がる単価（万円）
+    safetyRep: 8,         // 安全教育グレード1回で上がる安全度
+    maxLevel: 3
+  };
+
+  // ---------- 工事メニュー（最初の2つは請け負い済み） ----------
+  const JOBS = [
+    { id: 'teiki',   name: '日常点検',     emoji: '🔍', owned: true, cost: 0,   ticket: 0, rep: 0, note: '線路の安全を守る基本業務' },
+    { id: 'rail',    name: 'レール交換',   emoji: '🛤️', owned: true, cost: 0,   ticket: 0, rep: 0, note: 'すり減ったレールを新品に' },
+    { id: 'bunki',   name: '分岐器整備',   emoji: '🔀', cost: 100, ticket: 1, rep: 4, note: 'ポイントを整備して詰まりを防ぐ' },
+    { id: 'ballast', name: 'バラスト補充', emoji: '🪨', cost: 160, ticket: 2, rep: 4, note: '砕石を入れて線路をがっしりと' },
+    { id: 'tunnel',  name: 'トンネル点検', emoji: '🚇', cost: 260, ticket: 2, rep: 6, note: '暗いトンネルの中をしっかり点検' },
+    { id: 'bridge',  name: '橋りょう補修', emoji: '🌉', cost: 380, ticket: 3, rep: 8, note: '橋を直す大きな工事で単価アップ' }
+  ];
+  const JOB_MAP = {};
+  JOBS.forEach(function (j) { JOB_MAP[j.id] = j; });
+
+  // ---------- 会社のグレードアップ ----------
+  const GEAR = [
+    { id: 'crew',    name: '作業班をふやす',       emoji: '👷', costs: [140, 320, 550], desc: '1日に回れる現場の数が増える' },
+    { id: 'machine', name: '保線機械をととのえる', emoji: '🚜', costs: [180, 360, 580], desc: '依頼 +2か所 ／ 単価 +1万円' },
+    { id: 'safety',  name: '安全教育をひろげる',   emoji: '🦺', costs: [140, 280, 500], desc: '会社の安全度が上がる' }
+  ];
+  const GEAR_MAP = {};
+  GEAR.forEach(function (g) { GEAR_MAP[g.id] = g; });
+
+  // ---------- 天気 ----------
+  const WEATHERS = {
+    sunny:  { key: 'sunny',  label: '晴れ',   mult: 1.08, note: '作業日和！はかどるぞ' },
+    cloudy: { key: 'cloudy', label: 'くもり', mult: 1.00, note: 'ふつうの一日' },
+    rain:   { key: 'rain',   label: '雨',     mult: 0.84, note: '雨で作業がすすみにくい…' }
+  };
+
+  // ---------- 30日目のランク（30日間の売上で判定・単位は万円） ----------
+  const RANKS = [
+    { rank: 'S', min: 8000, title: '鉄道を守る達人経営者', comment: 'どの現場も安心してまかせられる、最高のチームだね！' },
+    { rank: 'A', min: 5500, title: '頼れる会社の社長',     comment: '次々と仕事を任される、頼れる会社に育ったね。見事な経営手腕！' },
+    { rank: 'B', min: 3600, title: 'しっかり経営',         comment: '順調に会社を大きくできた。次はAランクを目指そう！' },
+    { rank: 'C', min: 2400, title: 'かけだし社長',         comment: 'まずはここから。工事メニューや作業班をふやすと売上が伸びるよ。' },
+    { rank: 'D', min: -Infinity, title: '修行が必要',       comment: '会社を育てるコツは「安全」と「作業班」と「工事メニュー」！' }
+  ];
+  function rankFor(totalSales) {
+    for (let i = 0; i < RANKS.length; i++) if (totalSales >= RANKS[i].min) return RANKS[i];
+    return RANKS[RANKS.length - 1];
+  }
+
+  // ---------- 乱数（決定的） ----------
+  function nextRand(s) {
+    s.rng = (s.rng + 0x6D2B79F5) | 0;
+    let t = s.rng;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function hashRand(a, b) {
+    let h = (a ^ 0x9e3779b9) | 0;
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b ^ b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35 ^ (b + 0x27d4eb2f));
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function round1(v) { return Math.round(v * 10) / 10; }
+
+  // ---------- 新しいゲーム ----------
+  function newGame(seed) {
+    seed = (seed === undefined ? Math.floor(Math.random() * 2147483647) : seed) | 0;
+    if (seed === 0) seed = 1;
+    const jobs = {};
+    JOBS.forEach(function (j) { jobs[j.id] = !!j.owned || j.cost === 0; });
+    const s = {
+      v: 1, seed: seed, rng: seed, day: 1,
+      money: CFG.startMoney, rep: CFG.startRep,
+      jobs: jobs,
+      gear: { crew: 0, machine: 0, safety: 0 },
+      totalSales: 0, totalSites: 0,
+      today: null, history: [],
+      goalDone: false, continued: false
+    };
+    prepareDay(s);
+    return s;
+  }
+
+  // ---------- 今日の天気を決める ----------
+  function prepareDay(s) {
+    if (s.today && s.today.day === s.day) return s.today;
+    const r = nextRand(s);
+    let weather = 'sunny';
+    if (r >= 0.45 && r < 0.75) weather = 'cloudy';
+    else if (r >= 0.75) weather = 'rain';
+    s.today = { day: s.day, weather: weather };
+    return s.today;
+  }
+
+  // ---------- ★表示（1.0〜5.0） ----------
+  function starsOf(rep) { return clamp(rep / 20, 0, 5); }
+  function starText(rep) { return starsOf(rep).toFixed(1); }
+
+  // ---------- いまの状態を計算 ----------
+  function calc(s) {
+    const today = prepareDay(s);
+    const weather = WEATHERS[today.weather];
+    let owned = 0, ticket = CFG.baseTicket;
+    JOBS.forEach(function (j) {
+      if (s.jobs[j.id]) { owned++; ticket += j.ticket; }
+    });
+    ticket += s.gear.machine * CFG.machineTicket;
+    const capacity = CFG.baseCapacity + s.gear.crew * CFG.crewStep;
+    const potential = (CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites) * weather.mult;
+    const sites = Math.min(capacity, Math.max(0, Math.round(potential)));
+    const expectedSales = sites * ticket;
+    const full = potential > capacity + 0.5;
+    const dailyRepGain = (0.7 + owned * 0.15 + s.gear.safety * 0.4) * (1 - s.rep / 100);
+    return {
+      today: today, weather: weather, owned: owned,
+      ticket: ticket, capacity: capacity, potential: potential,
+      sites: sites, expectedSales: expectedSales, full: full,
+      dailyRepGain: dailyRepGain, stars: starsOf(s.rep), starText: starText(s.rep)
+    };
+  }
+
+  // ---------- 工事メニューを導入 ----------
+  function buyJob(s, id) {
+    const item = JOB_MAP[id];
+    if (!item) return { ok: false, msg: '工事メニューが見つかりません' };
+    if (s.jobs[id]) return { ok: false, msg: 'もう導入済みだよ' };
+    if (s.money < item.cost) return { ok: false, msg: 'お金がたりない…' };
+    s.money -= item.cost;
+    s.jobs[id] = true;
+    if (item.rep) s.rep = clamp(s.rep + item.rep, 0, 100);
+    return { ok: true, msg: item.name + 'を導入！ 単価 +' + fmtMoney(item.ticket) + ' ／ 安全 +' + item.rep };
+  }
+
+  // ---------- 会社をグレードアップ ----------
+  function gearCost(s, id) {
+    const def = GEAR_MAP[id];
+    if (!def) return null;
+    const lv = s.gear[id];
+    if (lv >= def.costs.length) return null;
+    return def.costs[lv];
+  }
+  function buyGear(s, id) {
+    const def = GEAR_MAP[id];
+    if (!def) return { ok: false, msg: '見つかりません' };
+    const cost = gearCost(s, id);
+    if (cost === null) return { ok: false, msg: 'これ以上はグレードアップできないよ' };
+    if (s.money < cost) return { ok: false, msg: 'お金がたりない…' };
+    s.money -= cost;
+    s.gear[id] += 1;
+    let msg = def.name + '！';
+    if (id === 'crew') msg = '作業班をふやした！ 1日に ' + (CFG.baseCapacity + s.gear.crew * CFG.crewStep) + 'か所まで回れるよ';
+    else if (id === 'machine') msg = '保線機械をととのえた！ 依頼 +' + CFG.machineSites + 'か所 ／ 単価 +' + fmtMoney(CFG.machineTicket);
+    else if (id === 'safety') { s.rep = clamp(s.rep + CFG.safetyRep, 0, 100); msg = '安全教育をひろげた！ 安全 +' + CFG.safetyRep + ' アップ！'; }
+    return { ok: true, msg: msg };
+  }
+
+  // ---------- 1日作業する ----------
+  function simulateDay(s) {
+    const m = calc(s);
+    const noise = 0.97 + 0.06 * hashRand(s.seed ^ 0x51ed270b, s.day);
+    const raw = (CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites) * m.weather.mult * noise;
+    const wanted = Math.max(0, Math.round(raw));
+    const served = Math.min(m.capacity, wanted);
+    const lost = Math.max(0, wanted - m.capacity);
+    const sales = served * m.ticket;
+
+    const moneyBefore = s.money, repBefore = s.rep;
+    s.money += sales;
+    s.totalSales += sales;
+    s.totalSites += served;
+    s.rep = clamp(s.rep + m.dailyRepGain, 0, 100);
+    s.history.push({ day: s.day, sales: sales, sites: served });
+    if (s.history.length > 60) s.history.shift();
+
+    let goal = null;
+    if (s.day === CFG.goalDays && !s.goalDone) {
+      s.goalDone = true;
+      const rk = rankFor(s.totalSales);
+      goal = {
+        rank: rk.rank, title: rk.title, comment: rk.comment,
+        totalSales: s.totalSales, totalSites: s.totalSites,
+        rep: s.rep, stars: starsOf(s.rep), money: s.money,
+        days: CFG.goalDays
+      };
+    }
+
+    const report = {
+      day: s.day, weatherKey: m.weather.key, weather: m.weather,
+      served: served, want: wanted, capacity: m.capacity, lost: lost,
+      ticket: m.ticket, sales: sales,
+      repBefore: repBefore, repAfter: s.rep, repGain: s.rep - repBefore,
+      moneyBefore: moneyBefore, moneyAfter: s.money,
+      goal: goal
+    };
+
+    s.day += 1;
+    s.today = null;
+    prepareDay(s);
+    return report;
+  }
+
+  // 金額は「万円」で表示する
+  function fmtMoney(n) {
+    const v = Math.round(n);
+    return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ja-JP') + '万円';
+  }
+
+  return {
+    CFG: CFG, JOBS: JOBS, JOB_MAP: JOB_MAP, GEAR: GEAR, GEAR_MAP: GEAR_MAP,
+    WEATHERS: WEATHERS, RANKS: RANKS,
+    newGame: newGame, prepareDay: prepareDay, calc: calc,
+    buyJob: buyJob, buyGear: buyGear, gearCost: gearCost,
+    simulateDay: simulateDay, rankFor: rankFor,
+    starsOf: starsOf, starText: starText,
+    round1: round1, clamp: clamp, fmtMoney: fmtMoney
+  };
+});
+
+</script>
+<script>
+/* ============================================================
+   線路メンテ経営記（シンプル版） - イラスト（インラインSVG）
+   すべて手描きのベクターイラスト。外部画像・通信なし。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var uid = 0;
+  function nid() { uid += 1; return 'il' + uid; }
+
+  function svg(vb, cls, body) {
+    return '<svg class="illus ' + (cls || '') + '" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+
+  // きらきら（4方向の星）
+  function sparkle(x, y, r, fill) {
+    var k = r * 0.3;
+    return '<path d="M' + x + ' ' + (y - r) + ' L' + (x + k) + ' ' + (y - k) + ' L' + (x + r) + ' ' + y + ' L' + (x + k) + ' ' + (y + k) + ' L' + x + ' ' + (y + r) + ' L' + (x - k) + ' ' + (y + k) + ' L' + (x - r) + ' ' + y + ' L' + (x - k) + ' ' + (y - k) + ' Z" fill="' + fill + '"/>';
+  }
+  // 5角の星
+  function starPts(cx, cy, R, r) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var rad = i % 2 === 0 ? R : r;
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      pts.push((cx + rad * Math.cos(ang)).toFixed(1) + ',' + (cy + rad * Math.sin(ang)).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+  function star(cx, cy, R, fill, stroke, sw) {
+    return '<polygon points="' + starPts(cx, cy, R, R * 0.45) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '" stroke-linejoin="round"' : '') + '/>';
+  }
+  // 背景のまる（作業アイコン用）
+  function bgCircle(fill) {
+    return '<circle cx="50" cy="50" r="47" fill="' + (fill || '#E8F1F8') + '"/>';
+  }
+  // 黄色いヘルメット（正面・中心 cx、つばの高さ by）
+  function helmet(cx, by, scale, sw) {
+    var s = scale || 1;
+    var k = sw || 2.2;
+    var g = '<g transform="translate(' + cx + ' ' + by + ') scale(' + s + ')">';
+    g += '<path d="M-27 0 c0-21 11-36 27-36 s27 15 27 36 z" fill="#F5C33B" stroke="#D19E1C" stroke-width="' + k + '" stroke-linejoin="round"/>';
+    g += '<path d="M-5 -35 q5-2 10 0 l2 22 h-14 z" fill="#FBE08A"/>';
+    g += '<rect x="-36" y="-4" width="72" height="9" rx="4.5" fill="#F5C33B" stroke="#D19E1C" stroke-width="' + k + '"/>';
+    g += '<circle cx="0" cy="-14" r="6.5" fill="#FFF9E6" stroke="#D19E1C" stroke-width="1.6"/>';
+    g += '</g>';
+    return g;
+  }
+
+  // ============================================================
+  // メインの風景（ヒーローイラスト）：線路と電車と作業員
+  // ============================================================
+  function scene(cls) {
+    var s = '';
+    // 空
+    s += '<rect x="0" y="0" width="360" height="210" rx="20" fill="#DCEFF7"/>';
+    // 太陽
+    s += '<circle cx="312" cy="40" r="30" fill="#F9D98F" opacity=".32"/><circle cx="312" cy="40" r="20" fill="#F9D98F"/>';
+    // 雲
+    s += '<g fill="#FFFFFF"><ellipse cx="72" cy="34" rx="24" ry="9"/><ellipse cx="92" cy="28" rx="15" ry="9"/><ellipse cx="54" cy="29" rx="12" ry="7"/></g>';
+    s += '<g fill="#FFFFFF" opacity=".9"><ellipse cx="224" cy="26" rx="19" ry="7"/><ellipse cx="238" cy="21" rx="11" ry="6"/></g>';
+    // 架線
+    s += '<path d="M0 20 H360" stroke="#8FA3B5" stroke-width="1.6"/>';
+    // 山
+    s += '<path d="M0 132 L30 100 L56 118 L96 84 L140 128 L160 132 Z" fill="#B9D6C8"/>';
+    s += '<path d="M214 132 L258 96 L288 114 L322 90 L360 122 L360 132 Z" fill="#A9CDBF"/>';
+    // 草地
+    s += '<rect x="0" y="128" width="360" height="82" fill="#D3E5B9"/><rect x="0" y="128" width="360" height="5" fill="#C3D9A5"/>';
+    // 遠くの木
+    s += '<g fill="#A8C98F"><circle cx="12" cy="124" r="13"/><circle cx="348" cy="122" r="15"/><circle cx="330" cy="128" r="10"/></g>';
+    // バラスト（砕石の帯）
+    s += '<rect x="0" y="154" width="360" height="28" fill="#DAD4C7"/>';
+    s += '<rect x="0" y="154" width="360" height="3" fill="#C9C2B4"/>';
+    s += '<g fill="#B9B2A4"><circle cx="18" cy="172" r="2.2"/><circle cx="46" cy="177" r="1.8"/><circle cx="76" cy="170" r="2"/><circle cx="104" cy="176" r="2.2"/><circle cx="132" cy="171" r="1.7"/><circle cx="162" cy="177" r="2"/><circle cx="196" cy="170" r="2.1"/><circle cx="226" cy="176" r="1.8"/><circle cx="256" cy="171" r="2"/><circle cx="288" cy="177" r="2.2"/><circle cx="316" cy="170" r="1.8"/><circle cx="344" cy="176" r="2"/></g>';
+    s += '<g fill="#C9C2B4"><circle cx="32" cy="164" r="1.8"/><circle cx="64" cy="161" r="1.6"/><circle cx="94" cy="166" r="1.7"/><circle cx="122" cy="162" r="1.6"/><circle cx="152" cy="166" r="1.8"/><circle cx="182" cy="161" r="1.6"/><circle cx="212" cy="166" r="1.7"/><circle cx="242" cy="162" r="1.6"/><circle cx="272" cy="166" r="1.8"/><circle cx="302" cy="161" r="1.6"/><circle cx="334" cy="166" r="1.7"/></g>';
+    // まくら木
+    var sleepers = '';
+    for (var x = 4; x < 360; x += 23) {
+      sleepers += '<rect x="' + x + '" y="147" width="13" height="11" rx="2.5" fill="#A8927C"/>';
+    }
+    s += sleepers;
+    // レール
+    s += '<rect x="0" y="141" width="360" height="7" fill="#6B7A8C"/><rect x="0" y="141" width="360" height="2.2" fill="#98A8BA"/><rect x="0" y="146" width="360" height="2" fill="#4E5B6B"/>';
+
+    // ---- 電車 ----
+    var tid = nid();
+    s += '<defs><clipPath id="' + tid + '"><rect x="26" y="60" width="184" height="66" rx="15"/></clipPath></defs>';
+    // 屋根とパンタグラフ
+    s += '<rect x="40" y="51" width="150" height="14" rx="7" fill="#E2EAF0" stroke="#B7C5D1" stroke-width="2"/>';
+    s += '<path d="M120 51 L130 37 L142 37 L132 51 M128 43 H138" fill="none" stroke="#7B8794" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<rect x="131" y="34" width="10" height="3.5" rx="1.5" fill="#7B8794"/>';
+    // 車体
+    s += '<rect x="26" y="60" width="184" height="66" rx="15" fill="#FFFDF8" stroke="#B7C5D1" stroke-width="2.4"/>';
+    s += '<g clip-path="url(#' + tid + ')">';
+    s += '<rect x="26" y="100" width="184" height="14" fill="#3E7CB1"/>';
+    s += '<rect x="26" y="112" width="184" height="4" fill="#F4C23C"/>';
+    s += '</g>';
+    // 窓
+    s += '<rect x="38" y="70" width="26" height="20" rx="5" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2"/><path d="M44 74 h8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+    s += '<rect x="70" y="70" width="26" height="20" rx="5" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2"/><path d="M76 74 h8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+    s += '<rect x="102" y="70" width="26" height="20" rx="5" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2"/><path d="M108 74 h8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>';
+    s += '<path d="M114 76 q4 3 0 8" fill="none" stroke="#8FB4CB" stroke-width="2" stroke-linecap="round"/>';
+    // ドア
+    s += '<rect x="138" y="68" width="22" height="48" rx="4" fill="#F2F6F9" stroke="#B7C5D1" stroke-width="2"/><rect x="142" y="72" width="14" height="14" rx="3" fill="#BFE2F3"/><path d="M149 84 V112" stroke="#B7C5D1" stroke-width="1.8"/>';
+    // 運転席の窓とライト
+    s += '<path d="M168 70 h20 q6 0 6 6 v14 h-26 z" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="200" cy="94" r="4.5" fill="#F9D98F" stroke="#D19E1C" stroke-width="1.6"/>';
+    // 車輪と台車
+    s += '<rect x="44" y="122" width="36" height="7" rx="3.5" fill="#5E6B78"/><rect x="138" y="122" width="36" height="7" rx="3.5" fill="#5E6B78"/>';
+    s += '<g fill="#4A5560"><circle cx="52" cy="133" r="8"/><circle cx="74" cy="133" r="8"/><circle cx="146" cy="133" r="8"/><circle cx="168" cy="133" r="8"/></g>';
+    s += '<g fill="#9AA6B2"><circle cx="52" cy="133" r="3.2"/><circle cx="74" cy="133" r="3.2"/><circle cx="146" cy="133" r="3.2"/><circle cx="168" cy="133" r="3.2"/></g>';
+
+    // ---- 信号機 ----
+    s += '<rect x="229" y="72" width="6" height="80" rx="3" fill="#7B8794"/>';
+    s += '<rect x="219" y="50" width="26" height="42" rx="9" fill="#3C4652" stroke="#2A323C" stroke-width="2"/>';
+    s += '<circle cx="232" cy="61" r="5" fill="#7A3B36"/><circle cx="232" cy="75" r="5" fill="#6AD08A"/><circle cx="232" cy="75" r="9" fill="#6AD08A" opacity=".28"/>';
+    s += '<rect x="221" y="45" width="22" height="6" rx="3" fill="#2A323C"/>';
+
+    // ---- 保線機械（黄色いマシン） ----
+    s += '<rect x="262" y="94" width="82" height="40" rx="9" fill="#F4C23C" stroke="#D19E1C" stroke-width="2.4"/>';
+    s += '<rect x="266" y="72" width="36" height="28" rx="7" fill="#F4C23C" stroke="#D19E1C" stroke-width="2.4"/>';
+    s += '<rect x="272" y="78" width="24" height="16" rx="4" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2"/>';
+    s += '<rect x="306" y="70" width="6" height="14" rx="3" fill="#5E6B78"/>';
+    s += '<g fill="#3A4450"><path d="M302 126 l8-16 h7 l-8 16 z"/><path d="M315 126 l8-16 h7 l-8 16 z"/><path d="M328 126 l8-16 h7 l-8 16 z"/></g>';
+    s += '<rect x="262" y="116" width="82" height="4" fill="#E2A81F"/>';
+    s += '<g fill="#4A5560"><circle cx="282" cy="134" r="8"/><circle cx="326" cy="134" r="8"/></g>';
+    s += '<g fill="#9AA6B2"><circle cx="282" cy="134" r="3.2"/><circle cx="326" cy="134" r="3.2"/></g>';
+    s += '<path d="M312 134 V147 M306 147 h12" stroke="#5E6B78" stroke-width="3.6" stroke-linecap="round"/>';
+
+    // ---- 手前の草地 ----
+    s += '<rect x="0" y="180" width="360" height="30" fill="#C9DEB0"/>';
+    s += '<g fill="#B7CF9C"><circle cx="120" cy="196" r="3"/><circle cx="150" cy="203" r="2.5"/><circle cx="236" cy="199" r="3"/><circle cx="266" cy="205" r="2.4"/><circle cx="86" cy="205" r="2.4"/></g>';
+
+    // ---- カラーコーン ----
+    s += '<polygon points="186,208 196,178 206,208" fill="#F08A3C"/><polygon points="191,194 201,194 203,201 189,201" fill="#FFF6E0"/><rect x="180" y="205" width="32" height="6" rx="3" fill="#D9742C"/>';
+
+    // ---- 作業員A（左・緑の旗） ----
+    s += '<g>';
+    s += '<rect x="43" y="186" width="12" height="19" rx="4" fill="#2E4660"/><rect x="59" y="186" width="12" height="19" rx="4" fill="#2E4660"/>';
+    s += '<rect x="40" y="201" width="17" height="8" rx="3.5" fill="#4A3B30"/><rect x="57" y="201" width="17" height="8" rx="3.5" fill="#4A3B30"/>';
+    s += '<rect x="38" y="164" width="38" height="32" rx="11" fill="#3E5A78"/>';
+    s += '<rect x="42" y="167" width="30" height="22" rx="7" fill="#F08A3C"/>';
+    s += '<rect x="48" y="168" width="4.5" height="20" fill="#FFF1B8"/><rect x="62" y="168" width="4.5" height="20" fill="#FFF1B8"/><rect x="43" y="176" width="28" height="4.5" fill="#FFF1B8"/>';
+    // 旗を持つ手
+    s += '<path d="M41 172 Q31 180 30 188" fill="none" stroke="#3E5A78" stroke-width="8" stroke-linecap="round"/>';
+    s += '<path d="M24 148 L31 190" stroke="#8A6F5C" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M24 148 L7 152 L12 164 L24 161 Z" fill="#2F9E6A" stroke="#24805A" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<circle cx="30" cy="189" r="4.8" fill="#FFE2C6"/>';
+    // もう片方の腕
+    s += '<path d="M72 173 Q79 180 80 186" fill="none" stroke="#3E5A78" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="187" r="4.8" fill="#FFE2C6"/>';
+    // 顔とヘルメット
+    s += '<circle cx="55" cy="155" r="12.5" fill="#FFE2C6"/>';
+    s += '<path d="M44 150 c-1 4 0 7 1 10 c-2-3-3-6-3-10 z M66 150 c1 4 0 7 -1 10 c2-3 3-6 3-10 z" fill="#4A3728"/>';
+    s += '<circle cx="50" cy="157" r="2.1" fill="#46301F"/><circle cx="61" cy="157" r="2.1" fill="#46301F"/>';
+    s += '<path d="M51 162 q4 4 8 0" fill="none" stroke="#A9603A" stroke-width="2.2" stroke-linecap="round"/>';
+    s += '<ellipse cx="46" cy="161" rx="3" ry="1.8" fill="#F7B5AA" opacity=".8"/><ellipse cx="65" cy="161" rx="3" ry="1.8" fill="#F7B5AA" opacity=".8"/>';
+    s += helmet(55, 150, 0.5, 2.6);
+    s += '</g>';
+
+    // ---- 作業員B（右・スパナ） ----
+    s += '<g>';
+    s += '<rect x="296" y="186" width="12" height="19" rx="4" fill="#2E4660"/><rect x="312" y="186" width="12" height="19" rx="4" fill="#2E4660"/>';
+    s += '<rect x="293" y="201" width="17" height="8" rx="3.5" fill="#4A3B30"/><rect x="310" y="201" width="17" height="8" rx="3.5" fill="#4A3B30"/>';
+    s += '<rect x="291" y="164" width="38" height="32" rx="11" fill="#3E5A78"/>';
+    s += '<rect x="295" y="167" width="30" height="22" rx="7" fill="#F08A3C"/>';
+    s += '<rect x="301" y="168" width="4.5" height="20" fill="#FFF1B8"/><rect x="315" y="168" width="4.5" height="20" fill="#FFF1B8"/><rect x="296" y="176" width="28" height="4.5" fill="#FFF1B8"/>';
+    // スパナを持つ腕
+    s += '<path d="M325 172 Q336 176 340 178" fill="none" stroke="#3E5A78" stroke-width="8" stroke-linecap="round"/>';
+    s += '<rect x="337" y="158" width="6.5" height="34" rx="3.2" fill="#C6D0D9" stroke="#7B8896" stroke-width="1.8"/>';
+    s += '<path d="M332 152 a9.5 9.5 0 1 1 16 0 l-5.2-4.2 v-3 a4 4 0 0 0 -5.6 0 v3 z" fill="#C6D0D9" stroke="#7B8896" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<circle cx="340" cy="179" r="4.8" fill="#FFE2C6"/>';
+    // もう片方の腕
+    s += '<path d="M293 173 Q286 180 285 186" fill="none" stroke="#3E5A78" stroke-width="8" stroke-linecap="round"/><circle cx="285" cy="187" r="4.8" fill="#FFE2C6"/>';
+    // 顔とヘルメット
+    s += '<circle cx="309" cy="155" r="12.5" fill="#FFE2C6"/>';
+    s += '<path d="M298 150 c-1 4 0 7 1 10 c-2-3-3-6-3-10 z M320 150 c1 4 0 7 -1 10 c2-3 3-6 3-10 z" fill="#4A3728"/>';
+    s += '<circle cx="304" cy="157" r="2.1" fill="#46301F"/><circle cx="315" cy="157" r="2.1" fill="#46301F"/>';
+    s += '<path d="M305 162 q4 4 8 0" fill="none" stroke="#A9603A" stroke-width="2.2" stroke-linecap="round"/>';
+    s += '<ellipse cx="300" cy="161" rx="3" ry="1.8" fill="#F7B5AA" opacity=".8"/><ellipse cx="319" cy="161" rx="3" ry="1.8" fill="#F7B5AA" opacity=".8"/>';
+    s += helmet(309, 150, 0.5, 2.6);
+    s += '</g>';
+
+    return svg('0 0 360 210', cls, s);
+  }
+
+  // ============================================================
+  // 作業員のマスコット（アバター）
+  // ============================================================
+  function worker(cls) {
+    var s = '<circle cx="60" cy="60" r="57" fill="#EAF3F9"/>';
+    // 旗（左手）
+    s += '<path d="M26 108 L20 72" stroke="#8A6F5C" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M20 72 L7 76 L11 87 L20 84 Z" fill="#2F9E6A" stroke="#24805A" stroke-width="1.6" stroke-linejoin="round"/>';
+    // 体と安全ベスト
+    s += '<path d="M30 106 c0-19 13-32 30-32 s30 13 30 32 z" fill="#3E5A78"/>';
+    s += '<path d="M40 106 c0-16 8-27 20-27 s20 11 20 27 z" fill="#F08A3C"/>';
+    s += '<rect x="47" y="81" width="5" height="26" fill="#FFF1B8"/><rect x="68" y="81" width="5" height="26" fill="#FFF1B8"/><rect x="43" y="93" width="34" height="5" fill="#FFF1B8"/>';
+    // 手をふる（右）
+    s += '<path d="M82 88 q13 -7 16 -22" fill="none" stroke="#3E5A78" stroke-width="10" stroke-linecap="round"/>';
+    s += '<circle cx="99" cy="62" r="6.5" fill="#FFE2C6"/>';
+    s += '<path d="M107 51 l4 -3 M109 59 l5 -1" stroke="#E2B98D" stroke-width="2.4" stroke-linecap="round"/>';
+    // 旗を持つ手（左）
+    s += '<path d="M38 88 q-9 6 -12 14" fill="none" stroke="#3E5A78" stroke-width="10" stroke-linecap="round"/>';
+    s += '<circle cx="25" cy="104" r="6" fill="#FFE2C6"/>';
+    // くび
+    s += '<rect x="53" y="68" width="14" height="10" rx="5" fill="#F5CDB0"/>';
+    // 顔
+    s += '<circle cx="60" cy="54" r="23" fill="#FFE2C6"/>';
+    // もみあげ
+    s += '<path d="M37 52 c-1 7 0 12 2 17 c-4-4-6-10-6-17 z M83 52 c1 7 0 12 -2 17 c4-4 6-10 6-17 z" fill="#4A3728"/>';
+    // 目・ほお・口
+    s += '<circle cx="51" cy="57" r="2.8" fill="#46301F"/><circle cx="69" cy="57" r="2.8" fill="#46301F"/>';
+    s += '<circle cx="52" cy="56" r="1" fill="#FFFFFF"/><circle cx="70" cy="56" r="1" fill="#FFFFFF"/>';
+    s += '<ellipse cx="45" cy="63.5" rx="4.2" ry="2.4" fill="#F7B5AA" opacity=".85"/><ellipse cx="75" cy="63.5" rx="4.2" ry="2.4" fill="#F7B5AA" opacity=".85"/>';
+    s += '<path d="M54 64 q6 6 12 0" fill="none" stroke="#A9603A" stroke-width="2.4" stroke-linecap="round"/>';
+    // ヘルメット
+    s += helmet(60, 51, 1.02, 2.2);
+    return svg('0 0 120 120', cls, s);
+  }
+
+  // ============================================================
+  // おいわいの作業員（30日目の結果・タイトル）
+  // ============================================================
+  function happy(cls) {
+    var s = '<circle cx="60" cy="62" r="54" fill="#FDF0D8"/>';
+    // きらきら
+    s += '<circle cx="18" cy="30" r="3" fill="#F3A9A2"/><circle cx="104" cy="26" r="3" fill="#8DB880"/><circle cx="12" cy="86" r="3" fill="#F7D27A"/><circle cx="108" cy="88" r="3" fill="#B7D3EE"/><circle cx="30" cy="14" r="2.6" fill="#B7D3EE"/><circle cx="92" cy="10" r="2.6" fill="#F3A9A2"/>';
+    s += sparkle(22, 50, 6, '#F7D27A') + sparkle(102, 58, 5, '#F3A9A2') + sparkle(60, 8, 4.5, '#8DB880');
+    s += star(100, 20, 8, '#F7D27A', '#E0AC3E', 2) + star(34, 16, 6, '#F7D27A', '#E0AC3E', 2);
+    // 体とベスト
+    s += '<path d="M30 122 c0-22 13-36 30-36 s30 14 30 36 z" fill="#3E5A78"/>';
+    s += '<path d="M40 122 c0-18 8-30 20-30 s20 12 20 30 z" fill="#F08A3C"/>';
+    s += '<rect x="47" y="93" width="5" height="29" fill="#FFF1B8"/><rect x="68" y="93" width="5" height="29" fill="#FFF1B8"/><rect x="43" y="105" width="34" height="5" fill="#FFF1B8"/>';
+    // 両手をあげる
+    s += '<path d="M38 96 Q24 88 20 72" fill="none" stroke="#3E5A78" stroke-width="9" stroke-linecap="round"/><circle cx="19" cy="69" r="5.5" fill="#FFE2C6"/>';
+    s += '<path d="M82 96 Q96 88 100 72" fill="none" stroke="#3E5A78" stroke-width="9" stroke-linecap="round"/><circle cx="101" cy="69" r="5.5" fill="#FFE2C6"/>';
+    s += '<path d="M106 62 l4 -3 M108 69 l5 0" stroke="#E2B98D" stroke-width="2.4" stroke-linecap="round"/>';
+    // 旗（左手）
+    s += '<path d="M19 72 L11 34" stroke="#8A6F5C" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M11 34 L34 38 L30 51 L12 49 Z" fill="#2F9E6A" stroke="#24805A" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += star(22, 43, 4, '#FFF6D6', null, 0);
+    // 顔
+    s += '<circle cx="60" cy="56" r="21" fill="#FFE2C6"/>';
+    s += '<path d="M40 55 c-1 6 0 10 2 14 c-4-4-5-9-5-14 z M80 55 c1 6 0 10 -2 14 c4-4 5-9 5-14 z" fill="#4A3728"/>';
+    // わらう目
+    s += '<path d="M44 58 q5.5 -6 11 0 M65 58 q5.5 -6 11 0" fill="none" stroke="#46301F" stroke-width="2.9" stroke-linecap="round"/>';
+    s += '<ellipse cx="41" cy="65" rx="4.4" ry="2.6" fill="#F7B5AA" opacity=".85"/><ellipse cx="79" cy="65" rx="4.4" ry="2.6" fill="#F7B5AA" opacity=".85"/>';
+    s += '<path d="M50 66 q10 12 20 0 z" fill="#C9644A" stroke="#A9603A" stroke-width="1.8" stroke-linejoin="round"/>';
+    // ヘルメット
+    s += helmet(60, 51, 0.94, 2.3);
+    return svg('0 0 120 120', cls, s);
+  }
+
+  // ============================================================
+  // 天気アイコン
+  // ============================================================
+  var CLOUD = '<path d="M9 21a4.5 4.5 0 0 1 0-9 6.5 6.5 0 0 1 12.5-1.5 5 5 0 0 1 1 10.5z" fill="#F4F8FC" stroke="#A9BED4" stroke-width="2" stroke-linejoin="round"/>';
+  function weather(key, cls) {
+    var s = '';
+    if (key === 'sunny') {
+      s += '<circle cx="16" cy="16" r="7" fill="#F6C453"/>';
+      s += '<g stroke="#EFA93B" stroke-width="2.6" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M25.2 6.8l-2.1 2.1M8.9 23.1l-2.1 2.1"/></g>';
+    } else if (key === 'cloudy') {
+      s += '<g transform="translate(0,3)">' + CLOUD + '</g>';
+    } else {
+      s += '<g transform="translate(0,-4)">' + CLOUD + '</g>';
+      s += '<g stroke="#7FB0E0" stroke-width="2.4" stroke-linecap="round"><path d="M10 24l-1 4M16 24l-1 4M22 24l-1 4"/></g>';
+    }
+    return svg('0 0 32 32', cls, s);
+  }
+
+  // ============================================================
+  // 工事メニューのイラスト（100x100）
+  // ============================================================
+
+  // 日常点検：レールに虫めがね
+  function jobTeiki(cls) {
+    var s = bgCircle();
+    // 地面のレール
+    s += '<g fill="#BFAE9C"><rect x="14" y="77" width="11" height="7" rx="2"/><rect x="32" y="77" width="11" height="7" rx="2"/><rect x="50" y="77" width="11" height="7" rx="2"/><rect x="68" y="77" width="11" height="7" rx="2"/></g>';
+    s += '<rect x="10" y="69" width="78" height="7" rx="3.5" fill="#6B7A8C"/><rect x="12" y="69" width="74" height="2.2" rx="1" fill="#98A8BA"/>';
+    // 虫めがね
+    s += '<path d="M64 62 L82 80" stroke="#8A5A32" stroke-width="9" stroke-linecap="round"/>';
+    s += '<path d="M66 64 L80 78" stroke="#C98A52" stroke-width="3" stroke-linecap="round"/>';
+    s += '<circle cx="50" cy="44" r="23" fill="#D6ECF8" fill-opacity=".9" stroke="#3E5A78" stroke-width="6.5"/>';
+    s += '<path d="M37 40 a15 15 0 0 1 10 -9" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>';
+    // 点検OKのバッジ
+    s += '<circle cx="76" cy="27" r="10" fill="#2F9E6A" stroke="#FFFFFF" stroke-width="2.5"/><path d="M71 27 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += sparkle(22, 28, 5.5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // レール交換：レールの断面とスパナ
+  function jobRail(cls) {
+    var s = bgCircle();
+    // レール（I形）
+    s += '<rect x="39" y="56" width="22" height="16" fill="#7C8B9D"/>';
+    s += '<rect x="14" y="44" width="72" height="12" rx="4.5" fill="#9EADBE" stroke="#5B6B7D" stroke-width="2.6"/><rect x="19" y="46.5" width="52" height="2.6" rx="1.3" fill="#FFFFFF" opacity=".55"/>';
+    s += '<rect x="18" y="70" width="64" height="14" rx="5" fill="#6B7A8C" stroke="#5B6B7D" stroke-width="2.6"/>';
+    s += '<circle cx="30" cy="50" r="2.6" fill="#4E5B6B"/><circle cx="70" cy="50" r="2.6" fill="#4E5B6B"/>';
+    // スパナ（斜めに重ねる）
+    s += '<g transform="rotate(-36 50 46)">';
+    s += '<rect x="22" y="41" width="40" height="11" rx="5.5" fill="#DCE3EA" stroke="#7B8896" stroke-width="2.6"/>';
+    s += '<path d="M66 34 a13 13 0 1 0 0 25 l-6 -5.5 v-14 z" fill="#DCE3EA" stroke="#7B8896" stroke-width="2.6" stroke-linejoin="round"/>';
+    s += '<circle cx="29" cy="46.5" r="3" fill="#7B8896"/>';
+    s += '</g>';
+    s += sparkle(82, 22, 6, '#F7D27A') + sparkle(18, 26, 4.5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // 分岐器整備：Y字のポイントと転てつレバー
+  function jobBunki(cls) {
+    var s = bgCircle();
+    // まくら木
+    s += '<g fill="#BFAE9C"><rect x="14" y="66" width="5" height="20" rx="2"/><rect x="26" y="66" width="5" height="20" rx="2"/><rect x="38" y="66" width="5" height="20" rx="2"/><rect x="50" y="66" width="5" height="20" rx="2"/><rect x="62" y="66" width="5" height="20" rx="2"/><rect x="74" y="66" width="5" height="20" rx="2"/>';
+    s += '<rect x="-2" y="-7" width="5" height="16" rx="2" transform="translate(60,62) rotate(42)"/><rect x="-2" y="-7" width="5" height="16" rx="2" transform="translate(72,48) rotate(42)"/><rect x="-2" y="-7" width="5" height="16" rx="2" transform="translate(82,34) rotate(38)"/></g>';
+    // 本線レール
+    s += '<rect x="8" y="69" width="84" height="5.5" rx="2.7" fill="#6B7A8C"/><rect x="8" y="69" width="84" height="1.8" fill="#98A8BA"/>';
+    s += '<rect x="8" y="80" width="84" height="5.5" rx="2.7" fill="#6B7A8C"/>';
+    // 分岐レール
+    s += '<path d="M44 71 Q68 70 82 34" fill="none" stroke="#6B7A8C" stroke-width="5.5" stroke-linecap="round"/>';
+    s += '<path d="M58 82 Q82 81 94 46" fill="none" stroke="#6B7A8C" stroke-width="5.5" stroke-linecap="round"/>';
+    s += '<path d="M46 69.5 Q68 68.5 80 38" fill="none" stroke="#98A8BA" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
+    // 転てつレバー
+    s += '<rect x="13" y="46" width="10" height="24" rx="3.5" fill="#F4C23C" stroke="#D19E1C" stroke-width="2"/>';
+    s += '<path d="M18 49 L29 34" stroke="#E2574C" stroke-width="5.5" stroke-linecap="round"/><circle cx="30" cy="32" r="5" fill="#E2574C"/>';
+    s += sparkle(84, 20, 5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // バラスト補充：砕石の山とシャベル
+  function jobBallast(cls) {
+    var s = bgCircle();
+    // 山
+    s += '<path d="M10 84 Q26 56 50 52 Q74 56 90 84 Z" fill="#CFC8BA" stroke="#A39C8D" stroke-width="2.4" stroke-linejoin="round"/>';
+    // 石ころ
+    s += '<g stroke="#8E8778" stroke-width="1.6">';
+    s += '<circle cx="34" cy="70" r="7" fill="#B4AC9D"/><circle cx="50" cy="63" r="8" fill="#D8D1C4"/><circle cx="64" cy="71" r="6.6" fill="#A79F90"/>';
+    s += '<circle cx="42" cy="78" r="5.6" fill="#C4BCAD"/><circle cx="57" cy="79" r="5.2" fill="#B9B2A4"/><circle cx="72" cy="79" r="4.4" fill="#C4BCAD"/><circle cx="25" cy="80" r="4.4" fill="#B9B2A4"/>';
+    s += '</g>';
+    // ハイライト
+    s += '<path d="M46 60 q4 -3 8 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".8"/>';
+    // シャベル
+    s += '<path d="M56 58 L72 62 L67 77 Q61 79 55 71 Z" fill="#B7C2CC" stroke="#6B7885" stroke-width="2.4" stroke-linejoin="round"/>';
+    s += '<path d="M72 60 L87 24" stroke="#A96B3A" stroke-width="5" stroke-linecap="round"/>';
+    s += '<path d="M82 22 Q92 22 90 31" fill="none" stroke="#A96B3A" stroke-width="4.4" stroke-linecap="round"/>';
+    s += sparkle(20, 34, 5, '#F7D27A') + sparkle(86, 62, 4, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // トンネル点検：トンネルの入り口とランプ
+  function jobTunnel(cls) {
+    var s = bgCircle();
+    // 山
+    s += '<path d="M8 86 Q10 40 50 33 Q90 40 92 86 Z" fill="#B7D3A0" stroke="#97B882" stroke-width="2.4" stroke-linejoin="round"/>';
+    // 入り口の石積み
+    s += '<path d="M23 86 L23 59 A27 27 0 0 1 77 59 L77 86 Z" fill="#C3CBD3" stroke="#7C8B9D" stroke-width="2.6" stroke-linejoin="round"/>';
+    s += '<path d="M23 70 H77 M23 78 H77 M36 38 V86 M64 38 V86" stroke="#9EABB8" stroke-width="1.8" opacity=".9"/>';
+    // トンネルの穴
+    s += '<path d="M32 86 L32 61 A18 18 0 0 1 68 61 L68 86 Z" fill="#2E3A48"/>';
+    // 中に伸びるレール
+    s += '<path d="M44 72 L39 87 M56 72 L61 87" stroke="#8B97A6" stroke-width="3.2" stroke-linecap="round"/>';
+    s += '<rect x="43" y="77" width="14" height="3.4" rx="1.5" fill="#BFAE9C"/><rect x="41" y="82" width="18" height="3.6" rx="1.5" fill="#BFAE9C"/>';
+    // ランプ
+    s += '<path d="M50 30 V40" stroke="#6B7885" stroke-width="2.4"/><rect x="44" y="40" width="12" height="9" rx="3.5" fill="#F7D27A" stroke="#D19E1C" stroke-width="2"/>';
+    s += '<circle cx="50" cy="52" r="13" fill="#F9E29B" opacity=".35"/>';
+    s += '<circle cx="50" cy="68" r="3.2" fill="#F9E29B"/>';
+    s += sparkle(82, 28, 4.5, '#F7D27A') + sparkle(16, 30, 4, '#F3A9A2');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // 橋りょう補修：赤いアーチ橋と川
+  function jobBridge(cls) {
+    var s = bgCircle();
+    // 川
+    s += '<ellipse cx="50" cy="82" rx="42" ry="11" fill="#A9D4EC"/>';
+    s += '<path d="M22 80 q6 -4 12 0 M42 86 q6 -4 12 0 M62 80 q6 -4 12 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>';
+    // 橋げた（橋脚）
+    s += '<rect x="26" y="58" width="9" height="24" rx="2.5" fill="#9AA6B2" stroke="#7B8896" stroke-width="1.8"/><rect x="65" y="58" width="9" height="24" rx="2.5" fill="#9AA6B2" stroke="#7B8896" stroke-width="1.8"/>';
+    // アーチ
+    s += '<path d="M13 52 Q50 10 87 52" fill="none" stroke="#D9574A" stroke-width="6.5" stroke-linecap="round"/>';
+    // つり材
+    s += '<g stroke="#D9574A" stroke-width="2.6" stroke-linecap="round"><path d="M30 38 V52 M40 32 V52 M50 30 V52 M60 32 V52 M70 38 V52"/></g>';
+    // 橋の上
+    s += '<rect x="8" y="50" width="84" height="9" rx="4" fill="#5E6B78"/><rect x="9" y="50" width="82" height="2.6" rx="1.3" fill="#98A8BA"/>';
+    // 小さな電車
+    s += '<rect x="34" y="40" width="30" height="10" rx="3.5" fill="#FFFDF8" stroke="#B7C5D1" stroke-width="1.8"/><rect x="37" y="43" width="6" height="4.5" rx="1.5" fill="#BFE2F3"/><rect x="46" y="43" width="6" height="4.5" rx="1.5" fill="#BFE2F3"/><rect x="55" y="43" width="6" height="4.5" rx="1.5" fill="#BFE2F3"/><rect x="34" y="47.5" width="30" height="2.6" fill="#3E7CB1"/>';
+    s += sparkle(84, 22, 5.5, '#F7D27A') + sparkle(16, 24, 4.5, '#F3A9A2');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // ============================================================
+  // 会社グレードアップのイラスト（100x100・角丸四角の背景）
+  // ============================================================
+  function gearBg() {
+    return '<rect x="4" y="4" width="92" height="92" rx="24" fill="#E8F1F8"/>';
+  }
+
+  // 作業班をふやす：3人の作業員
+  function gearCrew(cls) {
+    var s = gearBg();
+    // 地面
+    s += '<rect x="12" y="82" width="76" height="7" rx="3.5" fill="#CBDCE9"/>';
+    function buddy(cx, cy, k, front) {
+      var g = '<g transform="translate(' + cx + ' ' + cy + ') scale(' + k + ')">';
+      g += '<rect x="-13" y="4" width="26" height="28" rx="8" fill="#3E5A78"/>';
+      g += '<rect x="-9" y="8" width="18" height="21" rx="6" fill="#F08A3C"/>';
+      g += '<rect x="-5" y="9" width="3.4" height="19" fill="#FFF1B8"/><rect x="3" y="9" width="3.4" height="19" fill="#FFF1B8"/><rect x="-8" y="17" width="16" height="3.4" fill="#FFF1B8"/>';
+      g += '<circle cx="0" cy="-7" r="10" fill="#FFE2C6"/>';
+      g += '<circle cx="-3.6" cy="-6" r="1.7" fill="#46301F"/><circle cx="3.6" cy="-6" r="1.7" fill="#46301F"/>';
+      g += '<path d="M-3 -1 q3 3 6 0" fill="none" stroke="#A9603A" stroke-width="1.7" stroke-linecap="round"/>';
+      g += '<ellipse cx="-6.5" cy="-2.5" rx="2.3" ry="1.4" fill="#F7B5AA" opacity=".8"/><ellipse cx="6.5" cy="-2.5" rx="2.3" ry="1.4" fill="#F7B5AA" opacity=".8"/>';
+      g += '<path d="M-12 -10 c0 -9 5 -16 12 -16 s12 7 12 16 z" fill="#F5C33B" stroke="#D19E1C" stroke-width="1.8" stroke-linejoin="round"/>';
+      g += '<rect x="-15" y="-12" width="30" height="4.6" rx="2.3" fill="#F5C33B" stroke="#D19E1C" stroke-width="1.8"/>';
+      g += '</g>';
+      return g;
+    }
+    s += buddy(21, 48, 0.86);
+    s += buddy(79, 48, 0.86);
+    s += buddy(50, 42, 1.12);
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // 保線機械をととのえる：黄色い保線機械
+  function gearMachine(cls) {
+    var s = gearBg();
+    // レール
+    s += '<g fill="#BFAE9C"><rect x="16" y="82" width="9" height="6" rx="2"/><rect x="34" y="82" width="9" height="6" rx="2"/><rect x="52" y="82" width="9" height="6" rx="2"/><rect x="70" y="82" width="9" height="6" rx="2"/></g>';
+    s += '<rect x="10" y="80" width="80" height="5" rx="2.5" fill="#6B7A8C"/><rect x="12" y="80" width="76" height="1.6" fill="#98A8BA"/>';
+    // 排気
+    s += '<circle cx="80" cy="34" r="5" fill="#FFFFFF" opacity=".95"/><circle cx="87" cy="27" r="3.6" fill="#FFFFFF" opacity=".9"/><circle cx="92" cy="22" r="2.4" fill="#FFFFFF" opacity=".85"/>';
+    s += '<rect x="73" y="38" width="6" height="14" rx="2.5" fill="#5E6B78"/>';
+    // 運転台
+    s += '<rect x="20" y="26" width="32" height="26" rx="7" fill="#F4C23C" stroke="#D19E1C" stroke-width="2.4"/>';
+    s += '<rect x="25" y="31" width="22" height="15" rx="4" fill="#BFE2F3" stroke="#8FB4CB" stroke-width="2"/><path d="M29 35 h7" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>';
+    // 車体
+    s += '<rect x="16" y="48" width="68" height="32" rx="8" fill="#F4C23C" stroke="#D19E1C" stroke-width="2.4"/>';
+    s += '<rect x="16" y="68" width="68" height="4" fill="#E2A81F"/>';
+    // しま模様
+    s += '<g fill="#3A4450"><path d="M52 66 l7 -14 h6 l-7 14 z"/><path d="M63 66 l7 -14 h6 l-7 14 z"/><path d="M74 66 l7 -14 h2 l-7 14 z"/></g>';
+    // 車輪
+    s += '<g fill="#4A5560"><circle cx="32" cy="78" r="7.5"/><circle cx="68" cy="78" r="7.5"/></g>';
+    s += '<g fill="#9AA6B2"><circle cx="32" cy="78" r="3"/><circle cx="68" cy="78" r="3"/></g>';
+    s += sparkle(18, 24, 5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  // 安全教育をひろげる：ヘルメットと安全バッジ
+  function gearSafety(cls) {
+    var s = gearBg();
+    // ヘルメット
+    s += '<path d="M22 66 c0 -23 12 -39 28 -39 s28 16 28 39 z" fill="#F5C33B" stroke="#D19E1C" stroke-width="2.8" stroke-linejoin="round"/>';
+    s += '<path d="M45 28 q5 -2 10 0 l2 24 h-14 z" fill="#FBE08A"/>';
+    s += '<rect x="12" y="62" width="76" height="11" rx="5.5" fill="#F5C33B" stroke="#D19E1C" stroke-width="2.8"/>';
+    s += '<circle cx="50" cy="51" r="8" fill="#FFF9E6" stroke="#D19E1C" stroke-width="2"/>';
+    s += '<rect x="47.8" y="46.5" width="4.4" height="9" rx="1.2" fill="#2F8057"/><rect x="45.5" y="48.8" width="9" height="4.4" rx="1.2" fill="#2F8057"/>';
+    // 下の帯
+    s += '<rect x="20" y="82" width="60" height="6" rx="3" fill="#D5E2EC"/>';
+    // 安全バッジ
+    s += '<circle cx="78" cy="26" r="14" fill="#2F8057" stroke="#FFFFFF" stroke-width="3"/><path d="M71 26 l5 5 l9 -10" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += sparkle(20, 28, 4.5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
+  window.ILLUS = {
+    scene: scene,
+    worker: worker,
+    happy: happy,
+    weather: weather,
+    job: function (id, cls) {
+      switch (id) {
+        case 'teiki': return jobTeiki(cls);
+        case 'rail': return jobRail(cls);
+        case 'bunki': return jobBunki(cls);
+        case 'ballast': return jobBallast(cls);
+        case 'tunnel': return jobTunnel(cls);
+        case 'bridge': return jobBridge(cls);
+        default: return jobTeiki(cls);
+      }
+    },
+    gear: function (id, cls) {
+      switch (id) {
+        case 'crew': return gearCrew(cls);
+        case 'machine': return gearMachine(cls);
+        case 'safety': return gearSafety(cls);
+        default: return gearCrew(cls);
+      }
+    }
+  };
+})();
+
+</script>
+<script>
+/* ============================================================
+   線路メンテ経営記（シンプル版） - 画面まわり
+   1画面だけ。操作は「作業をはじめる」＋買い物ボタンだけ。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var E = window.Engine;
+  var I = window.ILLUS;
+  var SAVE_KEY = 'rail-maint-keiei-v1';
+
+  function $(sel) { return document.querySelector(sel); }
+  var viewEl, hudEl, overlayEl, sheetEl, titleEl, toastEl;
+
+  var S = null;
+  var sheetState = { mode: null, report: null };
+  var sheetSeq = 0;
+  var toastTimer = null;
+
+  function fmt(n) { return E.fmtMoney(n); }
+
+  // ---------- セーブ・ロード ----------
+  function save() {
+    if (!S) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function loadSave() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1 || typeof s.day !== 'number' || typeof s.money !== 'number' || !s.jobs || !s.gear) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function delSave() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  }
+
+  // ---------- トースト ----------
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  // ---------- ボトムシート ----------
+  function openSheet(html, center) {
+    sheetSeq++;
+    sheetEl.innerHTML = html;
+    overlayEl.classList.toggle('center', !!center);
+    overlayEl.classList.remove('hidden');
+    sheetEl.scrollTop = 0;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { overlayEl.classList.add('show'); });
+    });
+  }
+  function closeSheet() {
+    var seq = ++sheetSeq;
+    overlayEl.classList.remove('show');
+    sheetState = { mode: null, report: null };
+    setTimeout(function () {
+      if (seq !== sheetSeq) return;
+      overlayEl.classList.add('hidden');
+      sheetEl.innerHTML = '';
+    }, 230);
+  }
+
+  function animateNumber(el, target, dur) {
+    if (!el) return;
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * ease));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ============================================================
+  // タイトル画面
+  // ============================================================
+  function renderTitle() {
+    $('#title-badge').innerHTML = I.worker('');
+    $('#title-deco').innerHTML = I.job('rail') + I.job('bunki') + I.job('ballast');
+
+    var sv = loadSave();
+    var btns = $('#title-buttons');
+    var html = '';
+    if (sv) {
+      html += '<button class="btn big" data-act="title-continue" style="animation:none"><span>▶ つづきから</span><span class="big-sub">' + sv.day + '日目・所持金 ' + fmt(sv.money) + '・安全 ★' + E.starText(sv.rep) + '</span></button>';
+      html += '<button class="btn sec" data-act="title-new">✨ はじめから</button>';
+    } else {
+      html += '<button class="btn big" data-act="title-new" style="animation:none"><span>▶ はじめから</span><span class="big-sub">30日で線路メンテ会社をそだてよう</span></button>';
+    }
+    html += '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>';
+    btns.innerHTML = html;
+  }
+
+  function showTitleScreen() {
+    S = null;
+    sheetState = { mode: null, report: null };
+    $('#game').classList.add('hidden');
+    titleEl.classList.remove('hidden');
+    renderTitle();
+  }
+
+  function startNew() {
+    S = E.newGame();
+    save();
+    closeSheet();
+    showGame();
+  }
+
+  function showGame() {
+    titleEl.classList.add('hidden');
+    $('#game').classList.remove('hidden');
+    render(false);
+  }
+
+  // ============================================================
+  // HUD（日数・所持金・安全の3つだけ）
+  // ============================================================
+  function renderHUD() {
+    var done = Math.min(100, Math.round(((S.day - 1) / E.CFG.goalDays) * 100));
+    hudEl.innerHTML =
+      '<div class="hud-row">' +
+        '<div class="hud-pill day"><span class="pill-ico">📅</span><b>' + S.day + '</b><span class="pill-unit">日目</span></div>' +
+        '<div class="hud-pill money"><span class="pill-ico">💰</span><b>' + fmt(S.money) + '</b></div>' +
+        '<div class="hud-pill star"><span class="pill-ico">🦺</span><b>' + E.starText(S.rep) + '</b><span class="pill-unit">安全</span></div>' +
+      '</div>' +
+      '<div class="hud-bar"><i style="width:' + done + '%"></i></div>';
+  }
+
+  function render(keepScroll) {
+    var st = viewEl.scrollTop;
+    renderHUD();
+    viewEl.innerHTML = viewHome();
+    viewEl.scrollTop = keepScroll ? st : 0;
+  }
+
+  function refresh() {
+    save();
+    render(true);
+  }
+
+  // ============================================================
+  // メイン画面
+  // ============================================================
+  function viewHome() {
+    var m = E.calc(S);
+    var w = m.weather;
+    var remaining = E.CFG.goalDays - S.day + 1;
+    var goalText = (S.goalDone || remaining < 1)
+      ? '🎉 ランクはっぴょうは終わったよ。このまま会社をそだて続けよう！'
+      : '🎯 30日目にランクはっぴょう！（あと' + remaining + '日）';
+
+    var html = '';
+
+    // --- ヒーロー ---
+    html += '<section class="card hero">' +
+      '<div class="hero-art">' + I.scene('scene-svg') + '</div>' +
+      '<div class="owner-row">' +
+        '<div class="owner-avatar">' + I.worker('worker-svg') + '</div>' +
+        '<div class="bubble">' +
+          '<div class="bubble-wx">' + I.weather(w.key, 'wx-svg') + '<span>' + w.label + '・' + w.note + '</span></div>' +
+          '<div class="bubble-main">今日は <b>約' + m.sites + 'か所</b> の依頼がきそう！<br><span>売上よそう <b>' + fmt(m.expectedSales) + '</b></span></div>' +
+          (m.full ? '<div class="bubble-warn">😥 作業班が足りず ' + (Math.round(m.potential) - m.capacity) + 'か所ほど断りそう…</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<button class="btn big hero-open" data-act="open"><span>🛠️ 作業をはじめる</span></button>' +
+      '<div class="hero-goal">' + goalText + '</div>' +
+    '</section>';
+
+    // --- 工事メニュー ---
+    html += '<div class="sec-h"><span>🛠️ 工事メニューをふやす</span><small>よこにスワイプ →</small></div>';
+    html += '<div class="menu-scroll">';
+    E.JOBS.forEach(function (item) { html += jobCard(item); });
+    html += '</div>';
+
+    // --- 会社グレードアップ ---
+    html += '<div class="sec-h"><span>🏢 会社をグレードアップ</span><small>それぞれ3回まで</small></div>';
+    html += '<div class="shop-list">';
+    E.GEAR.forEach(function (def) { html += gearCard(def); });
+    html += '</div>';
+
+    return html;
+  }
+
+  function jobCard(item) {
+    if (S.jobs[item.id]) {
+      var eff = item.cost === 0 ? item.note : ('単価 +' + fmt(item.ticket) + ' ／ 安全 +' + item.rep);
+      return '<div class="menu-card owned">' +
+        '<div class="menu-illus">' + I.job(item.id) + '</div>' +
+        '<div class="menu-name">' + item.name + '</div>' +
+        '<div class="menu-effect">' + eff + '</div>' +
+        '<div class="menu-foot"><span class="owned-badge">✔ 請負中</span></div>' +
+      '</div>';
+    }
+    var poor = S.money < item.cost;
+    return '<div class="menu-card locked">' +
+      '<div class="menu-illus">' + I.job(item.id) + '</div>' +
+      '<div class="menu-name">' + item.name + '</div>' +
+      '<div class="menu-effect">単価 +' + fmt(item.ticket) + '<br>安全 +' + item.rep + '</div>' +
+      '<div class="menu-foot"><button class="btn sm" data-act="job" data-id="' + item.id + '"' + (poor ? ' disabled' : '') + '>導入 ' + fmt(item.cost) + '</button></div>' +
+    '</div>';
+  }
+
+  function gearCard(def) {
+    var lv = S.gear[def.id];
+    var cost = E.gearCost(S, def.id);
+    var max = cost === null;
+    var dots = '';
+    for (var i = 0; i < E.CFG.maxLevel; i++) {
+      dots += '<span' + (i < lv ? '' : ' class="off"') + '>' + (i < lv ? '●' : '○') + '</span>';
+    }
+    var desc;
+    if (def.id === 'crew') {
+      var cap = E.CFG.baseCapacity + lv * E.CFG.crewStep;
+      desc = max ? ('1日に ' + cap + 'か所まで回れる！') : ('回れる現場 ' + cap + 'か所 → ' + (cap + E.CFG.crewStep) + 'か所');
+    } else if (def.id === 'machine') {
+      desc = '依頼 +' + E.CFG.machineSites + 'か所 ／ 単価 +' + fmt(E.CFG.machineTicket);
+    } else {
+      desc = '安全 +' + E.CFG.safetyRep + '（★ +' + (E.CFG.safetyRep / 20).toFixed(1) + '）';
+    }
+    return '<div class="shop-card' + (max ? ' maxed' : '') + '">' +
+      '<div class="shop-illus">' + I.gear(def.id) + '</div>' +
+      '<div class="shop-info">' +
+        '<div class="shop-name">' + def.name + ' <span class="dots">' + dots + '</span></div>' +
+        '<div class="shop-desc">' + desc + '</div>' +
+      '</div>' +
+      (max
+        ? '<span class="shop-max">MAX</span>'
+        : '<button class="btn sm shop-btn" data-act="gear" data-key="' + def.id + '"' + (S.money < cost ? ' disabled' : '') + '>' + fmt(cost) + '</button>') +
+    '</div>';
+  }
+
+  // ============================================================
+  // 1日の結果シート
+  // ============================================================
+  function showResult(r) {
+    sheetState = { mode: 'result', report: r };
+    var w = r.weather;
+    var fullNoLost = r.lost === 0 && r.served >= r.capacity;
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="res">' +
+        '<div class="res-head">' +
+          '<div class="res-avatar">' + I.worker('') + '</div>' +
+          '<div>' +
+            '<div class="res-day">' + r.day + '日目の作業、おつかれさま！</div>' +
+            '<div class="res-wx">' + I.weather(r.weatherKey) + '<span>' + w.label + '・' + w.note + '</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="res-label">今日の売上</div>' +
+        '<div class="res-money" id="res-money">0万円</div>' +
+        '<div class="res-tags">' +
+          '<span class="tag">🛠️ 作業した現場 <b>' + r.served + 'か所</b></span>' +
+          (r.lost > 0 ? '<span class="tag warn">😥 断った依頼 ' + r.lost + 'か所</span>' : '') +
+          (fullNoLost ? '<span class="tag">💪 フル稼働！</span>' : '') +
+        '</div>' +
+        '<div class="res-rows">' +
+          '<div class="res-row"><span>1か所あたり単価</span><b>' + fmt(r.ticket) + '</b></div>' +
+          '<div class="res-row"><span>安全</span><b>★' + E.starText(r.repAfter) + '<em class="up">+' + r.repGain.toFixed(1) + '</em></b></div>' +
+          '<div class="res-row"><span>所持金</span><b>' + fmt(r.moneyAfter) + '</b></div>' +
+        '</div>' +
+        (r.lost > 0 ? '<div class="note warn">💡 作業班が足りず、断った依頼があるよ。下の「作業班をふやす」で、もっと現場を回れるようにしよう！</div>' : '') +
+        '<div class="sheet-action"><button class="btn big" data-act="result-next"><span>' + (r.goal ? '🏆 30日間の成績を見る' : 'つぎの日へ ▶') + '</span></button></div>' +
+      '</div>';
+    openSheet(html, false);
+    animateNumber($('#res-money'), r.sales, 650);
+  }
+
+  // ============================================================
+  // 30日目の成績発表シート
+  // ============================================================
+  function showGoal(g) {
+    sheetState = { mode: 'goal', report: null };
+    var tiers = E.RANKS.filter(function (r) { return isFinite(r.min); }).map(function (r) { return r.rank + ' ' + fmt(r.min); }).join(' ／ ');
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="goal">' +
+        '<div class="goal-kicker">30日間の作業、おつかれさま！</div>' +
+        '<div class="goal-top">' +
+          '<div class="goal-illus">' + I.happy('') + '</div>' +
+          '<div class="goal-rank ' + g.rank + '">' + g.rank + '</div>' +
+        '</div>' +
+        '<div class="goal-title">' + g.title + '</div>' +
+        '<p class="goal-comment">' + g.comment + '</p>' +
+        '<div class="goal-score-label">30日間の売上</div>' +
+        '<div class="goal-score">' + fmt(g.totalSales) + '</div>' +
+        '<div class="goal-stats">' +
+          '<div><span>のべ作業現場</span><b>' + g.totalSites + 'か所</b></div>' +
+          '<div><span>さいごの安全</span><b>★' + g.stars.toFixed(1) + '</b></div>' +
+        '</div>' +
+        '<div class="goal-next">ランクの目安：' + tiers + '</div>' +
+        '<button class="btn big" data-act="goal-continue"><span>🛠️ このままつづける</span></button>' +
+        '<button class="btn ghost" data-act="goal-title">タイトルへ</button>' +
+      '</div>';
+    openSheet(html, false);
+  }
+
+  // ============================================================
+  // あそびかた・確認シート
+  // ============================================================
+  function showHowto() {
+    var ranks = E.RANKS.map(function (r) {
+      var minTxt = r.rank === 'D' ? fmt(E.RANKS[E.RANKS.length - 2].min) + '未満' : fmt(r.min) + '以上';
+      return '<div class="howto-rank"><span class="rl ' + r.rank + '">' + r.rank + '</span><span class="rt">' + r.title + '</span><span class="rm">' + minTxt + '</span></div>';
+    }).join('');
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="howto-title">📖 あそびかた</div>' +
+      '<ul class="howto-list">' +
+        '<li><span class="num">1</span><div><b>「🛠️ 作業をはじめる」</b>をタップすると1日の仕事スタート。鉄道会社から届いた依頼をこなして、売上が会社に入るよ。</div></li>' +
+        '<li><span class="num">2</span><div>売上で<b>工事メニュー</b>や<b>会社のグレードアップ</b>を買おう。単価・安全・作業班が増えて、もっと売上が伸びる！</div></li>' +
+        '<li><span class="num">3</span><div>会社の<b>安全（★）</b>が上がると、毎日届く依頼が増えるよ。安全は作業・工事メニュー・安全教育でアップ。</div></li>' +
+        '<li><span class="num">4</span><div><b>30日目</b>に「30日間の売上」でランクはっぴょう！ その後もエンドレスで続けられるよ。</div></li>' +
+      '</ul>' +
+      '<div class="howto-ranks">' + ranks + '</div>' +
+      '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
+    openSheet(html, true);
+  }
+
+  function showConfirmNew() {
+    var sv = loadSave();
+    var note = sv ? '（' + sv.day + '日目・所持金 ' + fmt(sv.money) + ' のデータが消えます）' : '';
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="confirm-title">はじめから始めますか？</div>' +
+      '<div class="note warn">保存中のデータ' + note + '</div>' +
+      '<div class="confirm-btns"><button class="btn sec" data-act="close-sheet">やめる</button><button class="btn" data-act="confirm-new">はじめから</button></div>';
+    openSheet(html, true);
+  }
+
+  // ============================================================
+  // 操作
+  // ============================================================
+  function onClick(ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el) {
+      if (ev.target === overlayEl && overlayEl.classList.contains('center')) closeSheet();
+      return;
+    }
+    var act = el.dataset.act;
+
+    if (act === 'title-new') { if (loadSave()) showConfirmNew(); else startNew(); return; }
+    if (act === 'title-continue') {
+      var sv = loadSave();
+      if (!sv) { renderTitle(); return; }
+      S = sv;
+      if (!S.today || S.today.day !== S.day) E.prepareDay(S);
+      showGame();
+      return;
+    }
+    if (act === 'title-howto') { showHowto(); return; }
+    if (act === 'confirm-new') { startNew(); return; }
+    if (act === 'close-sheet') { closeSheet(); return; }
+    if (act === 'goal-continue') {
+      save(); closeSheet();
+      render(false);
+      viewEl.scrollTop = 0;
+      toast('このまま会社をそだてよう！');
+      return;
+    }
+    if (act === 'goal-title') { save(); closeSheet(); setTimeout(showTitleScreen, 30); return; }
+
+    if (!S) return;
+
+    switch (act) {
+      case 'open': {
+        var rep = E.simulateDay(S);
+        showResult(rep);
+        break;
+      }
+      case 'result-next': {
+        var r = sheetState.report;
+        if (!r) { closeSheet(); break; }
+        if (r.goal) { showGoal(r.goal); break; }
+        save();
+        closeSheet();
+        render(false);
+        viewEl.scrollTop = 0;
+        break;
+      }
+      case 'job': {
+        var rm = E.buyJob(S, el.dataset.id);
+        toast(rm.msg);
+        if (rm.ok) refresh();
+        break;
+      }
+      case 'gear': {
+        var rs = E.buyGear(S, el.dataset.key);
+        toast(rs.msg);
+        if (rs.ok) refresh();
+        break;
+      }
+      default: break;
+    }
+  }
+
+  // ============================================================
+  // 起動
+  // ============================================================
+  function init() {
+    viewEl = $('#view');
+    hudEl = $('#hud');
+    overlayEl = $('#overlay');
+    sheetEl = $('#sheet');
+    titleEl = $('#title-screen');
+    toastEl = $('#toast');
+
+    document.addEventListener('click', onClick);
+    window.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && overlayEl.classList.contains('center') && !overlayEl.classList.contains('hidden')) closeSheet();
+    });
+    renderTitle();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
