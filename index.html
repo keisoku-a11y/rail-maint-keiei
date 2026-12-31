@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="線路メンテ経営記">
-<meta name="description" content="毎日1つの判断を2〜3の選択肢から選んで、線路メンテナンス会社を30日でそだてる経営シミュレーション。選ぶたびに安全・信頼・経験が積み重なって成果が連鎖し、鉄道保全の知識が自然に身につきます。">
-<title>線路メンテ経営記 〜線路を守る会社を30日でそだてよう〜</title>
+<meta name="description" content="小さな保線会社「ひばり野保線」の30日間を描く、物語つき経営シミュレーション。毎朝の物語の場面と、1日1つの判断。選んだ積み重ねが会社をそだて、物語の選択が結末を変えます。">
+<title>線路メンテ経営記 〜小さな保線会社の30日間の物語〜</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -493,6 +493,97 @@ details.nb-item[open] summary::after { content: '−'; }
   #sheet { padding-left: 27px; padding-right: 14px; }
 }
 
+/* ============================================================
+   物語（朝の場面・物語の選択・人物名鑑・結末）
+   ============================================================ */
+.title-subbtns { display: flex; gap: 8px; }
+.title-subbtns .btn { flex: 1; min-height: 38px; padding: 5px 6px; font-size: 12.5px; }
+
+.story { padding-top: 2px; }
+.story-head { border-bottom: 1.5px solid var(--ink); padding-bottom: 7px; }
+.story-ch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.story-ch-label { font-family: var(--mincho); font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: .08em; }
+.story-ch-no { font-size: 10.5px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.story-meta { display: flex; align-items: center; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+.story-day { display: inline-block; background: var(--ink); color: #fbf4e2; font-size: 10px; font-weight: 900; letter-spacing: .12em; padding: 1px 6px 0; border-radius: 2px; white-space: nowrap; }
+.story-place { font-size: 11px; font-weight: 800; color: var(--ink-soft); line-height: 1.5; }
+
+.story-chapter { margin-top: 12px; padding: 10px 2px 12px 14px; border-left: 4px solid var(--red); background: linear-gradient(90deg, rgba(191, 63, 45, .09), rgba(191, 63, 45, 0) 78%); }
+.story-chapter-kicker { font-family: var(--mincho); font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--red); }
+.story-chapter-title { margin: 2px 0 0; font-family: var(--mincho); font-size: 24px; line-height: 1.35; font-weight: 700; letter-spacing: .08em; color: var(--ink); }
+.story-chapter-sub { margin: 5px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.75; }
+
+.story-log { margin-top: 4px; }
+.story-log[data-act] { cursor: pointer; }
+.story-line { padding: 10px 1px; border-bottom: 1px solid var(--rule-soft); }
+.story-line.narr { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.85; padding-left: 10px; border-left: 2px solid var(--rule); }
+.story-line.narr p { margin: 0; }
+.story-line.spk { display: flex; gap: 10px; align-items: flex-start; }
+.spk-face { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; border: 1.5px solid #35424f; background: #fffdf5; box-shadow: 2px 2px 0 rgba(34, 48, 60, .14); }
+.spk-face .illus { width: 100%; height: 100%; display: block; }
+.spk-body { flex: 1; min-width: 0; }
+.spk-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; font-size: 12px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+.spk-name::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex: none; align-self: center; }
+.spk-name small { font-size: 9.5px; font-weight: 700; color: var(--ink-soft); }
+.spk-text { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.8; }
+.who-you .spk-name::before { background: var(--ochre); }
+.who-iwata .spk-name::before { background: #6c6656; }
+.who-hinata .spk-name::before { background: #d9772b; }
+.who-misaki .spk-name::before { background: #3e739f; }
+.who-takano .spk-name::before { background: #8e3b3b; }
+.who-toki .spk-name::before { background: #5c8a4a; }
+.story-line.new { animation: lineIn .26s ease; }
+@keyframes lineIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.story-next-btn, .story-done-btn { margin-top: 14px; }
+.story-choice { margin-top: 14px; }
+.story-outcome { margin-top: 14px; padding: 10px 0 10px 13px; border-left: 4px solid var(--blue-d); background: linear-gradient(90deg, rgba(47, 76, 122, .09), rgba(47, 76, 122, 0) 82%); }
+.outcome-kicker { font-size: 10.5px; font-weight: 900; letter-spacing: .12em; color: var(--blue-d); }
+.outcome-choice { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.5; }
+.outcome-emoji { flex: none; }
+.outcome-text { margin: 5px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.85; }
+.tag.t-story { color: var(--blue-d); }
+.tag.t-story::before { border-radius: 50%; background: var(--blue-d); }
+
+.page-foot { flex-wrap: wrap; gap: 2px 16px; }
+
+/* 人物名鑑 */
+.cast-item { display: flex; gap: 11px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed #cfc5aa; }
+.cast-face { flex: none; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; border: 1.5px solid #35424f; background: #fffdf5; box-shadow: 2px 2px 0 rgba(34, 48, 60, .12); display: flex; align-items: center; justify-content: center; }
+.cast-face .illus { width: 100%; height: 100%; display: block; }
+.cast-body { flex: 1; min-width: 0; }
+.cast-name { font-size: 13.5px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+.cast-name small { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+.cast-body p { margin: 3px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.75; }
+.cast-item.locked .cast-face { border-style: dashed; border-color: #b9af98; background: #efe6cf; color: #9a937f; }
+.cast-q { font-family: var(--mincho); font-size: 24px; font-weight: 700; color: #9a937f; }
+.cast-item.locked .cast-name { color: #8a8472; }
+.cast-item.locked .cast-body p { color: #98917e; }
+
+/* 結末（竣工報告書の冒頭） */
+.goal-ending { margin-top: 10px; padding: 11px 12px 12px; border: 1.5px solid var(--ink); border-radius: 3px; text-align: left; background: #fffdf5; box-shadow: 3px 3px 0 rgba(34, 48, 60, .12); }
+.goal-ending.tone-bridge { background: linear-gradient(180deg, #fff5d8, #fffdf5); border-color: #8a5510; }
+.goal-ending.tone-expose { background: linear-gradient(180deg, #e9f2fa, #fffdf5); border-color: var(--blue-d); }
+.goal-ending.tone-cover { background: linear-gradient(180deg, #e6e5e1, #f6f3ea); border-color: #4a4a48; }
+.ge-kicker { font-size: 10px; font-weight: 900; letter-spacing: .12em; color: var(--red); }
+.goal-ending.tone-bridge .ge-kicker { color: #8a5510; }
+.goal-ending.tone-expose .ge-kicker { color: var(--blue-d); }
+.goal-ending.tone-cover .ge-kicker { color: #4a4a48; }
+.ge-title { margin-top: 3px; font-family: var(--mincho); font-size: 23px; font-weight: 700; letter-spacing: .06em; color: var(--ink); line-height: 1.4; }
+.ge-lead { margin: 5px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-2); line-height: 1.7; }
+.ge-body { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #c9bfa4; }
+.ge-body p { margin: 0 0 5px; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.8; }
+.ge-body .ge-close { margin: 7px 0 0; font-family: var(--mincho); font-weight: 700; color: var(--ink); }
+.goal-sep { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-family: var(--mincho); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--ink-soft); white-space: nowrap; }
+.goal-sep::before, .goal-sep::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+@media (max-width: 340px) {
+  .story-chapter-title { font-size: 21px; }
+  .spk-text { font-size: 13px; }
+  .ge-title { font-size: 20px; }
+  .spk-face { width: 40px; height: 40px; }
+}
+
 </style>
 </head>
 <body>
@@ -506,9 +597,9 @@ details.nb-item[open] summary::after { content: '−'; }
       <div class="title-badge" id="title-badge"></div>
       <div class="title-kicker">RAILWAY MAINTENANCE GAME</div>
       <h1 class="title-main">線路メンテ<br>経営記</h1>
-      <p class="title-sub">1日1つの判断で、線路を守る会社を30日そだてよう。</p>
+      <p class="title-sub">1日1つの判断と物語で、線路を守る会社を30日そだてよう。</p>
       <div class="title-buttons" id="title-buttons"></div>
-      <div class="title-foot">スマホ・PC両対応 ｜ 自動保存 ｜ 保線手帳つき</div>
+      <div class="title-foot">スマホ・PC両対応 ｜ 自動保存 ｜ 手帳・人物名鑑つき</div>
     </div>
     <div class="title-deco" id="title-deco"></div>
   </section>
@@ -527,6 +618,787 @@ details.nb-item[open] summary::after { content: '−'; }
   <!-- トースト -->
   <div id="toast" role="status"></div>
 </div>
+<script>
+/* ============================================================
+   線路メンテ経営記 - ストーリーデータ
+   「ひばり野保線」30日間の物語。
+   ・毎日の朝に1場面（台詞のやりとり）が入る
+   ・要所で「物語の選択」があり、フラグ（storyFlags）が結末を変える
+   ・ここには文章と選択肢のデータだけを置く（計算は engine.js）
+   ============================================================ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.STORY = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // ---------- 登場人物 ----------
+  const SPEAKERS = {
+    you:    { name: '社長（あなた）',   role: 'ひばり野保線' },
+    iwata:  { name: '岩田 鉄平',       role: '現場監督・58歳' },
+    hinata: { name: '篠原 ひなた',     role: '新人作業員・22歳' },
+    misaki: { name: '御崎 涼子',       role: '北都鉄道 保線課長・34歳' },
+    takano: { name: '鷹野 豪',         role: '大東保線 営業部長・48歳' },
+    toki:   { name: '佐伯 トキ',       role: 'ひばり坂商店街 会長・78歳' }
+  };
+
+  // ---------- 人物名鑑（解放日つき） ----------
+  const CHARACTERS = [
+    { id: 'you',    unlockDay: 1,  bio: 'ひばり野保線の若き社長。父の代から続く小さな会社を、たった1人で継いだ。残金50万円からの再出発。' },
+    { id: 'iwata',  unlockDay: 1,  bio: '無口で厳しい現場監督。線路のことは「歩いて見ろ」が口ぐせ。25年前まで大手・大東保線にいた過去を持つ。' },
+    { id: 'hinata', unlockDay: 1,  bio: 'やる気だけは一人前の新人作業員。祖父も線路の工事をしていた。人の何倍もよく聞こえる「耳」の持ち主。' },
+    { id: 'misaki', unlockDay: 4,  bio: '北都鉄道の保線課長。大手の名前より現場の実力で会社を選ぶ、冷静で公平な技術者。父も鉄道マン。' },
+    { id: 'takano', unlockDay: 5,  bio: '大東保線の営業部長。笑顔で強引な提案をしてくる。25年前は現場の課長だった。' },
+    { id: 'toki',   unlockDay: 24, bio: 'ひばり坂商店街の会長。沿線の小さな異変を、誰よりも長く見てきた。通学路の踏切を心配している。' }
+  ];
+
+  // ---------- 章 ----------
+  const CHAPTERS = [
+    { no: 1, title: 'どん底のプレハブ',   from: 1,  to: 5,  sub: '残金50万円、社員はたった1人。そこに、ひとりの新人がやってきた。' },
+    { no: 2, title: '白鳥橋の記憶',       from: 6,  to: 12, sub: '25年前、何があったのか。祖父の写真が、岩田の沈黙を揺さぶる。' },
+    { no: 3, title: '見えない亀裂',       from: 13, to: 20, sub: '大東保線の一括受注が迫る。橋に滲む、白い粉の正体。' },
+    { no: 4, title: '嵐の夜へ',           from: 21, to: 26, sub: '台風が近づく。白鳥橋で、あなたは会社と真実のどちらを選ぶのか。' },
+    { no: 5, title: '夜明けの線路',       from: 27, to: 30, sub: '嵐が去ったあとに残るもの。30日間の物語が、いま結実する。' }
+  ];
+
+  function L(who, text) { return { who: who, text: text }; }
+  function F(s) { return (s && s.storyFlags) || {}; }
+  function chapterOf(day) {
+    for (let i = 0; i < CHAPTERS.length; i++) if (day >= CHAPTERS[i].from && day <= CHAPTERS[i].to) return CHAPTERS[i];
+    return null;
+  }
+
+  // ---------- 30日分の場面 ----------
+  // 各日: { place, lines(s) -> [ {who, text} ], choice? }
+  const SCENES = {
+
+    // ===== 第1章 どん底のプレハブ =====
+    1: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 朝',
+        lines: [
+          L('n', 'ひばり野線の沿線にある、古いプレハブ。ここがあなたの会社「ひばり野保線」のすべてだ。'),
+          L('n', '創業は父の代。だが去年、大手・大東保線に大口の仕事を奪われ、社員はたった1人。手元の現金も、心もとない。'),
+          L('iwata', '「社長。今月の口座、見ましたか。残り50万円です。来月の家賃を払ったら、おしまいですよ」'),
+          L('you', '「わかってる。でも、まだ仕事はある。線路は、誰かが守らないといけないんだ」'),
+          L('iwata', '「…へっ。その言葉、嫌いじゃないですよ」'),
+          L('n', 'そのとき、事務所のドアが勢いよく開いた。'),
+          L('hinata', '「あのっ! 面接に来ました、篠原ひなた、22歳です! ここで線路の仕事をさせてください!」'),
+          L('iwata', '「面接? 募集なんて出してないぞ」'),
+          L('hinata', '「貼ってありましたよ。ほら、『作業員募集・給料は気持ち』って」'),
+          L('you', '「…それは僕が書いた。採用する。今日から来てくれ」'),
+          L('iwata', '「社長!? 金もないのに人を雇うんですか!?」'),
+          L('you', '「人は、いちばんの設備だよ。行こう、今日の現場へ」')
+        ]
+      };
+    },
+    2: function () {
+      return {
+        place: 'ひばり野線 現場 ／ 朝',
+        lines: [
+          L('n', 'ひなたの初現場。ぶかぶかのヘルメットが、風でずり落ちそうになっている。'),
+          L('hinata', '「うわあ…線路って、思ったより広いんですね。テレビで見るより、ずっと」'),
+          L('iwata', '「いいか、新人。線路はな、歩いて見るのがいちばんよくわかる。レールの傷、ボルトのゆるみ、石のへこみ。目と、足と、耳でな」'),
+          L('hinata', '「耳?」'),
+          L('iwata', '「列車が通る音を聞けば、どこかおかしいってのがわかるもんだ。…まあ、お前にはまだ早いか」'),
+          L('hinata', '「おじいちゃんも、同じこと言ってました。『線路の音で、線路の機嫌がわかる』って」'),
+          L('iwata', '「…おじいちゃん? 何をしてた人だ」'),
+          L('hinata', '「昔、線路の工事をしてたって。もう10年くらい前に死んじゃいましたけど」'),
+          L('n', '岩田は何か言いかけて、口をつぐんだ。その横顔に、ひなたは気づいていない。')
+        ]
+      };
+    },
+    3: function () {
+      return {
+        place: '現場事務所 ／ 夕方',
+        lines: [
+          L('n', '今日は終電後のレール交換。ひばり野線の信用をかけた、大事な夜になる。'),
+          L('iwata', '「使える時間は、終電から始発まで約2時間。段取りを間違えたら、終わりです」'),
+          L('hinata', '「あの…岩田さん。この線路、継ぎ目を歩くと、ちょっと変な音がする気がするんですけど」'),
+          L('iwata', '「…気のせいだ。いや、気のせいじゃないかもな。今夜、ちゃんと見てみよう」'),
+          L('n', '今夜の判断が、会社の行く先を左右する。')
+        ]
+      };
+    },
+    4: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 午後',
+        lines: [
+          L('n', '午後、一張羅のスーツを着た女性が事務所を訪ねてきた。北都鉄道の保線課長・御崎涼子さん。'),
+          L('misaki', '「初めまして。北都鉄道の御崎です。ひばり野線の点検を、御社にお願いできないかと思いまして」'),
+          L('iwata', '「…北都鉄道さんが、うちみたいな会社に? 大東保線さんがあるでしょう」'),
+          L('misaki', '「ええ。でも、私は大手さんの名前より、現場で何ができるかで選びたいんです。それに――」'),
+          L('misaki', '「白鳥橋のことを、父から聞いていました。25年前に補修工事があったそうですね」'),
+          L('n', '岩田の手が、ぴたりと止まった。'),
+          L('iwata', '「…古い話です。もう、誰も覚えちゃいない」'),
+          L('misaki', '「覚えている人もいます。では、現場を見せていただけますか」')
+        ]
+      };
+    },
+    5: function (s) {
+      return {
+        place: 'ひばり野保線 事務所前 ／ 夕方',
+        lines: [
+          L('n', 'その日の夕方。事務所の前に、黒い高級車が静かに停まった。'),
+          L('takano', '「お久しぶりです、岩田さん。…いや、社長さん、かな? 大東保線の鷹野です」'),
+          L('n', '鷹野豪。大東保線の営業部長。にこやかな笑顔の奥に、値踏みするような目が光っている。'),
+          L('takano', '「御社の噂は耳にしています。なかなか健気にやっておられるようで。そこで提案です。うちの下請けになりませんか」'),
+          L('takano', '「月50万円分の仕事を保証します。そのかわり――白鳥橋の再補修には、手を出さないでいただきたい」'),
+          L('n', '岩田の顔から、血の気が引いた。鷹野は、その反応を楽しむように笑っている。'),
+          L('hinata', '「白鳥橋って…どうして、そこだけ」'),
+          L('takano', '「昔のことは、昔の話ですよ。では、社長さん。どうします?」')
+        ],
+        choice: {
+          key: 'deal',
+          title: '大東保線の下請けになるか',
+          text: '会社を存続させる現実と、譲れないもの。あなたの答えは?',
+          options: [
+            { key: 'vassal', emoji: '🤝', label: '下請けの話に乗る', desc: '月の仕事と前金を確保する。会社と社員の生活を守る、現実的な選択。',
+              fx: { money: 120 }, flags: { deal: 'vassal' },
+              result: '「賢明です」鷹野は満足げに去った。岩田は何も言わず、机の書類を整理している。ひなたは、少しさびしそうな顔をした。' },
+            { key: 'independent', emoji: '🔥', label: '自分の力で立て直すと断る', desc: '大東の傘には入らない。白鳥橋のことも、自分たちの目で確かめる。',
+              fx: { rep: 2, trust: 2 }, flags: { deal: 'independent' },
+              result: '「…後悔しますよ」鷹野は笑みを消して車に乗り込んだ。岩田が小さく息を吐く。「いい判断です、社長」' },
+            { key: 'question', emoji: '🔍', label: '「白鳥橋に手を出すな」の理由を問い返す', desc: 'なぜ、そこだけ外させたいのか。言葉の裏を探る。',
+              fx: { rep: 1, trust: 1 }, flags: { deal: 'independent', suspicion: true },
+              result: '「…昔の工事の手直しを、よその会社に触られたくないだけですよ」鷹野の笑顔が、一瞬だけ硬くなった。岩田は、その顔を見逃さなかった。' }
+          ]
+        }
+      };
+    },
+
+    // ===== 第2章 白鳥橋の記憶 =====
+    6: function (s) {
+      const f = F(s);
+      return {
+        place: 'ひばり野保線 事務所 ／ 朝',
+        lines: [
+          L('n', '数日後。御崎さんが、タブレットを抱えて事務所にやってきた。'),
+          L('misaki', '「おはようございます。ひばり野線の軌道検測のデータが届いたので、一緒に見ていただけますか」'),
+          L('misaki', '「…ここです。大東保線さんが昨年、補修した区間。数字が、少しだけ基準を外れています」'),
+          L('iwata', '「補修したばかりの区間で、ゆがみが出てるんですか」'),
+          L('misaki', '「ええ。誤差の範囲、と言えなくもないですが…私は気になります」'),
+          f.suspicion ? L('you', '「鷹野さんが『白鳥橋に手を出すな』と言ったのも、関係あるのかな」') : L('hinata', '「大東さんが直したところなのに、どうしてでしょう…?」'),
+          f.suspicion ? L('misaki', '「…白鳥橋、ですか。25年前の補修のあと、あの橋の記録だけ、少しあいまいなんです」') : L('iwata', '「…気になるところだ。今日の現場で、しっかり見てみましょう」'),
+          L('n', 'そのとき、現場から連絡が入った。線路のゆがみが、思ったより大きいらしい。')
+        ]
+      };
+    },
+    7: function (s) {
+      const f = F(s);
+      return {
+        place: 'ひばり野保線 事務所 ／ 昼',
+        lines: [
+          L('n', '昼休み。ひなたが弁当を広げながら、ぽつりと言った。'),
+          L('hinata', '「白鳥橋って、ひばり野線でいちばん古い橋なんですってね。おじいちゃんが、昔あそこの工事をしてたんです」'),
+          L('iwata', '「……」'),
+          L('hinata', '「家に、そのときの写真があるんです。白黒で、すごく古いやつ。おじいちゃん、大事にしまってて」'),
+          L('iwata', '「その話は――あまり、聞きたくないな」'),
+          L('n', '岩田は弁当を半分残して、外に出て行った。ひなたは不思議そうに、その背中を見送っている。'),
+          f.deal === 'vassal'
+            ? L('hinata', '「社長。大東さんの下請けって、やっぱり大丈夫なんですか? 白鳥橋の工事、あっちがやるんですよね…」')
+            : L('n', '大東保線とは、いずれ決着をつけなければならない。あなたは、そう感じた。')
+        ]
+      };
+    },
+    8: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 夜',
+        lines: [
+          L('n', '夜。事務所の灯りだけが、プレハブの窓に浮かんでいる。岩田が、古い工具箱を開けていた。'),
+          L('you', '「珍しいね、その工具箱。ずっと奥にしまってあったでしょう」'),
+          L('iwata', '「…昔、世話になった会社のものです。大東保線。俺は、25年前まであそこにいました」'),
+          L('hinata', '「えっ、岩田さんが大東さんに? じゃあ、おじいちゃんと…」'),
+          L('iwata', '「篠原源蔵さん。…俺に、線路の歩き方を教えてくれた人です」'),
+          L('hinata', '「知ってるんですか!? おじいちゃんのこと!」'),
+          L('n', '岩田は答えず、工具箱の蓋を閉めた。ひなたの祖父の名を聞いた瞬間、その目が深く揺れたのを、あなたは見逃さなかった。')
+        ]
+      };
+    },
+    9: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 朝',
+        lines: [
+          L('n', '朝、御崎さんから電話があった。白鳥橋の定期点検の話だ。'),
+          L('misaki', '「白鳥橋の点検を、御社に任せたい。大東さんからは『うちでやる』と申し出がありますが、私は現場を見た会社に任せたい」'),
+          L('iwata', '「…俺が行きます。白鳥橋なら、誰よりも歩きましたから」'),
+          L('hinata', '「私も行きます! おじいちゃんの橋ですから」'),
+          L('n', 'だが、今日の現場は人手が足りない。列車見張りの手配は、どうなる…?')
+        ]
+      };
+    },
+    10: function (s) {
+      const f = F(s);
+      return {
+        place: '白鳥橋のたもと ／ 夕方',
+        lines: [
+          L('n', '白鳥橋は、ひばり野線が川を渡る鉄の橋。赤い鉄骨の下で、ひなたが祖父の写真を取り出した。'),
+          L('hinata', '「これ、おじいちゃんの遺品です。25年前の、白鳥橋の工事現場。ほら、ここに岩田さんが写ってる」'),
+          L('n', '写真の中の若い岩田は、今よりずっとまっすぐな目をして、コンクリートの袋の山の前に立っていた。'),
+          L('hinata', '「ノートもあったんです。『白鳥橋・床版。セメント、半分。鷹野課長の指示』…って。字が震えてて」'),
+          L('n', '岩田が、ゆっくりと口を開いた。'),
+          L('iwata', '「…25年前。俺は、大東保線の現場監督でした。鷹野は、まだ課長だった。あの男に『予算を削れ』と言われて、床版のコンクリートを半分にした」'),
+          L('iwata', '「反対したんです。でも、押し切られた。その年の暮れ、足場が崩れて、弟分の作業員が死にました。会社は『資材の納品ミス』って記録を書き換えた。…俺は、それを見て見ぬふりをして、会社を辞めた」'),
+          L('hinata', '「おじいちゃん、ずっと謝ってたんです。『あの橋を、俺が止められなかった』って。…だから、私、ここに来たんです」'),
+          L('n', '川の音だけが聞こえている。あなたは、どう答える?'),
+          f.deal === 'vassal' ? L('n', '下請けの契約書が、鞄の中でずっしりと重かった。') : L('n', '25年前の沈黙が、今ここで、もう一度あなたの前に置かれた。')
+        ],
+        choice: {
+          key: 'past',
+          title: '25年前の真実を、どう受け止めるか',
+          text: '岩田の過去。ひなたの想い。社長として、どう答える?',
+          options: [
+            { key: 'truth', emoji: '🤝', label: '「真実を明らかにしよう。一緒に、な」', desc: '岩田の過去を責めず、これからの仲間として向き合う。',
+              fx: { trust: 2, rep: 1 }, flags: { past: 'truth' },
+              result: '岩田はしばらく俯いていたが、やがて顔を上げた。「…社長。俺は、逃げてたんです。25年も。今度は、逃げません」ひなたも、力強く頷いた。' },
+            { key: 'present', emoji: '🛠️', label: '「まずは今の仕事を守ろう。過去は過去だ」', desc: '今の会社を立て直すことを優先する。真実は胸にしまっておく。',
+              fx: { trust: -1 }, flags: { past: 'present' },
+              result: '「…そうですね」岩田はそれ以上、何も言わなかった。ひなたは写真をしまいながら、少しだけ寂しそうな顔をした。' },
+            { key: 'record', emoji: '📷', label: '「今の橋の状態を、記録しよう。それが私たちの仕事だ」', desc: '過去の責任より、目の前の橋を調べることを優先する。',
+              fx: { rep: 1 }, flags: { past: 'record' },
+              result: '岩田は頷いた。「25年前と同じことを、今度は見逃さない。…写真とノート、俺が預かります」三つ目の道は、現場から真実に近づく道だ。' }
+          ]
+        }
+      };
+    },
+    11: function (s) {
+      const f = F(s);
+      const iwataLine = f.past === 'truth'
+        ? L('iwata', '「社長。俺、当時の日誌を探してみます。25年前の記録が、どこかに残ってるはずだ」')
+        : f.past === 'record'
+          ? L('iwata', '「橋の写真、全部撮り直しました。25年前と今を、並べて見比べましょう」')
+          : L('iwata', '「…橋の点検は、いつもどおり終わりました。以上です」');
+      const lines = [
+        L('n', '白鳥橋の点検から一夜明けて。'),
+        iwataLine,
+        L('hinata', '「社長、私、もっと橋のことを勉強したいです。おじいちゃんのノート、ちゃんと読み返します」'),
+        L('misaki', '「来週、北都鉄道の本社で、地域線の一括発注についての説明会があります。大東さんも出席します。…社長も、来られますか」')
+      ];
+      if (s.rep >= 45) lines.push(L('misaki', '「御社の安全への取り組み、社内でも少しずつ評判になっていますよ」'));
+      if (s.accidents > 0) lines.push(L('n', 'とはいえ、うちは事故を起こした会社でもある。油断はできない。'));
+      lines.push(L('n', '大東保線が、地域線の仕事をまるごと奪おうとしている。硝子張りの本社ビルが、遠くに見えた。'));
+      return { place: 'ひばり野保線 事務所 ／ 朝', lines: lines };
+    },
+    12: function () {
+      return {
+        place: 'ひばり野線 現場 ／ 朝',
+        lines: [
+          L('n', '朝から気温がぐんぐん上がる。ひなたが、現場の温度計を見上げた。'),
+          L('hinata', '「社長、これ見てください。レールの温度、50度をこえてます。…あの、橋の床版も、暑いと伸びるんですよね」'),
+          L('iwata', '「床版ってのは、橋の上を走る列車を直接支えてるコンクリートだ。暑さでゆがんだり、ひびが開いたりする」'),
+          L('hinata', '「もし25年前の工事で中が弱くなってたら…こんな暑い日は、危ないかもしれない」'),
+          L('n', '岩田は何も言わず、白鳥橋の方を眺めた。今日は猛暑日。レールも、人も、限界に近い。')
+        ]
+      };
+    },
+
+    // ===== 第3章 見えない亀裂 =====
+    13: function (s) {
+      const f = F(s);
+      const lines = [
+        L('n', '北都鉄道本社。会議室には、大東保線の鷹野の姿もあった。'),
+        L('takano', '「北都鉄道さん。この地域の保線は、当社にお任せください。人員も機械も、御社の十倍はあります」'),
+        L('misaki', '「…確かに、大東さんの規模は魅力です。でも、私は現場の質を見たい」'),
+        L('n', '御崎さんの上司・柏木常務は、鷹野の資料を熱心に見ている。社内は、大東一本化に傾いていた。'),
+        L('takano', '「ひばり野さんも、うちの協力会社として一緒にやればいい。ねえ、社長さん」'),
+        L('misaki', '「正直に言います。今のままでは、社内を説得できません。…現場の、事実が必要です」')
+      ];
+      if (s.rep >= 50) lines.push(L('misaki', '「ただ、御社の安全実績は悪くない。そこは私からも説明しておきます」'));
+      if (s.trust >= 45) lines.push(L('n', '御崎さんは、あなたの会社を少なからず信頼してくれている。それが、心の支えになった。'));
+      if (f.deal === 'vassal') lines.push(L('n', '鷹野があなたにだけ聞こえる声で言った。「下請けは下請けらしく。余計なことを言わないでくださいよ」'));
+      lines.push(L('n', '会社を守ることは、真実を曲げることと同じなのか。あなたは、その重さを感じていた。'));
+      return { place: '北都鉄道 本社 ／ 会議室', lines: lines };
+    },
+    14: function () {
+      return {
+        place: '白鳥橋の下 ／ 昼',
+        lines: [
+          L('n', '白鳥橋の下。ひなたが、橋げたを見上げて立ち止まった。'),
+          L('hinata', '「社長、あそこ。橋の排水口のところ、白い粉が付いてます」'),
+          L('iwata', '「エフロレッセンス…コンクリートの中の石灰分が、ひび割れから染み出したやつだ。中の鉄筋が錆びてるかもしれない」'),
+          L('hinata', '「これ、おじいちゃんのノートに書いてあったのと同じです。『白鳥橋、水の道ができている』って」'),
+          L('n', '橋の下に、冷たい風が吹き抜けた。25年前に開いた小さな傷が、今も静かに広がっている。')
+        ]
+      };
+    },
+    15: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 夕方',
+        lines: [
+          L('n', '夕方、ひなたが神妙な顔で事務所に戻ってきた。'),
+          L('hinata', '「あの、社長。今日、現場で転びかけて…。報告したいことがあります」'),
+          L('iwata', '「ヒヤリハットか。…ほう、新人らしいじゃないか」'),
+          L('n', '小さな「危なかった」をどう扱うか。会社の安全は、こういう瞬間に試される。')
+        ]
+      };
+    },
+    16: function (s) {
+      const f = F(s);
+      const iwataLine = f.past === 'truth'
+        ? L('iwata', '「見せるなら、御崎さんだ。あの人は、現場を見る目を持ってる」')
+        : f.past === 'record'
+          ? L('iwata', '「今の橋の写真とセットにしましょう。古い写真だけじゃ、誰も信じません」')
+          : L('iwata', '「…古い紙切れですよ。今さら出して、何になるんです」');
+      return {
+        place: 'ひばり野保線 事務所 ／ 夜',
+        lines: [
+          L('n', '夜の事務所。ひなたが、祖父のノートと写真をもう一度テーブルに広げた。'),
+          L('hinata', '「社長、これ…ちゃんと誰かに見せたほうがいいですよね。おじいちゃんが、25年も持ってたものですから」'),
+          iwataLine,
+          L('n', '写真には、若い岩田と、資材の少ないコンクリート袋の山。ノートには、震える字で「セメント、半分」。'),
+          L('n', 'この証拠を、どう扱う?')
+        ],
+        choice: {
+          key: 'proof',
+          title: '祖父のノートと写真を、どうするか',
+          text: '証拠は、使う相手と時を選ぶ。',
+          options: [
+            { key: 'misaki', emoji: '🤝', label: '御崎さんに預けて、一緒に調べてもらう', desc: '北都鉄道の中に味方を作る。証拠を、正式な調査につなげる。',
+              fx: { trust: 2, rep: 1 }, flags: { proof: 'misaki' },
+              result: '御崎さんは写真とノートを丁寧に受け取った。「預かります。でも、これだけでは動けません。今の橋の状態を、技術的に証明する必要があります」' },
+            { key: 'hidden', emoji: '🔒', label: '事務所の金庫にしまっておく', desc: 'まだ誰にも見せない。使うのは、いちばん大事な時だ。',
+              fx: {}, flags: { proof: 'hidden' },
+              result: '写真とノートは、古い金庫の奥にしまわれた。ひなたは少し不安そうだったが、「社長が決めたことなら」と頷いた。' },
+            { key: 'probe', emoji: '📞', label: '大東保線に問い合わせて、出方を見る', desc: '鷹野さんに直接、25年前のことを聞いてみる。',
+              fx: { rep: 1 }, flags: { proof: 'probe' },
+              result: '電話の向こうで、鷹野さんは一瞬黙った。「…25年前? 何のことですか。昔の話は、やめましょう」通話は、それだけだった。' }
+          ]
+        }
+      };
+    },
+    17: function (s) {
+      const f = F(s);
+      let line;
+      if (f.proof === 'misaki') line = L('misaki', '「技術研究所で、25年前の工事記録を調べています。…ですが、床版の配合表だけが、紛失しているそうです」');
+      else if (f.proof === 'hidden') line = L('hinata', '「金庫の鍵、ちゃんとしまいました? …あ、ごめんなさい。なんか、落ち着かなくて」');
+      else line = L('n', '今朝、鷹野さんから短い電話があった。「昔の話は、お互いのためになりません。忘れましょう」――その声は、少し焦っているように聞こえた。');
+      return {
+        place: 'ひばり野保線 事務所 ／ 朝',
+        lines: [
+          L('n', '写真の行方をめぐる夜から、一日が過ぎた。'),
+          line,
+          L('hinata', '「私、思うんです。おじいちゃんは写真を残したんじゃなくて…私たちに、バトンを渡したんだって」'),
+          F(s).past === 'present'
+            ? L('iwata', '「…バトンねえ。随分と綺麗ごとだ」')
+            : L('iwata', '「…いいこと言うじゃないか、新人」')
+        ]
+      };
+    },
+    18: function (s) {
+      return {
+        place: 'ひばり野保線 事務所 ／ 朝',
+        lines: [
+          L('n', '朝、御崎さんから連絡が入った。「今日、抜き打ちの安全監査が入ります。大東さんの件で、鉄道会社も神経質になっていて」'),
+          L('iwata', '「監査か。…いい機会だ。うちの現場を、ありのまま見てもらおう」'),
+          s.accidents > 0 ? L('n', '過去に事故を起こしている会社だ。監査の目は、いつもより厳しい。') : L('hinata', '「うちの会社、事故ゼロなんですよね! 胸を張って見てもらいましょう!」'),
+          L('hinata', '「緊張します…。でも、ふだんどおりにやればいいんですよね!」'),
+          L('n', '今日の現場は、ありのままの会社の姿が試される。')
+        ]
+      };
+    },
+    19: function (s) {
+      const lines = [
+        L('n', '夜。ひなたが、参考書を抱えて事務所にやってきた。'),
+        L('hinata', '「社長、私…軌道整備士の試験を受けたいんです。線路のことを、ちゃんと勉強し直したいって思って」'),
+        L('iwata', '「試験は来月だぞ。現場と勉強の両立は、生半可じゃない」'),
+        L('hinata', '「わかってます。でも、おじいちゃんも岩田さんも、資格を持ってたって聞きました。私も、その資格で線路を守りたいんです」')
+      ];
+      if (s.gear.safety > 0) lines.push(L('iwata', '「うちは安全教育にも金を使ってる。…社長なら、無下にはしないでしょうよ」'));
+      if (s.money < 30) lines.push(L('n', 'ただ、会社の財布は苦しい。20万円の費用は、決して小さくない。'));
+      lines.push(L('n', '費用は、まとまった額になる。会社のお金と、ひなたの想い。どう答えるかは――明日の彼女の申し出次第だ。'));
+      return { place: 'ひばり野保線 事務所 ／ 夜', lines: lines };
+    },
+    20: function () {
+      return {
+        place: 'ひばり野保線 事務所 ／ 夜',
+        lines: [
+          L('n', '事務所に、御崎さんから電話があった。声は、いつもより低い。'),
+          L('misaki', '「明日、役員会で地域線の一括発注が議題になります。大東さんへの発注が、ほぼ決まりかけています」'),
+          L('misaki', '「…決まる前に、聞かせてください。御社は、この地域の線路を、どうしたいんですか」'),
+          L('n', '台風の進路予報が、ニュースの端に流れている。嵐が近づいていた。'),
+          L('n', 'あなたは、電話の向こうの御崎さんに、どう答える?')
+        ],
+        choice: {
+          key: 'vow',
+          title: '御崎さんに、会社の想いをどう伝えるか',
+          text: '規模ではない。何を大切にする会社なのか。',
+          options: [
+            { key: 'community', emoji: '🏘️', label: '「規模は小さくても、この沿線を見守り続けたい」', desc: '地域に寄り添う会社でありたい。',
+              fx: { trust: 2, rep: 1 }, flags: { vow: 'community' },
+              result: '「…ありがとうございます。その言葉、覚えておきます」電話の向こうで、御崎さんが少し笑った気がした。' },
+            { key: 'number', emoji: '📊', label: '「実力で認めさせます。数字で見ていてください」', desc: '言葉より、現場の成果で示す。',
+              fx: { rep: 2, trust: 1 }, flags: { vow: 'number' },
+              result: '「わかりました。では、現場の数字で語ってください。…期待しています」御崎さんの声が、少しだけ熱を帯びた。' },
+            { key: 'voice', emoji: '📣', label: '「地域の人たちの声も、聞いてほしいんです」', desc: '沿線に暮らす人たちの思いを、鉄道会社に届ける。',
+              fx: { trust: 2 }, flags: { vow: 'voice' },
+              result: '「地域の声、ですか。…ええ。実は私も、それを気にしていたんです」御崎さんは、小さく息を吐いた。' }
+          ]
+        }
+      };
+    },
+
+    // ===== 第4章 嵐の夜へ =====
+    21: function () {
+      return {
+        place: 'ひばり野線 現場 ／ 朝',
+        lines: [
+          L('n', '台風が近づく中、ひなたが事務所のテーブルに参考書を置いた。'),
+          L('hinata', '「社長! 私、軌道整備士の試験、受けたいんです。お金は…会社から出してもらえますか」'),
+          L('n', '費用は20万円。会社にとっては大きな出費だが、彼女の目は本気だ。'),
+          L('n', '台風の予報は、刻一刻と近づいている。')
+        ]
+      };
+    },
+    22: function (s) {
+      const lines = [];
+      if (s.cert) lines.push(L('n', 'ひなたは今日から「軌道整備士」の勉強を本格的に始めた。現場でも、ノートを取る姿が増えた。'));
+      else lines.push(L('n', 'ひなたは今は現場を優先すると言った。でも、ポケットにはいつも参考書が入っている。'));
+      lines.push(L('n', '昼、白鳥橋の排水溝の下で、ひなたがしゃがみ込んだ。'));
+      lines.push(L('hinata', '「社長、これ…見てください。白い粉の下から、かけらが落ちてました」'));
+      lines.push(L('n', 'ひなたが拾ったのは、親指ほどのコンクリート片。指で軽く押しただけで、ぽろぽろと崩れる。'));
+      lines.push(L('iwata', '「…骨材が足りない。セメントも、少ない。25年前と、同じものが使われてる」'));
+      lines.push(L('hinata', '「じゃあ、この橋…」'));
+      lines.push(L('iwata', '「ああ。あの時ちゃんと直していれば。…俺が、直していれば」'));
+      lines.push(L('n', '台風の雨雲が、西の空から近づいている。白鳥橋の異変は、もう隠せないところまで来ていた。'));
+      return { place: '白鳥橋の下 ／ 昼', lines: lines };
+    },
+    23: function (s) {
+      const f = F(s);
+      const lines = [
+        L('n', 'その夕方、事務所の前に大東保線の鷹野がやってきた。いつもの笑顔は、どこか硬い。'),
+        L('takano', '「台風が近づいていますね。白鳥橋の点検は、明日から当社がやります。御社は手を出さないでください」')
+      ];
+      if (f.proof === 'misaki') lines.push(L('takano', '「御社が預かっているという写真…返していただけますか。昔の資料は、当社で保管するのが筋です」'));
+      else if (f.proof === 'hidden') lines.push(L('takano', '「…何か、うちに隠しているものはありませんか?」'));
+      else lines.push(L('takano', '「先日は失礼しました。あの話は、なかったことにしましょう」'));
+      lines.push(L('hinata', '「でも、橋のコンクリート、崩れてきてるんですよ!」'));
+      lines.push(L('takano', '「検査で問題が出たことはありません。素人の目で、余計なことを言わないほうが身のためですよ」'));
+      lines.push(L('n', '嵐の前の風が、事務所の看板を揺らしている。あなたは、どう動く?'));
+      return {
+        place: 'ひばり野保線 事務所前 ／ 夕方',
+        lines: lines,
+        choice: {
+          key: 'check',
+          title: '台風前の白鳥橋、どうするか',
+          text: '大東の言葉に従うか。それとも、自分の目で確かめるか。',
+          options: [
+            { key: 'go', emoji: '🌉', label: '「自分の目で確かめる。今から橋へ行く」', desc: '岩田とひなたを連れ、雨が強まる前に橋の点検へ向かう。',
+              fx: { fatigue: 8, rep: 1 }, flags: { check: 'go' },
+              result: '三人は急いで白鳥橋へ向かった。橋の下からは、晴れた日にもかかわらず、小さな水音が聞こえていた。' },
+            { key: 'misaki', emoji: '🤝', label: '「御崎さんに立ち会いを頼む」', desc: '北都鉄道の担当者に、現場を見てもらう。',
+              fx: { trust: 1, rep: 1 }, flags: { check: 'misaki' },
+              result: '御崎さんは仕事を切り上げて駆けつけてくれた。「私も、この目で見ます。…本当に、水の音がする」' },
+            { key: 'wait', emoji: '⏳', label: '「今日は引き下がる」', desc: '大東の言うことを聞き、嵐が過ぎるのを待つ。',
+              fx: { fatigue: -3 }, flags: { check: 'wait' },
+              result: 'あなたは鷹野に頷いた。ひなたは何か言いたそうにしたが、口を閉じた。鷹野の車が、雨雲の下へ走り去っていく。' }
+          ]
+        }
+      };
+    },
+    24: function (s) {
+      const f = F(s);
+      const lines = [
+        L('n', '台風の足音が近づく朝。事務所に、ひばり坂商店街の会長・佐伯トキさんがやってきた。'),
+        L('toki', '「あんたたち、白鳥橋のことを調べてるんだってね。あの橋には、25年前に変なことがあったんだよ」'),
+        L('toki', '「工事のあと、大東さんの人に『余計なことを言うな』って口止めされてね。あんたのおじいちゃんも、ずっと心に引っかかえてた」')
+      ];
+      if (f.check === 'go' || f.check === 'misaki') lines.push(L('toki', '「橋の下から水の音がするって? あたしも、前から気になってたんだよ」'));
+      lines.push(L('n', 'トキさんは、通学路の踏切のことも心配している。地域の暮らしと線路は、切っても切れない。'));
+      return { place: 'ひばり野保線 事務所 ／ 朝', lines: lines };
+    },
+    25: function (s) {
+      const f = F(s);
+      const lines = [L('n', '台風は、今夜遅くに最接近する。雨は、すでに激しさを増していた。')];
+      if (f.check === 'go') lines.push(L('n', '昨日の点検で見つけた場所。橋の下の排水溝から、水が糸を引くように流れ出ている。'));
+      else if (f.check === 'misaki') lines.push(L('n', '御崎さんも駆けつけた。橋の下に、三人と一人。雨が地面を叩いている。'));
+      else lines.push(L('n', 'それでも、あなたは白鳥橋へ来ていた。昨日の鷹野の言葉が、頭から離れなかった。'));
+      lines.push(L('hinata', '「…聞こえる。おじいちゃんが言ってた音だ。橋の中を、水が通ってる」'));
+      lines.push(L('n', 'ひなたが、橋げたに手を当てた。コンクリートのひびから、白い水が滲み出している。'));
+      lines.push(L('iwata', '「床版のひびから水が入って、中の鉄筋が錆びてる。この雨で、さらに膨らんでるんだ」'));
+      if (f.check === 'misaki') lines.push(L('misaki', '「今の状態では、始発の列車を通すわけにはいきません。…でも、正式に止めるには、役員会の決裁が要るんです」'));
+      else lines.push(L('n', '御崎さんに電話で伝えると、「今の状態では、始発は通せません。…でも、正式に止めるには役員会の決裁が要るんです」と返ってきた。'));
+      lines.push(L('n', '北都鉄道の始発まで、あと4時間。白鳥橋を最初に渡るのは、通勤列車だ。'));
+      return { place: '白鳥橋の下 ／ 夜', lines: lines };
+    },
+    26: function (s) {
+      const f = F(s);
+      const lines = [
+        L('n', '深夜。暴風雨の中、橋の下に集まったのは、あなたと岩田、ひなた、そして御崎さんの4人。'),
+        L('misaki', '「大東さんは『異常なし』と言い張っています。でも、この写真と、この崩れたコンクリート片があれば…」'),
+        L('n', 'そのとき、橋のたもとにヘッドライトの光が近づいてきた。大東保線の車だ。鷹野が、傘もささずに降りてくる。'),
+        L('takano', '「…やはり、ここにいましたか。社長さん。写真と、写真に写ってるノート。すべて私に渡しなさい」'),
+        L('takano', '「礼はします。200万円。それに、白鳥橋の補修工事の下請けも、優先的に回しましょう。会社を守りたいなら、それがいちばん確実です」'),
+        L('iwata', '「…25年前と、同じことを言ってるな、鷹野さん」')
+      ];
+      if (f.past === 'truth') lines.push(L('iwata', '「俺はもう、逃げません。社長、決めてください。俺は、どこまでもついていきます」'));
+      else if (f.past === 'record') lines.push(L('iwata', '「写真も、欠片も、全部ここにあります。社長、決めてください」'));
+      else lines.push(L('iwata', '「…社長の判断に従います。俺は、何も言いません」'));
+      lines.push(L('hinata', '「社長…私は、どうしたらいいんですか」'));
+      lines.push(L('n', '始発まで、あと3時間。会社と、白鳥橋と、25年分の真実。あなたの決断が、すべてを決める。'));
+      return {
+        place: '白鳥橋の下 ／ 深夜',
+        lines: lines,
+        choice: {
+          key: 'final',
+          title: '深夜の白鳥橋。最後の決断',
+          text: '会社を守るか。橋を守るか。25年分の答えを、ここで出す。',
+          options: [
+            { key: 'bridge', emoji: '🌉', label: '御崎さんに証拠を渡し、橋の閉鎖を訴える', desc: '北都鉄道の責任者として、始発前に橋を止めてもらう。会社の未来より、目の前の安全を選ぶ。',
+              fx: { rep: 3, trust: 3 }, flags: { final: 'bridge' },
+              result: '御崎さんは写真と欠片を受け取り、すぐに電話をかけ始めた。「保線課長として、正式に申し入れます。白鳥橋、運転見合わせの緊急措置を」鷹野の顔が、みるみる青ざめていく。' },
+            { key: 'expose', emoji: '📣', label: '証拠を公表し、世論と地域の力で橋を止める', desc: '写真と欠片を報道と地域に公開する。会社ぐるみの隠蔽を、外から暴く。',
+              fx: { trust: 1, rep: 2 }, flags: { final: 'expose' },
+              result: 'あなたはその場で、地元紙の記者とトキさんに連絡を取った。雨の中、写真と欠片が人から人へ渡っていく。「あんた、やったね」トキさんの声が、電話の向こうで震えていた。' },
+            { key: 'cover', emoji: '💰', label: '鷹野の取引に乗り、証拠を渡す', desc: '200万円と仕事の保証を選ぶ。会社と社員の生活を守るための、現実的な決断。',
+              fx: { money: 200 }, flags: { final: 'cover' },
+              result: function (st) {
+                return 'あなたは写真とノートを鷹野に手渡した。' +
+                  (F(st).proof === 'misaki' ? '御崎さんに預けていた分も、あなたは「自分で預かり直す」と言って回収した。' : '') +
+                  '「賢明な判断です」鷹野はそう言って、鞄にしまった。ひなたが、信じられないという目であなたを見ている。雨音だけが、やけに大きく聞こえた。';
+              } }
+          ]
+        }
+      };
+    },
+
+    // ===== 第5章 夜明けの線路 =====
+    27: function (s) {
+      const f = F(s);
+      const lines = [L('n', '台風の夜が明けた。街路樹が倒れ、道路には雨水が溢れている。')];
+      if (f.final === 'expose') {
+        lines.push(L('n', '朝のニュースが、白鳥橋の写真を報じた。「25年前の補修工事で手抜きの疑い」。事務所の電話は鳴り止まない。'));
+        lines.push(L('n', '御崎さんからは「上はまだ動いていません。でも、現地の声は届いています」と連絡があった。'));
+      } else if (f.final === 'cover') {
+        lines.push(L('n', '白鳥橋は、朝の通勤列車が何事もなかったように渡っていった。'));
+        lines.push(L('n', '手元には、鷹野から渡された200万円。ひなたは今朝から、あなたと目を合わせない。'));
+      } else {
+        lines.push(L('n', '白鳥橋は、始発から運転を見合わせている。御崎さんの緊急申し入れが、夜明け前に通ったのだ。'));
+        lines.push(L('n', '橋の下では、北都鉄道の緊急点検班が調査を始めていた。'));
+      }
+      lines.push(L('n', '台風の雨と風は、まだ収まらない。今日の現場を、どう乗り切る?'));
+      return { place: 'ひばり野保線 事務所 ／ 朝', lines: lines };
+    },
+    28: function (s) {
+      const f = F(s);
+      const lines = [L('n', '長い一日の、夕方。')];
+      if (f.final === 'expose') {
+        lines.push(L('n', 'ニュースが続報を伝えている。「白鳥橋の補修工事、当時の担当者らが説明へ」。事務所の電話は、取材の申し込みで鳴り続けている。'));
+        lines.push(L('misaki', '「世論と、地元の署名が動かしました。柏木常務も、一括発注を凍結すると言っています。白鳥橋は、明日から緊急点検のため運転を見合わせます」'));
+        lines.push(L('misaki', '「ただ…社長。公開の仕方は、少し強引でしたね。大東さんからは、名誉毀損で訴えるという話も出ています」'));
+        lines.push(L('you', '「それでも、橋は止まったんだ」'));
+        lines.push(L('misaki', '「ええ。止まりました。…あなたの勇気のおかげです」'));
+        lines.push(L('n', '鷹野さんは会見で「事実無根だ」と否定したが、写真と欠片の前で、その声は次第に小さくなっていった。'));
+      } else if (f.final === 'cover') {
+        lines.push(L('n', '事務所の金庫には、200万円。テレビでは、大東保線のコマーシャルが流れている。'));
+        lines.push(L('n', '御崎さんから、短い電話があった。「白鳥橋の点検記録、少しきれいすぎると思いませんか。…私の勘違いならいいのですが」'));
+        lines.push(L('you', '「…勘違いです」'));
+        lines.push(L('n', '電話の向こうで、御崎さんは長く沈黙した。'));
+        lines.push(L('n', 'ひなたは、今日の報告書を置いて、黙って帰った。岩田は、白鳥橋の写真をじっと見つめている。'));
+      } else {
+        lines.push(L('n', '夕方、御崎さんが事務所に来た。いつもの落ち着いた声に、力がこもっている。'));
+        lines.push(L('misaki', '「北都鉄道の技術研究所が、白鳥橋の床版を緊急調査しました。コンクリートの強度は、設計の3分の1。鉄筋も、半分近くが錆びていました」'));
+        lines.push(L('misaki', '「このまま列車が渡っていたら、と考えただけでぞっとします。…社長。あなたの決断が、誰も知らない事故を防いだんです」'));
+        lines.push(L('misaki', '「役員会は、大東保線への一括発注を白紙に戻しました。そして――白鳥橋の補修監理と、ひばり野線の保全業務。御社に継続してお願いしたいんです」'));
+        lines.push(L('n', '鷹野さんは、その日のうちに大東保線を去った。後日、25年前の記録書き換えに関わったとして、社内調査が始まったという。'));
+        if (f.taono === 'together') lines.push(L('n', '翌朝、鷹野さんから一本の電話があった。「…白鳥橋の図面、まだ捨てていません。使ってもらえますか」'));
+      }
+      lines.push(L('n', '明日は、ひばり野線のこれからを決める日。会社の30日目が、近づいている。'));
+      return { place: 'ひばり野保線 事務所 ／ 夕方', lines: lines };
+    },
+    29: function (s) {
+      const f = F(s);
+      if (f.final === 'cover') {
+        return {
+          place: 'ひばり野保線 事務所 ／ 朝',
+          lines: [
+            L('n', '朝。事務所の机の上に、ひなたの書いた一文があった。「社長へ。私、軌道整備士の試験、受けます。…でも、この会社で働き続けていいのか、まだわかりません」'),
+            L('n', '岩田は、黙々と道具の手入れをしている。何も聞いてこない。それが、かえって堪えた。'),
+            L('n', '鷹野さんからは、短いメッセージが届いている。「白鳥橋の補修工事、下請けで入れておきました。これからも良い関係を」'),
+            L('you', '「…これで、よかったのか」'),
+            L('n', '会社は、かつてないほど安定していた。それなのに、事務所の中は、あの頃よりずっと寒く感じられた。')
+          ]
+        };
+      }
+      const iwataLine = f.past === 'truth'
+        ? L('iwata', '「…俺も、逃げてました。謝ってほしかったわけじゃない。ただ、あの橋を、ちゃんと直したかっただけです」')
+        : f.past === 'record'
+          ? L('iwata', '「謝罪は受けます。でも、まずは記録を残しましょう。あの橋で、何があったのか」')
+          : L('iwata', '「…今さら、何を言っても、同じですよ」');
+      return {
+        place: 'ひばり野保線 事務所前 ／ 朝',
+        lines: [
+          L('n', '朝。事務所の前に、スーツ姿の鷹野さんが立っていた。ネクタイは曲がり、いつもの余裕はどこにもない。'),
+          L('takano', '「…会社を辞めました。いまは、ただの鷹野です。25年前のことも、今回のことも、全部話すつもりです」'),
+          L('takano', '「でも、その前に。あんたたちに、謝っておきたかった。岩田さん。あの時、俺は…現場が好きな人間だったはずなんです。数字に追われて、大事なものを忘れてた」'),
+          iwataLine,
+          L('takano', '「あの橋の補修。俺が、責任を持ってやり直したいんです。技術者として、もう一度」'),
+          L('n', 'あなたは、鷹野さんにどう向き合う?')
+        ],
+        choice: {
+          key: 'taono',
+          title: '鷹野さんに、どう向き合うか',
+          text: '過去を責めるか。それとも、これからの橋のことを考えるか。',
+          options: [
+            { key: 'together', emoji: '🤝', label: '「一緒に、橋を直しましょう。あなたの知識が要ります」', desc: '過去を責めるより、これからの橋を直す仲間を選ぶ。',
+              fx: { trust: 1, rep: 1 }, flags: { taono: 'together' },
+              result: '鷹野さんは、泣きそうな顔で何度も頭を下げた。岩田がぽつりと言う。「…白鳥橋の図面、まだ持ってますか」「ええ。全部、取ってあります」' },
+            { key: 'record', emoji: '📋', label: '「言葉より、記録で語ってください」', desc: '謝罪を正式な調査に残してもらう。真実を記録に刻む。',
+              fx: { rep: 2 }, flags: { taono: 'record' },
+              result: '鷹野さんは頷き、持ってきたノートをテーブルに置いた。「25年前の指令書の写しです。…これを出します」。岩田は静かにそれを受け取った。' },
+            { key: 'cut', emoji: '🚪', label: '「帰ってください。私たちは前を向きます」', desc: '過去の男とは縁を切り、自分たちの道を進む。',
+              fx: { rep: 1 }, flags: { taono: 'cut' },
+              result: '鷹野さんは一礼して、雨上がりの道を歩いていった。岩田は何も言わなかったが、その背中をしばらく見送っていた。' }
+          ]
+        }
+      };
+    },
+    30: function (s) {
+      const f = F(s);
+      const lines = [L('n', '30日目。ひばり野保線の、ひとつの区切りの朝。')];
+      if (f.final === 'cover') {
+        lines.push(L('n', '事務所の机の上に、ひなたの退職届が置かれていた。白鳥橋は、今日も何事もなかったように列車を運んでいる。'));
+        lines.push(L('iwata', '「…社長。俺も、今月で辞めさせてください。25年前、俺は逃げた。今度は、お金で逃げたんです」'));
+        lines.push(L('n', 'ひなたは、最後まで笑わなかった。会社の口座には、見たことのない桁の残高が並んでいる。'));
+        lines.push(L('you', '「…これが、正しかったのか」'));
+        lines.push(L('n', '誰も、その問いに答えてくれない。それでも、今日の現場はやってくる。線路は、誰かが守らなければならない。'));
+        return { place: 'ひばり野保線 事務所 ／ 朝', lines: lines };
+      }
+      if (f.final === 'expose') {
+        lines.push(L('n', '白鳥橋は、緊急点検のため一時閉鎖されている。橋のたもとには、地元の人たちが集まり、遠巻きに工事の様子を見ていた。'));
+        lines.push(L('misaki', '「正式な補修の発注は、調査の結果が出てからです。でも、地域の人たちが『ひばり野さんに直してもらいたい』と言ってくれていますよ」'));
+        if (f.proof === 'misaki') lines.push(L('n', '御崎さんが預かっていた祖父の写真とノートは、調査委員会の資料として採用された。彼女は最後まで、あなたたちの味方でいてくれた。'));
+        else if (f.proof === 'hidden') lines.push(L('n', '金庫にしまわれていた写真とノートは、あなたが自ら公表した。最初の一歩は遅れたが、橋は確かに止まった。'));
+        else lines.push(L('n', '鷹野さんを問い詰めた電話のことは、今では「最初のきっかけ」として地元紙に紹介されている。'));
+        lines.push(s.cert
+          ? L('hinata', '「社長! 私、軌道整備士に合格しました! この写真のことを、これからは記録として残していきます!」')
+          : L('hinata', '「社長、私、来月の試験を受けます。おじいちゃんが残した写真を、ちゃんと説明できる人間になりたいんです!」'));
+        lines.push(f.past === 'present'
+          ? L('iwata', '「…俺は、証言なんてできません。でも、社長とひなたが真実を出した。それで、十分です」')
+          : L('iwata', '「俺が、当時のことを証言します。25年前に言えなかったことを、今度こそ」'));
+        lines.push(L('you', '「今日も、線路を守る。それが、私たちの仕事だ」'));
+        return { place: '白鳥橋のたもと ／ 朝', lines: lines };
+      }
+      // 真エンド（bridge）
+      lines.push(L('n', '白鳥橋のたもとに、新しい立入禁止の柵が立っている。近くには、北都鉄道とひばり野保線の名前が並んだ工事看板がかかっていた。'));
+      lines.push(L('misaki', '「補修の設計は、来月から始めます。25年分の遅れを、一緒に取り戻しましょう」'));
+      if (f.taono === 'together') lines.push(L('n', '看板の脇には、鷹野さんの名前も小さく記されていた。彼は今、技術者として白鳥橋の図面を調べ直している。'));
+      else if (f.taono === 'record') lines.push(L('n', '鷹野さんが差し出した25年前の指令書の写しは、鉄道会社の調査委員会に正式に提出された。'));
+      else if (f.taono === 'cut') lines.push(L('n', '鷹野さんの消息は、聞いていない。あなたたちは、自分たちの手で橋を直すことを選んだ。'));
+      lines.push(s.cert
+        ? L('hinata', '「社長! 私、軌道整備士の試験、受かりました! 白鳥橋の補修、現場で見届けます!」')
+        : L('hinata', '「社長! 私、軌道整備士の試験、来月受けます。白鳥橋の補修までに、絶対に合格します!」'));
+      if (f.past === 'truth') lines.push(L('iwata', '「25年かかりました。…やっと、あの橋に顔向けできます」'));
+      else if (f.past === 'record') lines.push(L('iwata', '「記録と、写真と、人の記憶。全部そろって、やっと真実になる。いい勉強になりました」'));
+      else lines.push(L('iwata', '「…社長。あの日、過去は過去だと言いましたね。あの言葉で、少し楽になれた気がします。でも、今はちゃんと向き合えます」'));
+      lines.push(L('you', '「今日も、線路を守る。それが、私たちの仕事だ」'));
+      return { place: '白鳥橋のたもと ／ 朝', lines: lines };
+    }
+  };
+
+  function scene(day, s) {
+    const fn = SCENES[day];
+    if (!fn) return null;
+    const built = fn(s);
+    const ch = chapterOf(day);
+    return {
+      day: day,
+      chapter: ch ? ch.no : 0,
+      chapterTitle: ch ? ('第' + ch.no + '章 ' + ch.title) : '',
+      chapterSub: ch ? ch.sub : '',
+      chapterStart: !!(ch && ch.from === day),
+      sceneNo: ch ? (day - ch.from + 1) : 0,
+      sceneTotal: ch ? (ch.to - ch.from + 1) : 0,
+      place: built.place || '',
+      lines: built.lines || [],
+      choice: built.choice || null
+    };
+  }
+
+  // ---------- 結末（30日目の成績発表に表示） ----------
+  function endingFor(s) {
+    const f = F(s);
+    const final = f.final || 'bridge';
+    const lines = [];
+    if (final === 'cover') {
+      lines.push('200万円は、会社を潤わせた。白鳥橋の補修工事は、大東の下で粛々と進んでいる。');
+      if (f.deal === 'vassal') lines.push('下請けから始まった関係は、ますます深くなった。断る理由は、もうどこにもない。');
+      else lines.push('あの日、下請けを断ったはずの会社は、今では大東の仕事に頼って生きている。');
+      lines.push(s.cert
+        ? 'ひなたの軌道整備士の合格の知らせは、事務所ではなく、彼女の母親から聞いた。'
+        : 'ひなたは試験の勉強を続けている。ただし、事務所で笑うことは、もうなくなった。');
+      lines.push('岩田は現場監督の職を降りた。白鳥橋の写真は、工具箱の奥にしまわれている。');
+      lines.push(s.accidents === 0
+        ? '30日間、事故は一度もなかった。それでも、あなたは夜のたびに、あの雨の音を思い出す。'
+        : '事故のたびに、ひなたが黙って頭を下げる姿を見た。あの雨の夜から、会社の空気は変わってしまった。');
+      return {
+        id: 'cover', tone: 'cover', label: 'ビターエンド', title: '静かなる代償',
+        lead: '会社と引き換えに、25年分の真実を鞄にしまった。',
+        lines: lines,
+        closing: '会社は残った。線路は、今日も誰かが守っている。——ただ、あの橋の下を流れる水の音を、あなただけは聞き続けている。'
+      };
+    }
+    if (final === 'expose') {
+      lines.push(f.deal === 'vassal'
+        ? '一度は大東の下請けになった会社が、今は地域の声を背負って橋を止めた。したたかな逆転劇だった。'
+        : '大東の誘いを断り、小さな会社のまま、声を上げることを選んだ。');
+      if (f.proof === 'misaki') lines.push('御崎さんが預かっていた祖父の写真とノートは、調査委員会の資料として採用された。彼女は最後まで、あなたたちの味方だった。');
+      else if (f.proof === 'hidden') lines.push('写真とノートは最後まで金庫の中にあった。それでも、あなたは自ら公表し、橋を止めた。');
+      else lines.push('鷹野さんに問い詰めたあの電話が、すべての始まりだった。');
+      if (f.past === 'truth') lines.push('岩田は25年ぶりに、白鳥橋のたもとで手を合わせた。隣には、篠原源蔵の孫・ひなたが立っている。');
+      else if (f.past === 'record') lines.push('岩田が撮り続けた記録と、ひなたが見つけた欠片。二人の仕事が、真実を形にした。');
+      else lines.push('岩田は最後まで「過去は過去だ」と言い張った。それでも、社長とひなたが橋を止めた。その背中を、彼はまっすぐ見ていた。');
+      if (f.taono === 'together') lines.push('鷹野さんは、謝罪の言葉と引き換えに、白鳥橋の補修図面をすべて差し出した。');
+      else if (f.taono === 'record') lines.push('鷹野さんの差し出した25年前の指令書の写しが、調査の決め手になった。');
+      else if (f.taono === 'cut') lines.push('鷹野さんは去り、自分たちの手で橋を直すことが決まった。');
+      if (f.vow === 'community') lines.push('「この沿線を見守り続けたい」——その言葉どおり、会社は地域とともに歩み続ける。');
+      else if (f.vow === 'number') lines.push('「実力で認めさせます」——現場の数字が、何よりの証拠になった。');
+      else if (f.vow === 'voice') lines.push('地域の人たちの声が、橋を止め、会社を選んだ。');
+      lines.push(s.cert
+        ? 'ひなたは軌道整備士になった。あの日、祖父が見つけられなかった「水の音」を、今は彼女が聞き分ける。'
+        : 'ひなたは軌道整備士を目指して勉強を続けている。祖父から受け取ったバトンは、確かに次の世代へ渡った。');
+      return {
+        id: 'expose', tone: 'expose', label: '真実の証言者', title: '真実を運ぶ列車',
+        lead: '社長自ら声を上げ、25年前の手抜き工事が白日の下にさらされた。',
+        lines: lines,
+        closing: '白鳥橋は閉鎖され、補修の設計が始まった。地域の署名が、会社の背中を押している。——真実は、列車より速く走った。'
+      };
+    }
+    // 真エンド（bridge）
+    lines.push(f.deal === 'vassal'
+      ? '大東の下請けから始まった道は、気づけば本物のライバルへと変わっていた。'
+      : '大東の誘いを断り、小さな会社のまま、けれど誰にも屈せずに走り抜けた。');
+    if (f.past === 'truth') lines.push('岩田は25年ぶりに、白鳥橋のたもとで手を合わせた。隣には、篠原源蔵の孫・ひなたが立っている。');
+    else if (f.past === 'record') lines.push('岩田が撮り続けた記録と、ひなたが見つけた欠片。二人の仕事が、真実を形にした。');
+    else lines.push('岩田は最後まで口を閉ざしたかった。それでも、社長とひなたが橋を止めた。その背中を、彼はまっすぐ見ていた。');
+    if (f.taono === 'together') lines.push('白鳥橋の補修は、鷹野さんも加わって進んでいる。一度道を外れた男が、もう一度現場に戻る日を、誰もが待っている。');
+    else if (f.taono === 'record') lines.push('鷹野さんの差し出した記録は、調査の決め手になった。「言葉より記録を」という約束は守られた。');
+    else if (f.taono === 'cut') lines.push('鷹野さんの去ったあと、補修は自分たちの手で行われている。');
+    else lines.push('白鳥橋の補修は、北都鉄道とひばり野保線の共同で進んでいる。');
+    if (f.vow === 'community') lines.push('「この沿線を見守り続けたい」——その言葉どおり、会社は地域とともに歩み続ける。');
+    else if (f.vow === 'number') lines.push('「実力で認めさせます」——現場の数字が、何よりの証拠になった。');
+    else if (f.vow === 'voice') lines.push('地域の人たちの声が、橋を止め、会社を選んだ。');
+    lines.push(s.cert
+      ? 'ひなたは軌道整備士になった。あの日、祖父が見つけられなかった「水の音」を、今は彼女が聞き分ける。'
+      : 'ひなたは軌道整備士を目指して勉強を続けている。祖父から受け取ったバトンは、確かに次の世代へ渡った。');
+    lines.push(s.accidents === 0
+      ? '30日間、事故は一度もなかった。小さな会社の、いちばん大きな誇りだ。'
+      : '事故を起こした日もあった。それでも会社は、そのたびに立ち上がった。');
+    return {
+      id: 'bridge', tone: 'bridge', label: '真実の夜明け', title: '夜明けの白鳥橋',
+      lead: '25年前の沈黙を破り、小さな保線会社は地域の線路を守り抜いた。',
+      lines: lines,
+      closing: '朝の始発が、白鳥橋をゆっくりと渡っていく。——夜明けの線路に、今日も列車の音が響く。'
+    };
+  }
+
+  return {
+    SPEAKERS: SPEAKERS, CHARACTERS: CHARACTERS, CHAPTERS: CHAPTERS,
+    scene: scene, chapterOf: chapterOf, endingFor: endingFor, LINES_MAX: 30
+  };
+});
+
+</script>
 <script>
 /* ============================================================
    線路メンテ経営記（1日1判断版） - ゲームエンジン
@@ -823,8 +1695,8 @@ details.nb-item[open] summary::after { content: '−'; }
       ]
     },
     {
-      id: 'nearmiss', day: 15, emoji: '📝', title: '新人がヒヤリハットを報告してきた',
-      text: '新人が「作業中に転びかけた」とヒヤリハットを報告してきた。どうする？',
+      id: 'nearmiss', day: 15, emoji: '📝', title: '新人・ひなたがヒヤリハットを報告してきた',
+      text: 'ひなたが「作業中に転びかけた」とヒヤリハットを報告してきた。どうする？',
       memo: 'm_nearmiss',
       options: [
         { key: 'a', emoji: '💬', label: 'みんなで共有して、対策を話し合う', desc: '時間はかかるが、同じ失敗を二度と繰り返さない。',
@@ -849,21 +1721,21 @@ details.nb-item[open] summary::after { content: '−'; }
       ]
     },
     {
-      id: 'cert', day: 21, emoji: '🎓', title: '社員が資格に挑戦したいと言っている',
-      text: '社員が「軌道整備士」の資格に挑戦したいと言っている。どうする？',
+      id: 'cert', day: 21, emoji: '🎓', title: 'ひなたが資格に挑戦したいと言っている',
+      text: 'ひなたが「軌道整備士」の資格に挑戦したいと言っている。どうする？',
       memo: 'm_cert',
       options: [
         { key: 'a', emoji: '📚', label: '費用を出して、勉強を応援する', desc: '費用はかかるが、資格は会社の技術力になる。',
           fx: { money: -20, fatigue: 4, rep: 1.5, trust: 3, exp: { safety: 1 }, cert: true },
-          result: '社員は見事に軌道整備士の資格を取得！ 会社の技術力が上がり、これからの仕事の単価もアップする。' },
+          result: 'ひなたは見事に軌道整備士の資格を取得！ 会社の技術力が上がり、これからの仕事の単価もアップする。' },
         { key: 'b', emoji: '🛠️', label: '今は現場を優先してもらう', desc: '資格のことはあとまわし。今日は現場を回す。',
           fx: { salesPct: 0.5, fatigue: 8 },
-          result: '資格のことはまた今度。今日は現場を回した。' }
+          result: '資格のことはまた今度。ひなたは今日も現場を回した。' }
       ]
     },
     {
       id: 'crossing', day: 24, emoji: '🚸', title: '通学路の踏切が心配',
-      text: '地元の自治会から「通学路の踏切が心配」と相談された。どうする？',
+      text: 'ひばり坂商店街の佐伯トキさんから「通学路の踏切が心配」と相談された。どうする？',
       memo: 'm_crossing',
       options: [
         { key: 'a', emoji: '❤️', label: '無料で踏切の点検を引き受ける', desc: 'もうけはないが、地域からの信頼は大きい。',
@@ -875,8 +1747,8 @@ details.nb-item[open] summary::after { content: '−'; }
       ]
     },
     {
-      id: 'typhoon', day: 27, emoji: '🌀', title: '大型台風が近づいている',
-      text: '大型台風が近づき、明日は大雨になりそうだ。今日の現場、どうする？',
+      id: 'typhoon', day: 27, emoji: '🌀', title: '大型台風が直撃している',
+      text: '大型台風が直撃し、雨と風が強まっている。今日の現場、どうする？',
       memo: 'm_typhoon',
       options: [
         { key: 'a', emoji: '🛑', label: '安全第一で作業を止め、線路の見回りに切りかえる', desc: '無理をしない。鉄道会社も安心して任せられる。',
@@ -2550,10 +3422,160 @@ details.nb-item[open] summary::after { content: '−'; }
     return svg('0 0 100 100', cls, s);
   }
 
+  // ============================================================
+  // 登場人物の顔アイコン（120x120・丸わく）
+  // ============================================================
+  function faceBase(bg, body) {
+    return '<circle cx="60" cy="60" r="57" fill="' + bg + '"/>' + body;
+  }
+  function faceVest() {
+    var s = '<path d="M22 120 c0-19 17-31 38-31 s38 12 38 31 z" fill="#3E5A78"/>';
+    s += '<path d="M34 120 c0-15 11-26 26-26 s26 11 26 26 z" fill="#F08A3C"/>';
+    s += '<rect x="45" y="99" width="5" height="21" fill="#FFF1B8"/><rect x="70" y="99" width="5" height="21" fill="#FFF1B8"/><rect x="42" y="109" width="36" height="5" fill="#FFF1B8"/>';
+    return s;
+  }
+  function faceNeck(skin) {
+    return '<rect x="52" y="78" width="16" height="14" rx="6" fill="' + skin + '"/>';
+  }
+  // 岩田鉄平：日焼けした顔、白髪まじりのこめかみ、無精ひげ、黄色いヘルメット
+  function faceIwata(cls) {
+    var s = faceVest();
+    s += faceNeck('#E7BE98');
+    s += '<circle cx="34" cy="64" r="5" fill="#E7BE98"/><circle cx="86" cy="64" r="5" fill="#E7BE98"/>';
+    s += '<circle cx="60" cy="62" r="24" fill="#F0C9A4"/>';
+    // こめかみの白髪
+    s += '<path d="M37 56 c-2 8 0 15 4 20 c-6-4-9-11-9-20 z M83 56 c2 8 0 15 -4 20 c6-4 9-11 9-20 z" fill="#A9AFB3"/>';
+    // ひげの影
+    s += '<path d="M44 70 c2 12 8 18 16 18 s14-6 16-18 c-4 8 -9 11 -16 11 s-12-3-16-11 z" fill="#B7BCC0" opacity=".45"/>';
+    // 額のしわ
+    s += '<path d="M48 51 q12 -3 24 0" fill="none" stroke="#D5A47C" stroke-width="1.8" stroke-linecap="round"/>';
+    // 眉毛（太くて白っぽい）
+    s += '<path d="M44 57 l13 2 M76 57 l-13 2" fill="none" stroke="#7F878C" stroke-width="3.4" stroke-linecap="round"/>';
+    // 目
+    s += '<circle cx="51" cy="64" r="2.6" fill="#3B2A1E"/><circle cx="69" cy="64" r="2.6" fill="#3B2A1E"/><circle cx="51.8" cy="63.2" r="0.9" fill="#FFFFFF"/><circle cx="69.8" cy="63.2" r="0.9" fill="#FFFFFF"/>';
+    // 目じりのしわ・ほうれい線
+    s += '<path d="M41 62 l4 1 M43 66 l3 -1 M79 62 l-4 1 M77 66 l-3 -1 M47 70 q-3 4 -4 8 M73 70 q3 4 4 8" fill="none" stroke="#D09B74" stroke-width="1.5" stroke-linecap="round"/>';
+    // 鼻・口（への字気味のやさしい口）
+    s += '<path d="M60 64 l-2 6 h4" fill="none" stroke="#C9926A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M53 77 q7 2 14 0" fill="none" stroke="#8E5B3E" stroke-width="2.3" stroke-linecap="round"/>';
+    s += '<g transform="rotate(-2 60 56)">' + helmet(60, 56, 1.06, 2.3) + '</g>';
+    return svg('0 0 120 120', cls, faceBase('#E6EEF3', s));
+  }
+  // 篠原ひなた：明るい新人、茶色のサイドテール、少したれ目の大きな目
+  function faceHinata(cls) {
+    var s = '';
+    // 後ろ髪とサイドテール
+    s += '<path d="M83 50 c11 1 17 12 15 25 c-1 8 -7 12 -11 9 c4 -9 2 -21 -7 -27 z" fill="#6B4429"/>';
+    s += '<circle cx="85" cy="53" r="4.2" fill="#F5C33B" stroke="#D19E1C" stroke-width="1.4"/>';
+    s += faceVest();
+    s += faceNeck('#F5CDB0');
+    s += '<circle cx="60" cy="62" r="22.5" fill="#FFE2C6"/>';
+    // 前髪
+    s += '<path d="M37.5 60 c-2 -16 8 -28 22.5 -28 s24.5 12 22.5 28 c-3 -8 -7 -13 -12 -16 c-5 6 -15 9 -24 6 c-4 3 -7 6 -9 10 z" fill="#6B4429"/>';
+    // 目（大きめ・白いハイライト）
+    s += '<ellipse cx="50.5" cy="64" rx="3.3" ry="3.8" fill="#3A2A1C"/><ellipse cx="69.5" cy="64" rx="3.3" ry="3.8" fill="#3A2A1C"/>';
+    s += '<circle cx="51.6" cy="62.8" r="1.2" fill="#FFFFFF"/><circle cx="70.6" cy="62.8" r="1.2" fill="#FFFFFF"/>';
+    s += '<path d="M45 59 q5 -3 10 -1 M65 58 q5 -2 10 1" fill="none" stroke="#6B4429" stroke-width="2" stroke-linecap="round"/>';
+    // ほお・口（元気な笑顔）
+    s += '<ellipse cx="44" cy="71" rx="4.6" ry="2.7" fill="#F7A9A0" opacity=".8"/><ellipse cx="76" cy="71" rx="4.6" ry="2.7" fill="#F7A9A0" opacity=".8"/>';
+    s += '<path d="M52 72 q8 8 16 0 z" fill="#C9644A" stroke="#A9603A" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<g transform="rotate(-4 60 54)">' + helmet(60, 54, 1.0, 2.3) + '</g>';
+    return svg('0 0 120 120', cls, faceBase('#FDF0E2', s));
+  }
+  // 御崎涼子：北都鉄道の保線課長、紺のジャケット、肩までの黒髪、落ち着いた目
+  function faceMisaki(cls) {
+    var s = '';
+    // 後ろ髪
+    s += '<path d="M32 62 c-3 -23 10 -39 28 -39 s31 16 28 39 c-1 10 1 18 5 25 l-15 4 l-36 0 l-15 -4 c4 -7 6 -15 5 -25 z" fill="#2F2B36"/>';
+    // ジャケットと白いブラウス・社員証
+    s += '<path d="M19 120 c0 -21 18 -33 41 -33 s41 12 41 33 z" fill="#31445E"/>';
+    s += '<path d="M50 90 l10 17 l10 -17 z" fill="#FBFBF6"/>';
+    s += '<path d="M50 90 l-8 30 h8 l5 -20 z M70 90 l8 30 h-8 l-5 -20 z" fill="#3E5370"/>';
+    s += '<path d="M51 91 l9 15 l9 -15" fill="none" stroke="#3E739F" stroke-width="2.2" stroke-linecap="round"/>';
+    s += '<rect x="57" y="107" width="13" height="10" rx="1.5" fill="#FFFDF5" stroke="#8FA3B5" stroke-width="1.4"/><rect x="59" y="110" width="9" height="1.6" fill="#3E739F"/><rect x="59" y="113" width="6" height="1.4" fill="#B7C5D1"/>';
+    s += faceNeck('#F7D8BE');
+    s += '<circle cx="60" cy="62" r="21" fill="#FFE4CC"/>';
+    // 前髪（斜めに流す）
+    s += '<path d="M38 60 c0 -17 9 -28 22 -28 s22 11 22 28 c-4 -9 -9 -14 -15 -16 c-7 6 -18 8 -29 16 z" fill="#2F2B36"/>';
+    s += '<path d="M38 60 c0 8 1 14 4 20 c-5 -4 -7 -11 -7 -20 z M82 60 c0 8 -1 14 -4 20 c5 -4 7 -11 7 -20 z" fill="#2F2B36"/>';
+    // 眉・目（落ち着いた感じ）
+    s += '<path d="M45 58 q5 -2 10 0 M65 58 q5 -2 10 0" fill="none" stroke="#2F2B36" stroke-width="2" stroke-linecap="round"/>';
+    s += '<ellipse cx="50.5" cy="64.5" rx="2.9" ry="3.2" fill="#2B2020"/><ellipse cx="69.5" cy="64.5" rx="2.9" ry="3.2" fill="#2B2020"/>';
+    s += '<circle cx="51.5" cy="63.5" r="1" fill="#FFFFFF"/><circle cx="70.5" cy="63.5" r="1" fill="#FFFFFF"/>';
+    s += '<path d="M44 63 l-3 -1 M76 63 l3 -1" fill="none" stroke="#2F2B36" stroke-width="1.8" stroke-linecap="round"/>';
+    // ほお・口（やわらかい微笑み）
+    s += '<ellipse cx="44.5" cy="71" rx="4" ry="2.2" fill="#F5B0A4" opacity=".6"/><ellipse cx="75.5" cy="71" rx="4" ry="2.2" fill="#F5B0A4" opacity=".6"/>';
+    s += '<path d="M54 73 q6 5 12 0" fill="none" stroke="#B05F4A" stroke-width="2.3" stroke-linecap="round"/>';
+    // 小さなイヤリング
+    s += '<circle cx="38.5" cy="70" r="1.8" fill="#E8C766"/><circle cx="81.5" cy="70" r="1.8" fill="#E8C766"/>';
+    return svg('0 0 120 120', cls, faceBase('#E9F0F8', s));
+  }
+  // 鷹野豪：大東保線の営業部長、黒縁メガネ、黒いスーツ、にやりの笑み
+  function faceTakano(cls) {
+    var s = '';
+    // スーツ・シャツ・ネクタイ
+    s += '<path d="M16 120 c0 -21 19 -33 44 -33 s44 12 44 33 z" fill="#3A3F47"/>';
+    s += '<path d="M49 89 l11 18 l11 -18 z" fill="#FBFBF6"/>';
+    s += '<path d="M56 96 l4 5 l4 -5 l2 20 l-6 4 l-6 -4 z" fill="#8E3B3B"/>';
+    s += '<path d="M49 89 l-7 31 h9 l7 -22 z M71 89 l7 31 h-9 l-7 -22 z" fill="#2B3037"/>';
+    s += faceNeck('#EBC9AE');
+    s += '<circle cx="60" cy="62" r="23" fill="#F1D2B8"/>';
+    // 後ろ髪（オールバック）と白髪まじりのこめかみ
+    s += '<path d="M35 60 c-1 -20 10 -33 25 -33 s26 13 25 33 c-3 -11 -7 -17 -12 -19 c-8 4 -17 4 -26 0 c-5 2 -9 8 -12 19 z" fill="#26282C"/>';
+    s += '<path d="M36.5 58 c-1 5 0 10 2 14 c-4 -3 -6 -8 -6 -14 z M83.5 58 c1 5 0 10 -2 14 c4 -3 6 -8 6 -14 z" fill="#8E949B"/>';
+    // 眉（片方を上げた感じ）
+    s += '<path d="M44 55 q6 -3 12 0 M64 54 q7 -4 13 1" fill="none" stroke="#2B2E33" stroke-width="2.6" stroke-linecap="round"/>';
+    // 目
+    s += '<circle cx="50.5" cy="62" r="2.4" fill="#2A2320"/><circle cx="69.5" cy="62" r="2.4" fill="#2A2320"/>';
+    // メガネ
+    s += '<g fill="rgba(255,255,255,.28)" stroke="#24272B" stroke-width="2.2"><rect x="40" y="55.5" width="18" height="12" rx="3.5"/><rect x="62" y="55.5" width="18" height="12" rx="3.5"/></g>';
+    s += '<path d="M58 60.5 h4 M40 59 l-4 -2 M80 59 l4 -2" fill="none" stroke="#24272B" stroke-width="2.2" stroke-linecap="round"/>';
+    // 口（にやり）
+    s += '<path d="M52 74 q9 5 17 -1" fill="none" stroke="#8E5B3E" stroke-width="2.3" stroke-linecap="round"/>';
+    s += '<path d="M74 70 q2 3 1 6" fill="none" stroke="#C99370" stroke-width="1.6" stroke-linecap="round"/>';
+    return svg('0 0 120 120', cls, faceBase('#E8E6E1', s));
+  }
+  // 佐伯トキ：商店街の会長、白髪のまとめ髪、やさしい笑顔
+  function faceToki(cls) {
+    var s = '';
+    // まとめ髪
+    s += '<circle cx="60" cy="20" r="11" fill="#C9CCD0"/>';
+    s += '<path d="M33 64 c-3 -25 10 -40 27 -40 s30 15 27 40 c-1 8 -4 14 -8 19 h-38 c-4 -5 -7 -11 -8 -19 z" fill="#C9CCD0"/>';
+    // カーディガンとスカーフ
+    s += '<path d="M17 120 c0 -21 19 -33 43 -33 s43 12 43 33 z" fill="#B58B67"/>';
+    s += '<path d="M47 92 q13 10 26 0 l3 8 q-16 10 -32 0 z" fill="#7FA36B"/>';
+    s += faceNeck('#EBC8AE');
+    s += '<circle cx="60" cy="63" r="22.5" fill="#F3D3BB"/>';
+    // 前髪（左右に分けた白髪）
+    s += '<path d="M37.5 62 c-1 -17 9 -28 22.5 -28 s23.5 11 22.5 28 c-4 -9 -9 -15 -16 -17 c-3 4 -8 6 -13 6 c-4 0 -7 -1 -9 -3 c-3 3 -5 8 -7 14 z" fill="#D6D9DC"/>';
+    // 目（笑って細くなる）
+    s += '<path d="M45 62 q6 -6 12 0 M63 62 q6 -6 12 0" fill="none" stroke="#4A3728" stroke-width="2.6" stroke-linecap="round"/>';
+    // しわ・ほお・口
+    s += '<path d="M43 56 q5 -2 9 -1 M68 55 q5 -1 9 1 M48 70 q-3 4 -4 7 M72 70 q3 4 4 7" fill="none" stroke="#D4A17B" stroke-width="1.6" stroke-linecap="round"/>';
+    s += '<ellipse cx="43.5" cy="70" rx="4.6" ry="2.8" fill="#F2A99C" opacity=".75"/><ellipse cx="76.5" cy="70" rx="4.6" ry="2.8" fill="#F2A99C" opacity=".75"/>';
+    s += '<path d="M51 72 q9 8 18 0 z" fill="#C9644A" stroke="#A9603A" stroke-width="1.8" stroke-linejoin="round"/>';
+    // 花のかんざし
+    s += '<circle cx="83" cy="40" r="4.2" fill="#E9A6A0"/><circle cx="83" cy="40" r="1.5" fill="#FFF3D6"/>';
+    return svg('0 0 120 120', cls, faceBase('#F6EBDA', s));
+  }
+
+  function face(who, cls) {
+    switch (who) {
+      case 'you': return worker(cls || '');
+      case 'iwata': return faceIwata(cls);
+      case 'hinata': return faceHinata(cls);
+      case 'misaki': return faceMisaki(cls);
+      case 'takano': return faceTakano(cls);
+      case 'toki': return faceToki(cls);
+      default: return '';
+    }
+  }
+
   window.ILLUS = {
     scene: scene,
     worker: worker,
     happy: happy,
+    face: face,
     weather: weather,
     job: function (id, cls) {
       switch (id) {
@@ -2601,6 +3623,8 @@ details.nb-item[open] summary::after { content: '−'; }
   var last = null;   // 直前の結果 { report, evening, eveningOnly }
   var sheetSeq = 0;
   var toastTimer = null;
+  var storyIdx = 1;        // 物語でいま何行目まで開いたか（保存はしない）
+  var storyDayShown = null; // どの日の物語を開いているか
 
   function fmt(n) { return E.fmtMoney(n); }
 
@@ -2625,6 +3649,8 @@ details.nb-item[open] summary::after { content: '−'; }
       if (!('phase' in s)) s.phase = 'day';
       if (!('evening' in s)) s.evening = null;
       if (s.phase === 'evening' && !s.evening) { s.phase = 'day'; s.evening = null; }
+      if (E.ensureStory) E.ensureStory(s);   // 物語の項目がない旧セーブも引き継ぐ
+      if (s.phase === 'story' && !E.getStory(s)) s.phase = 'day';
       return s;
     } catch (e) { return null; }
   }
@@ -2679,9 +3705,12 @@ details.nb-item[open] summary::after { content: '−'; }
       html += '<button class="btn big" data-act="title-continue"><span>▶ つづきから</span><span class="big-sub">' + sv.day + '日目・所持金 ' + fmt(sv.money) + '・安全 ★' + E.starText(sv.rep) + '</span></button>';
       html += '<button class="btn sec" data-act="title-new">はじめから</button>';
     } else {
-      html += '<button class="btn big" data-act="title-new"><span>▶ はじめから</span><span class="big-sub">1日1つの判断で、30日そだてよう</span></button>';
+      html += '<button class="btn big" data-act="title-new"><span>▶ はじめから</span><span class="big-sub">1日1つの判断と物語で、30日そだてよう</span></button>';
     }
-    html += '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>';
+    html += '<div class="title-subbtns">' +
+      '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>' +
+      '<button class="btn ghost" data-act="open-cast">👥 登場人物</button>' +
+    '</div>';
     btns.innerHTML = html;
   }
 
@@ -2726,6 +3755,15 @@ details.nb-item[open] summary::after { content: '−'; }
   function render(keepScroll) {
     var st = viewEl.scrollTop;
     renderHUD();
+    var sc = (!last && S.phase === 'story') ? E.getStory(S) : null;
+    if (sc) {
+      // 同じ日の物語を開き直したときは続きから。選択ずみで再開したときは結果まで開いておく
+      if (storyDayShown !== S.day) { storyDayShown = S.day; storyIdx = sc.picked ? sc.lines.length : 1; }
+      if (storyIdx > sc.lines.length) storyIdx = sc.lines.length;
+      viewEl.innerHTML = viewStory(sc);
+      viewEl.scrollTop = viewEl.scrollHeight;   // いちばん新しい台詞まで送る
+      return;
+    }
     viewEl.innerHTML = last ? viewResult() : viewDecision();
     viewEl.scrollTop = keepScroll ? st : 0;
   }
@@ -2742,6 +3780,7 @@ details.nb-item[open] summary::after { content: '−'; }
   function pageFootHTML() {
     return '<footer class="page-foot">' +
       '<button type="button" class="link-btn" data-act="notebook">📒 保線手帳（' + learnedCount() + ' / ' + E.MEMOS.length + '）</button>' +
+      '<button type="button" class="link-btn" data-act="open-cast">👥 人物名鑑</button>' +
       '<button type="button" class="link-btn" data-act="open-title">🏠 タイトル</button>' +
     '</footer>';
   }
@@ -2870,6 +3909,83 @@ details.nb-item[open] summary::after { content: '−'; }
   }
 
   // ============================================================
+  // 物語（朝の場面）：台詞を読み進め、要所で「物語の選択」→ 今日の判断へ
+  // ============================================================
+  function faceHTML(who) {
+    if (I.face) return I.face(who, '');
+    return '';
+  }
+
+  function storyLineHTML(l, isNew) {
+    if (l.who === 'n') {
+      return '<div class="story-line narr' + (isNew ? ' new' : '') + '"><p>' + l.text + '</p></div>';
+    }
+    return '<div class="story-line spk who-' + l.who + (isNew ? ' new' : '') + '">' +
+      '<div class="spk-face">' + faceHTML(l.who) + '</div>' +
+      '<div class="spk-body">' +
+        '<div class="spk-name">' + l.name + '<small>' + l.role + '</small></div>' +
+        '<p class="spk-text">' + l.text + '</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function viewStory(sc) {
+    var lines = sc.lines;
+    var shown = Math.max(1, Math.min(storyIdx, lines.length));
+    var allShown = shown >= lines.length;
+    var html = '<section class="story" data-chapter="' + sc.chapter + '">';
+    html += '<header class="story-head">' +
+        '<div class="story-ch"><span class="story-ch-label">' + sc.chapterTitle + '</span><span class="story-ch-no">' + sc.sceneNo + ' / ' + sc.sceneTotal + '</span></div>' +
+        '<div class="story-meta"><span class="story-day">DAY ' + sc.day + '</span><span class="story-place">' + sc.place + '</span></div>' +
+      '</header>';
+    if (sc.chapterStart) {
+      html += '<div class="story-chapter">' +
+        '<div class="story-chapter-kicker">第' + sc.chapter + '章</div>' +
+        '<h1 class="story-chapter-title">' + sc.chapterTitle.replace(/^第\d+章\s*/, '') + '</h1>' +
+        '<p class="story-chapter-sub">' + sc.chapterSub + '</p>' +
+      '</div>';
+    }
+    html += '<div class="story-log"' + (!allShown ? ' data-act="story-next"' : '') + '>';
+    for (var i = 0; i < shown; i++) html += storyLineHTML(lines[i], i === shown - 1);
+    html += '</div>';
+
+    if (!allShown) {
+      html += '<button type="button" class="btn big story-next-btn" data-act="story-next">' +
+        '<span>▼ つづきを読む</span><span class="big-sub">タップで次の台詞へ（' + shown + ' / ' + lines.length + '）</span></button>';
+    } else if (sc.picked) {
+      html += storyOutcomeHTML(sc.picked);
+      html += '<button type="button" class="btn big story-done-btn" data-act="story-done">' +
+        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">物語を終えて、今日の現場へ</span></button>';
+    } else if (sc.choice) {
+      html += storyChoiceHTML(sc.choice);
+    } else {
+      html += '<button type="button" class="btn big story-done-btn" data-act="story-done">' +
+        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">物語を終えて、今日の現場へ</span></button>';
+    }
+    html += pageFootHTML();
+    html += '</section>';
+    return html;
+  }
+
+  function storyChoiceHTML(choice) {
+    return '<section class="question story-choice">' +
+      '<div class="q-head"><span class="q-tag">📖 物語の選択</span><span class="q-day">' + choice.options.length + '択から選ぶ</span></div>' +
+      '<h2 class="q-title">' + choice.title + '</h2>' +
+      '<p class="q-text">' + choice.text + '</p>' +
+      '<div class="offers">' + choice.options.map(function (o) { return optionButtonHTML(o, 'story-choice'); }).join('') + '</div>' +
+    '</section>';
+  }
+
+  function storyOutcomeHTML(p) {
+    return '<section class="story-outcome">' +
+      '<div class="outcome-kicker">📖 あなたの選択</div>' +
+      '<div class="outcome-choice"><span class="outcome-emoji">' + p.emoji + '</span><span>' + p.label + '</span></div>' +
+      '<p class="outcome-text">' + p.result + '</p>' +
+      (p.chips && p.chips.length ? '<div class="report-tags">' + p.chips.map(function (c) { return tagHTML(c.text, c.tone); }).join('') + '</div>' : '') +
+    '</section>';
+  }
+
+  // ============================================================
   // 結果画面（1本の流れ：結果 → 連鎖 → 学び → 夜の決断）
   // ============================================================
   function star2(rep) { return (Math.round(E.starsOf(rep) * 100) / 100).toFixed(2); }
@@ -2984,11 +4100,26 @@ details.nb-item[open] summary::after { content: '−'; }
   // ============================================================
   // 30日目の成績発表シート（竣工報告書風）
   // ============================================================
+  function endingHTML(e) {
+    if (!e) return '';
+    return '<div class="goal-ending tone-' + e.tone + '">' +
+      '<div class="ge-kicker">📖 物語の結末 ｜ ' + e.label + '</div>' +
+      '<div class="ge-title">「' + e.title + '」</div>' +
+      '<p class="ge-lead">' + e.lead + '</p>' +
+      '<div class="ge-body">' +
+        e.lines.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+        '<p class="ge-close">' + e.closing + '</p>' +
+      '</div>' +
+    '</div>';
+  }
+
   function showGoal(g) {
     var tiers = E.RANKS.filter(function (r) { return isFinite(r.min); }).map(function (r) { return r.rank + ' ' + fmt(r.min); }).join(' ／ ');
     var html = '<div class="sheet-handle"></div>' +
       '<div class="goal">' +
-        '<div class="goal-kicker">竣工報告書 ｜ 30日間の判断、おつかれさま</div>' +
+        '<div class="goal-kicker">竣工報告書 ｜ 30日間の物語、おつかれさま</div>' +
+        endingHTML(g.ending) +
+        '<div class="goal-sep"><span>経営の成績</span></div>' +
         '<div class="goal-top">' +
           '<div class="goal-illus">' + I.happy('') + '</div>' +
           '<div class="goal-rank ' + g.rank + '">' + g.rank + '</div>' +
@@ -3046,6 +4177,34 @@ details.nb-item[open] summary::after { content: '−'; }
   }
 
   // ============================================================
+  // 登場人物（物語で出会った人たち）
+  // ============================================================
+  function showCast() {
+    var day = S ? S.day : (loadSave() ? loadSave().day : 1);
+    var chars = E.CHARACTERS || [];
+    var known = chars.filter(function (c) { return day >= c.unlockDay; }).length;
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="nb-head"><div class="nb-title">👥 登場人物</div><div class="nb-count">出会った人 <b>' + known + '</b> / ' + chars.length + '</div></div>' +
+      '<p class="nb-lead">「ひばり野保線」の30日間の物語に登場する人たち。物語を進めると、出会った人がここに増えていきます。</p>';
+    chars.forEach(function (c) {
+      var sp = E.SPEAKERS[c.id] || { name: c.id, role: '' };
+      if (day >= c.unlockDay) {
+        html += '<div class="cast-item">' +
+          '<div class="cast-face">' + (I.face ? I.face(c.id, '') : '') + '</div>' +
+          '<div class="cast-body"><div class="cast-name">' + sp.name + '<small>' + sp.role + '</small></div><p>' + c.bio + '</p></div>' +
+        '</div>';
+      } else {
+        html += '<div class="cast-item locked">' +
+          '<div class="cast-face"><span class="cast-q">?</span></div>' +
+          '<div class="cast-body"><div class="cast-name">？？？<small>DAY ' + c.unlockDay + ' ごろ登場</small></div><p>まだ出会っていない人物です。物語を進めると、ここに紹介されます。</p></div>' +
+        '</div>';
+      }
+    });
+    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
+    openSheet(html, false);
+  }
+
+  // ============================================================
   // あそびかた・確認シート
   // ============================================================
   function showHowto() {
@@ -3056,13 +4215,14 @@ details.nb-item[open] summary::after { content: '−'; }
     var html = '<div class="sheet-handle"></div>' +
       '<div class="howto-title">📖 あそびかた</div>' +
       '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div>毎日くるのは<b>「1つの判断」</b>だけ。2〜3この選択肢から、いちばん良いと思うものをタップしよう。選ぶとすぐに結果と<b>保線メモ</b>が出るよ。</div></li>' +
-        '<li><span class="num">2</span><div>結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>！</div></li>' +
-        '<li><span class="num">3</span><div>つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるので、無理は禁物。事故ると売上・安全★・信頼が大きくダウンするよ。</div></li>' +
-        '<li><span class="num">4</span><div>日によって、夜に<b>🌙会社の決断</b>がある（契約・新しい工事・設備投資）。これも2〜3この選択肢から選ぶだけ。</div></li>' +
-        '<li><span class="num">5</span><div>3日ごとに<b>特別な出来事</b>が起きる。天気は明日の分まで予報でわかる。雨の日は屋外が不利で、🚇トンネル点検は雨に強いよ。</div></li>' +
-        '<li><span class="num">6</span><div>📒<b>保線手帳</b>には、これまでに覚えた鉄道保全のメモがたまる。いつでも開いて読み返せるよ。</div></li>' +
-        '<li><span class="num">7</span><div><b>30日目</b>にランクはっぴょう！ 30日間の売上でランクが決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
+        '<li><span class="num">1</span><div>毎日の朝は<b>物語の場面</b>からはじまる。「▼ つづきを読む」で台詞を読み進めよう。要所で出てくる<b>📖物語の選択</b>は、選んだ内容が物語のフラグになって、<b>30日目の結末</b>が変わるよ。</div></li>' +
+        '<li><span class="num">2</span><div>物語のあと、今日の<b>「1つの判断」</b>。2〜3この選択肢から、いちばん良いと思うものをタップしよう。選ぶとすぐに結果と<b>保線メモ</b>が出るよ。</div></li>' +
+        '<li><span class="num">3</span><div>結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>！</div></li>' +
+        '<li><span class="num">4</span><div>つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるので、無理は禁物。事故ると売上・安全★・信頼が大きくダウンするよ。</div></li>' +
+        '<li><span class="num">5</span><div>日によって、夜に<b>🌙会社の決断</b>がある（契約・新しい工事・設備投資）。これも2〜3この選択肢から選ぶだけ。</div></li>' +
+        '<li><span class="num">6</span><div>3日ごとに<b>特別な出来事</b>が起きる。天気は明日の分まで予報でわかる。雨の日は屋外が不利で、🚇トンネル点検は雨に強いよ。</div></li>' +
+        '<li><span class="num">7</span><div>📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまる。いつでも開いて読み返せるよ。</div></li>' +
+        '<li><span class="num">8</span><div><b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
       '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
@@ -3104,6 +4264,7 @@ details.nb-item[open] summary::after { content: '−'; }
     if (act === 'confirm-new') { startNew(); return; }
     if (act === 'close-sheet') { closeSheet(); return; }
     if (act === 'notebook') { showNotebook(); return; }
+    if (act === 'open-cast') { showCast(); return; }
     if (act === 'show-goal') {
       var goal = last && ((last.evening && last.evening.goal) || (last.report && last.report.goal) || (last.eveningOnly && last.eveningOnly.goal));
       if (goal) showGoal(goal);
@@ -3118,6 +4279,34 @@ details.nb-item[open] summary::after { content: '−'; }
     if (act === 'goal-title') { save(); closeSheet(); setTimeout(showTitleScreen, 30); return; }
 
     if (!S) return;
+
+    if (act === 'story-next') {
+      if (S.phase !== 'story' || last) return;
+      var sc = E.getStory(S);
+      if (sc && storyIdx < sc.lines.length) {
+        storyIdx = Math.min(sc.lines.length, storyIdx + 1);
+        render(false);
+      }
+      return;
+    }
+    if (act === 'story-choice') {
+      if (S.phase !== 'story' || last) return;
+      var sr = E.chooseStory(S, el.dataset.key);
+      if (!sr || !sr.ok) return;
+      storyIdx = 999;
+      save();
+      render(false);
+      return;
+    }
+    if (act === 'story-done') {
+      if (S.phase !== 'story' || last) return;
+      var fr = E.finishStory(S);
+      if (!fr || !fr.ok) return;
+      storyDayShown = null;
+      save();
+      render(false);
+      return;
+    }
 
     if (act === 'choose') {
       if (S.phase !== 'day') return;
