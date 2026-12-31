@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="線路メンテ経営記">
-<meta name="description" content="線路のメンテナンス会社を30日でそだてる、スマホで遊べる経営シミュレーション。">
+<meta name="description" content="依頼をえらび、つかれと事故リスクを見きわめて線路のメンテナンス会社を30日でそだてる、スマホで遊べる経営シミュレーション。">
 <title>線路メンテ経営記 〜線路を守る会社を30日でそだてよう〜</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
 <style>
@@ -304,6 +304,28 @@ button { font-family: inherit; }
 #overlay.center #sheet { border-radius: 24px; max-height: 88%; padding-top: 16px; }
 .sheet-handle { width: 42px; height: 5px; border-radius: 3px; background: #d8d2c0; margin: 2px auto 12px; }
 
+/* --- 1日の結果 --- */
+.res { text-align: center; }
+.res-head { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.res-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); }
+.res-avatar .illus { width: 100%; height: 100%; }
+.res-day { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.res-wx { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #5f7285; margin-top: 2px; }
+.res-wx .illus { width: 20px; height: 20px; flex: none; }
+.res-label { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--blue-d); margin-top: 16px; }
+.res-money { font-size: clamp(38px, 12vw, 48px); font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-top: 2px; }
+.res-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; background: #eef2f6; border: 1px solid #dbe5ec; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: #4f6072; line-height: 1.5; }
+.tag b { color: var(--navy); font-weight: 900; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tag.warn { background: var(--amber-bg); border-color: #f1dcb4; color: #855611; }
+.res-rows { margin: 14px 0 0; background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 16px; padding: 6px 12px; text-align: left; }
+.res-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: #5c6773; border-bottom: 1px dashed #ddd7c5; }
+.res-row:last-child { border-bottom: none; }
+.res-row b { font-size: 15px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.res-row em { font-style: normal; font-size: 12px; font-weight: 800; margin-left: 3px; }
+.res-row em.up { color: var(--green); }
+.res .note { margin-top: 10px; text-align: left; }
+
 /* --- シート内の操作ボタン --- */
 .sheet-action { margin-top: 16px; }
 .sheet-action .btn { width: 100%; }
@@ -395,6 +417,153 @@ button { font-family: inherit; }
   .shop-btn { min-width: 78px; font-size: 12px; padding: 5px 8px; }
 }
 
+/* ============================================================
+   奥深さアップ版：予報・つかれ・今日の依頼・契約・事故
+   ============================================================ */
+.bubble-fc {
+  display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 5px;
+  border-top: 1px dashed #cfdeea;
+  font-size: 11px; font-weight: 700; color: #4f6a82; line-height: 1.45;
+}
+.bubble-fc .illus { width: 18px; height: 18px; flex: none; }
+.bubble-warn.danger { background: #fde3de; color: #a02f21; }
+
+/* --- つかれゲージ --- */
+.fatigue { margin-top: 8px; padding: 7px 10px 8px; border-radius: 14px; background: #f1f5ee; border: 1px solid #dde6d6; }
+.fatigue-top { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; color: #345b44; line-height: 1.3; }
+.fatigue-top .fatigue-label { flex: none; white-space: nowrap; }
+.fatigue-top .fatigue-msg { flex: 1; min-width: 0; font-size: 10.5px; font-weight: 700; color: #64806e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fatigue-top b { flex: none; font-size: 15px; font-weight: 900; color: #235c3c; font-variant-numeric: tabular-nums; margin-left: auto; }
+.fatigue-bar { height: 8px; margin-top: 5px; border-radius: 4px; background: #dfe6d8; overflow: hidden; }
+.fatigue-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7cc79a, #3f9a6a); transition: width .35s ease; }
+.fatigue.lv2 { background: #f8f4e2; border-color: #ece1b8; }
+.fatigue.lv2 .fatigue-top { color: #6b5613; } .fatigue.lv2 .fatigue-msg { color: #8b7633; } .fatigue.lv2 .fatigue-top b { color: #8a6a12; }
+.fatigue.lv2 .fatigue-bar { background: #eae0c0; } .fatigue.lv2 .fatigue-bar i { background: linear-gradient(90deg, #f0c94a, #d79a1c); }
+.fatigue.lv3 { background: #fdf0e2; border-color: #f5d7b0; }
+.fatigue.lv3 .fatigue-top { color: #8a4b10; } .fatigue.lv3 .fatigue-msg { color: #a36224; } .fatigue.lv3 .fatigue-top b { color: #b6570c; }
+.fatigue.lv3 .fatigue-bar { background: #f0dcc2; } .fatigue.lv3 .fatigue-bar i { background: linear-gradient(90deg, #f3a651, #e16e1e); }
+.fatigue.lv4 { background: #fde7e3; border-color: #f2c0b8; }
+.fatigue.lv4 .fatigue-top { color: #8f2a1d; } .fatigue.lv4 .fatigue-msg { color: #a94436; } .fatigue.lv4 .fatigue-top b { color: #c0362a; }
+.fatigue.lv4 .fatigue-bar { background: #efd0ca; } .fatigue.lv4 .fatigue-bar i { background: linear-gradient(90deg, #ef8a70, #d14233); }
+
+/* --- 今日の依頼（2×2） --- */
+.offer-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 2px 10px; font-size: 14.5px; font-weight: 900; color: var(--navy); line-height: 1.3; }
+.offer-h small { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 8px; padding-top: 5px; }
+.offer-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+  appearance: none; text-align: left; font-family: inherit; color: var(--ink); cursor: pointer; touch-action: manipulation;
+  background: #f7f4e9; border: 1.5px solid #e4decd; border-radius: 15px; padding: 12px 8px 8px; min-height: 118px;
+  transition: border-color .12s, background .12s, box-shadow .12s;
+}
+.offer-card:active { transform: translateY(1px); }
+.offer-card.selected { background: #edf6fd; border-color: #3e7cb1; box-shadow: 0 0 0 2px rgba(62, 124, 177, .18); }
+.offer-card.rest { background: #f4f3ec; }
+.offer-card.rest.selected { background: #eef6ef; border-color: #3d8f60; box-shadow: 0 0 0 2px rgba(61, 143, 96, .16); }
+.offer-badge {
+  position: absolute; top: -10px; left: 7px; padding: 1px 8px; border-radius: 999px;
+  background: linear-gradient(180deg, #f7cd4f, #e9ae22); color: #4a3206; font-size: 9.5px; font-weight: 900; letter-spacing: .02em;
+  box-shadow: 0 1px 3px rgba(120, 85, 10, .28); line-height: 1.5; white-space: nowrap; pointer-events: none;
+}
+.offer-card.rec { border-color: #e2b03c; }
+.offer-card.rec.selected { border-color: #3e7cb1; }
+.offer-check {
+  position: absolute; top: 6px; right: 6px; width: 17px; height: 17px; border-radius: 50%;
+  background: #3e7cb1; color: #fff; font-size: 10px; font-weight: 900; line-height: 1;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  box-shadow: 0 1px 2px rgba(30, 70, 110, .3);
+}
+.offer-card.rest.selected .offer-check { background: #3d8f60; }
+.offer-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.offer-emoji { font-size: 15px; line-height: 1; flex: none; }
+.offer-name { font-size: 12.5px; font-weight: 900; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.offer-main { display: flex; flex-direction: column; margin-top: 1px; line-height: 1.2; }
+.offer-main small { font-size: 9px; font-weight: 700; color: #7a8590; letter-spacing: .01em; }
+.offer-main b { font-size: 17px; font-weight: 900; color: #8f5c0d; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.offer-card.rest .offer-main b { color: #2f7a55; }
+.offer-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 1px; }
+.ochip {
+  display: inline-block; padding: 1px 5px; border-radius: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.5;
+  background: #ece9dc; color: #5b6672; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.ochip.risk-low { background: #dff1e5; color: #256245; }
+.ochip.risk-mid { background: #fbedd0; color: #8a590e; }
+.ochip.risk-high { background: #fbe0da; color: #a33022; }
+.ochip.warn { background: #fbe0da; color: #a33022; }
+.offer-foot { font-size: 9.5px; font-weight: 700; color: #6d7a87; margin-top: auto; padding-top: 2px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.offer-card.selected .offer-foot { color: #2c5f8c; font-weight: 800; }
+.offer-card.rest.selected .offer-foot { color: #286744; }
+
+/* --- 工事メニューのタグ --- */
+.menu-illus { position: relative; }
+.menu-tag {
+  position: absolute; top: 0; left: 0; padding: 1px 6px; border-radius: 8px; white-space: nowrap;
+  background: #fff6df; color: #8a6415; font-size: 9px; font-weight: 800; line-height: 1.5; border: 1px solid #f0dfb6;
+}
+.menu-tag.in { background: #e4f1fb; color: #2a679b; border-color: #c6def1; }
+
+/* --- 契約カード --- */
+.contract-card { background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px; box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 11px 12px; }
+.contract-card.active { border-color: #bcd6ea; background: #f4f9fd; box-shadow: 0 3px 10px rgba(46, 95, 140, .10); }
+.contract-card.done { background: #eef7f1; border-color: #c7e3d2; }
+.contract-card.locked { background: #f5f2e8; box-shadow: none; border-style: dashed; }
+.contract-head { display: flex; align-items: flex-start; gap: 9px; }
+.contract-emoji { flex: none; width: 42px; height: 42px; border-radius: 13px; background: #eaf2fa; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 1; }
+.contract-card.locked .contract-emoji { background: #ece8da; filter: grayscale(.5); }
+.contract-ttl { flex: 1; min-width: 0; }
+.contract-name { font-size: 14px; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.contract-desc { font-size: 11.5px; font-weight: 600; color: #64717f; line-height: 1.5; margin-top: 1px; }
+.c-badge { display: inline-block; margin-left: 3px; padding: 1px 7px; border-radius: 999px; background: #3e7cb1; color: #fff; font-size: 9.5px; font-weight: 800; vertical-align: 1px; white-space: nowrap; }
+.contract-progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 800; color: #2c4a66; }
+.contract-progress b { font-size: 14px; font-weight: 900; }
+.contract-pips { display: inline-flex; gap: 4px; }
+.contract-pips i { width: 10px; height: 10px; border-radius: 50%; background: #d6e2ec; display: block; }
+.contract-pips i.on { background: #3e7cb1; }
+.contract-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.cchip { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cchip.good { background: #e2f2e6; color: #23613f; }
+.cchip.bad { background: #fbe6e1; color: #97352a; }
+.contract-reqs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
+.creq { display: inline-block; padding: 1px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.creq.ok { background: #e2f2e6; color: #23613f; }
+.creq.ng { background: #fbe6e1; color: #97352a; }
+.creq.period { background: #eef2f6; color: #4f6072; }
+.contract-btn { width: 100%; margin-top: 10px; }
+.contract-lock { margin-top: 8px; text-align: center; font-size: 11px; font-weight: 800; color: #9a6a1c; background: #fcf0d6; border-radius: 10px; padding: 6px 8px; line-height: 1.5; }
+.contract-note { margin-top: 8px; font-size: 11px; font-weight: 700; color: #5a6b7c; line-height: 1.55; }
+.contract-done-title { font-size: 15px; font-weight: 900; color: #23613f; }
+
+/* --- 結果シートの事故・契約 --- */
+.res-day.bad { color: #a33022; }
+.res-row em.good { color: var(--green); }
+.res-row em.bad { color: var(--red); }
+.tag.good { background: var(--green-bg); border-color: #c7e4d0; color: #23613f; }
+.tag.danger { background: var(--red-bg); border-color: #f0c5bd; color: #97352a; }
+.res-accident { margin-top: 12px; text-align: left; background: #fdeae6; border: 1px solid #f1c1b8; border-radius: 16px; padding: 10px 12px; }
+.acc-title { font-size: 15px; font-weight: 900; color: #a33022; margin-bottom: 3px; }
+.acc-line { font-size: 12.5px; font-weight: 700; color: #7d3a31; line-height: 1.65; }
+.acc-line b { color: #8f2418; font-weight: 900; font-variant-numeric: tabular-nums; }
+.res-contract { margin-top: 10px; background: #eef5fb; border: 1px solid #cfe0ef; border-radius: 14px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #3c5c7a; line-height: 1.6; text-align: left; }
+.res-contract b { color: #244d72; font-weight: 900; }
+.res-contract.done { background: var(--green-bg); border-color: #c3e2ce; color: #23613f; }
+.res-contract.done b { color: #1c5a3a; }
+
+@media (max-width: 340px) {
+  .offer-h { font-size: 13.5px; }
+  .offer-h small { font-size: 9.5px; }
+  .offer-grid { gap: 10px 6px; }
+  .offer-card { padding: 11px 6px 7px; min-height: 112px; }
+  .offer-name { font-size: 12px; }
+  .offer-main b { font-size: 15.5px; }
+  .ochip { font-size: 9px; padding: 1px 4px; }
+  .offer-foot { font-size: 9px; }
+  .fatigue-top { font-size: 11.5px; }
+  .contract-card { padding: 10px; }
+  .contract-chips { gap: 3px; }
+  .cchip { font-size: 9.5px; padding: 2px 6px; }
+  .creq { font-size: 9.5px; padding: 1px 6px; }
+}
+
 </style>
 </head>
 <body>
@@ -430,7 +599,7 @@ button { font-family: inherit; }
 </div>
 <script>
 /* ============================================================
-   線路メンテ経営記（シンプル版） - ゲームエンジン
+   線路メンテ経営記（奥深さアップ版） - ゲームエンジン
    ブラウザ・Node 両対応。ここには計算だけを置く。
    お金の単位は「万円」（整数）。
    ============================================================ */
@@ -445,51 +614,80 @@ button { font-family: inherit; }
     goalDays: 30,         // 30日でいったん成績発表
     startMoney: 50,       // 万円
     startRep: 20,         // 安全度 0〜100（★ = rep / 20）
-    baseTicket: 5,        // 最初の2業務での1現場あたり単価（万円）
-    baseSites: 6,         // 基本の依頼数
+    baseSites: 6,         // 基本の依頼数（1日あたりの現場数）
     baseCapacity: 12,     // 1日に回れる現場数（作業班の数）
     crewStep: 9,          // 作業班グレード1回で増える現場数（12→21→30→39）
     machineSites: 2,      // 保線機械グレード1回で増える依頼
     machineTicket: 1,     // 保線機械グレード1回で上がる単価（万円）
-    safetyRep: 8,         // 安全教育グレード1回で上がる安全度
-    maxLevel: 3
+    machineRisk: 0.9,     // 保線機械グレード1回で下がる事故リスク（×0.9）
+    safetyRep: 8,         // 安全教育グレード1回で上がる安全度（即時）
+    safetyDaily: 0.45,    // 安全教育グレード1回で増える毎日の安全アップ
+    restRecover: 3,       // 休憩室グレード1回で増える毎日のつかれ回復
+    restCut: 0.05,        // 休憩室グレード1回で減るつかれの増加（-5%）
+    restDayBase: 28,      // 休養日にもどるつかれ（基本）
+    restDayGear: 4,       // 休養日にもどるつかれ（休憩室グレード1回ごと）
+    maxLevel: 3,
+    fatigueMax: 100,
+    fatigueWarn: 70,      // このあたりから事故リスクがぐんと上がる
+    baseRecover: 3        // 毎日の基本回復量
   };
 
-  // ---------- 工事メニュー（最初の2つは請け負い済み） ----------
+  // ---------- 工事メニュー（請け負うと、その仕事の依頼が来るようになる） ----------
+  // ticket: 1か所あたり単価 / siteMult: 依頼の多さ / fatigue: つかれの増え方
+  // danger: 基本の事故リスク(%) / repUse: 働いたときの安全アップ / wx: out=屋外, in=トンネル
   const JOBS = [
-    { id: 'teiki',   name: '日常点検',     emoji: '🔍', owned: true, cost: 0,   ticket: 0, rep: 0, note: '線路の安全を守る基本業務' },
-    { id: 'rail',    name: 'レール交換',   emoji: '🛤️', owned: true, cost: 0,   ticket: 0, rep: 0, note: 'すり減ったレールを新品に' },
-    { id: 'bunki',   name: '分岐器整備',   emoji: '🔀', cost: 100, ticket: 1, rep: 4, note: 'ポイントを整備して詰まりを防ぐ' },
-    { id: 'ballast', name: 'バラスト補充', emoji: '🪨', cost: 160, ticket: 2, rep: 4, note: '砕石を入れて線路をがっしりと' },
-    { id: 'tunnel',  name: 'トンネル点検', emoji: '🚇', cost: 260, ticket: 2, rep: 6, note: '暗いトンネルの中をしっかり点検' },
-    { id: 'bridge',  name: '橋りょう補修', emoji: '🌉', cost: 380, ticket: 3, rep: 8, note: '橋を直す大きな工事で単価アップ' }
+    { id: 'teiki',   name: '日常点検',     emoji: '🔍', owned: true, cost: 0,   ticket: 5,  siteMult: 1.00, fatigue: 11, danger: 0.9, repUse: 1.0, wx: 'out', instantRep: 0, note: '毎日こつこつ。安全を守る基本業務' },
+    { id: 'rail',    name: 'レール交換',   emoji: '🛤️', owned: true, cost: 0,   ticket: 9,  siteMult: 0.74, fatigue: 19, danger: 1.6, repUse: 0.8, wx: 'out', instantRep: 0, note: 'すり減ったレールを新品に' },
+    { id: 'bunki',   name: '分岐器整備',   emoji: '🔀', owned: false, cost: 110, ticket: 12, siteMult: 0.66, fatigue: 18, danger: 1.4, repUse: 0.9, wx: 'out', instantRep: 4, note: 'ポイントを整備して詰まりを防ぐ' },
+    { id: 'ballast', name: 'バラスト補充', emoji: '🪨', owned: false, cost: 170, ticket: 15, siteMult: 0.68, fatigue: 23, danger: 1.9, repUse: 0.9, wx: 'out', instantRep: 4, note: '砕石を入れて線路をがっしりと' },
+    { id: 'tunnel',  name: 'トンネル点検', emoji: '🚇', owned: false, cost: 270, ticket: 14, siteMult: 0.82, fatigue: 16, danger: 1.3, repUse: 1.1, wx: 'in',  instantRep: 6, note: '雨の日でも進めやすい。トンネルは雨に強い' },
+    { id: 'bridge',  name: '橋りょう補修', emoji: '🌉', owned: false, cost: 400, ticket: 27, siteMult: 0.48, fatigue: 27, danger: 2.4, repUse: 1.2, wx: 'out', instantRep: 8, note: '橋を直す大きな工事。単価が高い！' }
   ];
   const JOB_MAP = {};
   JOBS.forEach(function (j) { JOB_MAP[j.id] = j; });
 
-  // ---------- 会社のグレードアップ ----------
+  // ---------- 会社のグレードアップ（それぞれ3回まで） ----------
   const GEAR = [
-    { id: 'crew',    name: '作業班をふやす',       emoji: '👷', costs: [140, 320, 550], desc: '1日に回れる現場の数が増える' },
-    { id: 'machine', name: '保線機械をととのえる', emoji: '🚜', costs: [180, 360, 580], desc: '依頼 +2か所 ／ 単価 +1万円' },
-    { id: 'safety',  name: '安全教育をひろげる',   emoji: '🦺', costs: [140, 280, 500], desc: '会社の安全度が上がる' }
+    { id: 'crew',    name: '作業班をふやす',       emoji: '👷', costs: [140, 320, 550] },
+    { id: 'machine', name: '保線機械をととのえる', emoji: '🚜', costs: [180, 360, 580] },
+    { id: 'safety',  name: '安全教育をひろげる',   emoji: '🦺', costs: [140, 280, 500] },
+    { id: 'rest',    name: '休憩室をととのえる',   emoji: '🛋️', costs: [120, 250, 420] }
   ];
   const GEAR_MAP = {};
   GEAR.forEach(function (g) { GEAR_MAP[g.id] = g; });
 
   // ---------- 天気 ----------
+  // siteOut/siteIn: 依頼の多さ（屋外・トンネル） / riskOut/riskIn: 事故リスクの倍率
   const WEATHERS = {
-    sunny:  { key: 'sunny',  label: '晴れ',   mult: 1.08, note: '作業日和！はかどるぞ' },
-    cloudy: { key: 'cloudy', label: 'くもり', mult: 1.00, note: 'ふつうの一日' },
-    rain:   { key: 'rain',   label: '雨',     mult: 0.84, note: '雨で作業がすすみにくい…' }
+    sunny:  { key: 'sunny',  label: '晴れ',   emoji: '☀️', note: '作業日和！はかどるぞ', hint: '屋外の仕事がはかどる', siteOut: 1.10, siteIn: 0.96, riskOut: 0.90, riskIn: 0.95 },
+    cloudy: { key: 'cloudy', label: 'くもり', emoji: '☁️', note: 'ふつうの一日',         hint: 'ふつうの一日',       siteOut: 1.00, siteIn: 1.00, riskOut: 1.00, riskIn: 1.00 },
+    rain:   { key: 'rain',   label: '雨',     emoji: '🌧️', note: '雨で屋外はすすみにくい…', hint: '屋外はすくない／トンネルはOK', siteOut: 0.82, siteIn: 1.08, riskOut: 1.20, riskIn: 0.95 }
   };
+
+  // ---------- 特別な依頼 ----------
+  const SPECIALS = {
+    patrol: { id: 'patrol', kind: 'patrol', name: '安全点検', emoji: '🦺', ticket: 4, siteMult: 0.80, fatigue: 9,  danger: 0.5, repUse: 2.4, wx: 'out', note: 'もうけは少ないが、安全がぐんぐん上がる' },
+    urgent: { id: 'urgent', kind: 'urgent', name: '緊急依頼', emoji: '🚨', ticketBase: 12, ticketScale: 0.5, siteMult: 0.55, fatigue: 27, danger: 3.2, repUse: 0.2, wx: 'out', note: '単価が高いが、つかれと事故リスクも大きい' },
+    rest:   { id: 'rest',   kind: 'rest',   name: '休養日',   emoji: '😴', note: '今日は休んで、作業班のつかれをしっかりいやす' }
+  };
+
+  // ---------- 鉄道会社との契約 ----------
+  // req.rep は安全度（30 = ★1.5）。fee=前金 / bonus=完工ボーナス / breach=事故を出したときの違約金
+  const CONTRACTS = [
+    { id: 'local',      name: 'ローカル線の点検契約',   emoji: '🚃', days: 5,  fee: 50,  bonus: 80,  breach: 50,  demand: 3, req: { rep: 28 },                    desc: '小さな路線の安全を毎日見守る契約。' },
+    { id: 'commute',    name: '通勤線の保線契約',       emoji: '🚆', days: 6,  fee: 120, bonus: 180, breach: 120, demand: 5, req: { rep: 50, crew: 1 },           desc: '朝のラッシュを支える、大事な契約。' },
+    { id: 'shinkansen', name: '新幹線の特別保線契約',   emoji: '🚄', days: 8,  fee: 250, bonus: 400, breach: 250, demand: 8, req: { rep: 72, crew: 2, machine: 2 }, desc: '日本一きびしい安全基準の契約。' }
+  ];
+  const CONTRACT_MAP = {};
+  CONTRACTS.forEach(function (c) { CONTRACT_MAP[c.id] = c; });
 
   // ---------- 30日目のランク（30日間の売上で判定・単位は万円） ----------
   const RANKS = [
-    { rank: 'S', min: 8000, title: '鉄道を守る達人経営者', comment: 'どの現場も安心してまかせられる、最高のチームだね！' },
-    { rank: 'A', min: 5500, title: '頼れる会社の社長',     comment: '次々と仕事を任される、頼れる会社に育ったね。見事な経営手腕！' },
-    { rank: 'B', min: 3600, title: 'しっかり経営',         comment: '順調に会社を大きくできた。次はAランクを目指そう！' },
-    { rank: 'C', min: 2400, title: 'かけだし社長',         comment: 'まずはここから。工事メニューや作業班をふやすと売上が伸びるよ。' },
-    { rank: 'D', min: -Infinity, title: '修行が必要',       comment: '会社を育てるコツは「安全」と「作業班」と「工事メニュー」！' }
+    { rank: 'S', min: 8000, title: '鉄道を守る達人経営者', comment: '安全も売上も一流！ だれもが安心して任せられる、最高のチームだね！' },
+    { rank: 'A', min: 6000, title: '頼れる会社の社長',     comment: '事故に気をつけながら、しっかり会社を大きくできたね。見事な経営手腕！' },
+    { rank: 'B', min: 4400, title: 'しっかり経営',         comment: '順調に会社を大きくできた。つかれと事故に気をつけると、さらに伸びるよ！' },
+    { rank: 'C', min: 2900, title: 'かけだし社長',         comment: 'まずはここから。依頼を選ぶときは「売上・事故リスク・つかれ」を見比べよう。' },
+    { rank: 'D', min: -Infinity, title: '修行が必要',       comment: '会社を育てるコツは「依頼を選ぶ」「休む」「設備をととのえる」の3つ！' }
   ];
   function rankFor(totalSales) {
     for (let i = 0; i < RANKS.length; i++) if (totalSales >= RANKS[i].min) return RANKS[i];
@@ -497,13 +695,6 @@ button { font-family: inherit; }
   }
 
   // ---------- 乱数（決定的） ----------
-  function nextRand(s) {
-    s.rng = (s.rng + 0x6D2B79F5) | 0;
-    let t = s.rng;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  }
   function hashRand(a, b) {
     let h = (a ^ 0x9e3779b9) | 0;
     h = Math.imul(h ^ (h >>> 16), 0x85ebca6b ^ b);
@@ -513,74 +704,235 @@ button { font-family: inherit; }
   }
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
   function round1(v) { return Math.round(v * 10) / 10; }
+  function round2(v) { return Math.round(v * 100) / 100; }
+
+  // ---------- 天気（シードと日で決まる。明日の予報も先にわかる） ----------
+  function weatherKeyOn(seed, day) {
+    const r = hashRand((seed ^ 0x51ed270b) | 0, day * 13 + 5);
+    if (r < 0.40) return 'sunny';
+    if (r < 0.75) return 'cloudy';
+    return 'rain';
+  }
+  function weatherOf(s) { return WEATHERS[weatherKeyOn(s.seed, s.day)]; }
+  function weatherNext(s) { return WEATHERS[weatherKeyOn(s.seed, s.day + 1)]; }
 
   // ---------- 新しいゲーム ----------
   function newGame(seed) {
     seed = (seed === undefined ? Math.floor(Math.random() * 2147483647) : seed) | 0;
     if (seed === 0) seed = 1;
     const jobs = {};
-    JOBS.forEach(function (j) { jobs[j.id] = !!j.owned || j.cost === 0; });
-    const s = {
-      v: 1, seed: seed, rng: seed, day: 1,
-      money: CFG.startMoney, rep: CFG.startRep,
+    JOBS.forEach(function (j) { jobs[j.id] = !!j.owned; });
+    const contracts = {};
+    CONTRACTS.forEach(function (c) { contracts[c.id] = { done: false, paid: false, failed: 0 }; });
+    return {
+      v: 2, seed: seed, day: 1,
+      money: CFG.startMoney, rep: CFG.startRep, fatigue: 0,
       jobs: jobs,
-      gear: { crew: 0, machine: 0, safety: 0 },
-      totalSales: 0, totalSites: 0,
-      today: null, history: [],
-      goalDone: false, continued: false
+      gear: { crew: 0, machine: 0, safety: 0, rest: 0 },
+      contract: null, contracts: contracts, featured: null,
+      totalSales: 0, totalSites: 0, accidents: 0, nearMisses: 0,
+      contractsDone: 0, maxFatigue: 0,
+      history: [], goalDone: false, continued: false
     };
-    prepareDay(s);
-    return s;
-  }
-
-  // ---------- 今日の天気を決める ----------
-  function prepareDay(s) {
-    if (s.today && s.today.day === s.day) return s.today;
-    const r = nextRand(s);
-    let weather = 'sunny';
-    if (r >= 0.45 && r < 0.75) weather = 'cloudy';
-    else if (r >= 0.75) weather = 'rain';
-    s.today = { day: s.day, weather: weather };
-    return s.today;
   }
 
   // ---------- ★表示（1.0〜5.0） ----------
   function starsOf(rep) { return clamp(rep / 20, 0, 5); }
   function starText(rep) { return starsOf(rep).toFixed(1); }
 
-  // ---------- いまの状態を計算 ----------
+  // ---------- いまの会社の力 ----------
   function calc(s) {
-    const today = prepareDay(s);
-    const weather = WEATHERS[today.weather];
-    let owned = 0, ticket = CFG.baseTicket;
+    const w = weatherOf(s);
+    let owned = 0, bestTicket = 0;
     JOBS.forEach(function (j) {
-      if (s.jobs[j.id]) { owned++; ticket += j.ticket; }
+      if (s.jobs[j.id]) { owned += 1; if (j.ticket > bestTicket) bestTicket = j.ticket; }
     });
-    ticket += s.gear.machine * CFG.machineTicket;
     const capacity = CFG.baseCapacity + s.gear.crew * CFG.crewStep;
-    const potential = (CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites) * weather.mult;
-    const sites = Math.min(capacity, Math.max(0, Math.round(potential)));
-    const expectedSales = sites * ticket;
-    const full = potential > capacity + 0.5;
-    const dailyRepGain = (0.7 + owned * 0.15 + s.gear.safety * 0.4) * (1 - s.rep / 100);
+    // つかれが65をこえると、回れる現場が少しずつへる（100で約2割減）
+    const capPenalty = Math.round(capacity) - Math.round(capacity * (1 - 0.005 * Math.max(0, s.fatigue - 65)));
+    const capacityNow = Math.max(1, Math.round(capacity * (1 - 0.005 * Math.max(0, s.fatigue - 65))));
+    const ticketBonus = s.gear.machine * CFG.machineTicket;
+    const contract = s.contract ? CONTRACT_MAP[s.contract.id] : null;
+    const contractDemand = contract ? contract.demand : 0;
+    const demand = CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites + contractDemand;
+    const recover = CFG.baseRecover + s.gear.rest * CFG.restRecover;
+    const gainCut = 1 - s.gear.rest * CFG.restCut;
     return {
-      today: today, weather: weather, owned: owned,
-      ticket: ticket, capacity: capacity, potential: potential,
-      sites: sites, expectedSales: expectedSales, full: full,
-      dailyRepGain: dailyRepGain, stars: starsOf(s.rep), starText: starText(s.rep)
+      weather: w, weatherNext: weatherNext(s), owned: owned, bestTicket: bestTicket,
+      capacity: capacity, capacityNow: capacityNow, capPenalty: capPenalty, ticketBonus: ticketBonus, contract: contract,
+      contractDemand: contractDemand, demand: demand, recover: recover, gainCut: gainCut,
+      full: demand > capacityNow + 0.5,
+      stars: starsOf(s.rep), starText: starText(s.rep)
     };
   }
 
-  // ---------- 工事メニューを導入 ----------
+  // ---------- 事故リスクの計算 ----------
+  // 安全★が高いほど下がり、つかれが高いほど急に上がる
+  function safetyRiskMult(rep) { return clamp(1.25 - (rep / 100) * 0.9, 0.35, 1.25); }
+  function fatigueRiskMult(f) {
+    f = clamp(f, 0, 100);
+    let m = 1 + Math.pow(f / 100, 2) * 3;
+    if (f > 65) m += ((f - 65) / 35) * 8;   // つかれが70をこえると一気に危険に
+    return m;
+  }
+  function riskOf(s, spec, wxKey) {
+    const w = WEATHERS[wxKey];
+    const riskWx = spec.wx === 'in' ? w.riskIn : w.riskOut;
+    const p = spec.danger * riskWx * fatigueRiskMult(s.fatigue) * safetyRiskMult(s.rep) * Math.pow(CFG.machineRisk, s.gear.machine);
+    return clamp(p, 0.1, 40);
+  }
+  function calcRepGain(s, spec, m) {
+    const base = (spec.repUse || 0) + m.owned * 0.06 + s.gear.safety * CFG.safetyDaily;
+    return Math.max(0, base * (1 - s.rep / 100));
+  }
+  function calcFatigueAdd(s, spec, m) {
+    return Math.max(1, Math.round(spec.fatigue * m.gainCut));
+  }
+
+  // ---------- 今日の依頼をつくる ----------
+  function makeOffer(s, m, spec, kind, slot, wxKey) {
+    const w = WEATHERS[wxKey];
+    const wxType = spec.wx || 'out';
+    const noise = 0.95 + 0.10 * hashRand((s.seed ^ 0x68e31da4) | 0, s.day * 53 + slot * 17 + 3);
+    const affinity = wxType === 'in' ? w.siteIn : w.siteOut;
+    const sites = Math.max(1, Math.round(m.demand * spec.siteMult * affinity * noise));
+    const served = Math.min(m.capacityNow, sites);
+    const lost = Math.max(0, sites - m.capacityNow);
+    const ticket = kind === 'urgent'
+      ? Math.round(spec.ticketBase + m.bestTicket * spec.ticketScale) + m.ticketBonus
+      : spec.ticket + m.ticketBonus;
+    const risk = riskOf(s, { danger: spec.danger, wx: wxType }, wxKey);
+    const repGain = calcRepGain(s, spec, m);
+    const fatigueAdd = calcFatigueAdd(s, spec, m);
+    const fatigueAfter = clamp(s.fatigue + fatigueAdd - m.recover, 0, CFG.fatigueMax);
+    return {
+      id: spec.id, kind: kind, jobId: kind === 'job' ? spec.id : null,
+      name: spec.name, emoji: spec.emoji, wxType: wxType, note: spec.note || '',
+      ticket: ticket, sites: sites, served: served, lost: lost, sales: served * ticket,
+      risk: round2(risk), repGain: round2(repGain), fatigueAdd: fatigueAdd, fatigueAfter: Math.round(fatigueAfter),
+      recover: 0
+    };
+  }
+
+  function restOffer(s, m) {
+    const recover = Math.min(CFG.fatigueMax, CFG.restDayBase + s.gear.rest * CFG.restDayGear + m.recover);
+    const after = Math.max(0, s.fatigue - recover);
+    return {
+      id: 'rest', kind: 'rest', jobId: null, name: '休養日', emoji: '😴', wxType: '-',
+      note: 'つかれをいやして、また元気に！', ticket: 0, sites: 0, served: 0, lost: 0, sales: 0,
+      risk: 0, repGain: 0, fatigueAdd: 0, fatigueAfter: after, recover: recover
+    };
+  }
+
+  // つかれの「将来コスト」：40までは気にならず、そこから上は急に高くつく
+  function fatigueValue(f, lam) {
+    f = clamp(f, 0, 100);
+    let v = Math.max(0, f - 40) * lam;
+    if (f > 65) v += (f - 65) * (f - 65) * 0.06 * lam;
+    return v;
+  }
+
+  // 「おすすめ」の点数づけ
+  // 「売上 − 事故のこわさ − つかれをためる将来コスト ＋ 安全アップの価値」で比べる
+  function offerScore(s, o, m, lam) {
+    const c = m.contract;
+    if (o.kind === 'rest') {
+      let v = fatigueValue(s.fatigue, lam) - fatigueValue(o.fatigueAfter, lam) - 4;
+      if (c && s.fatigue >= 55) v += 12;   // 契約中は無理をしない
+      return v;
+    }
+    const p = o.risk / 100;
+    // 事故でうしなうもの：その日の売上がほぼ消える＋お詫び・修繕費＋安全ダウンの痛み（＋契約の違約金と失うボーナス）
+    let loss = o.sales + 75;
+    if (c) loss += c.breach + c.bonus * 0.8;
+    const netAdd = Math.max(0, o.fatigueAdd - m.recover);
+    const f2 = clamp(s.fatigue + netAdd, 0, 100);
+    const fatigueCost = fatigueValue(f2, lam) - fatigueValue(s.fatigue, lam);
+    return o.sales - p * loss - fatigueCost + o.repGain * 12 - o.lost * o.ticket;
+  }
+
+  function getRestOffer(s, m) { return restOffer(s, m); }
+
+  // 今日の依頼（4つ：日常点検・おすすめの仕事・特別な依頼・休養日）
+  function getOffers(s) {
+    const m = calc(s);
+    const wxKey = m.weather.key;
+    const day = s.day;
+    // 今日のボード：日常点検＋（請け負っている仕事から1〜2件）＋（緊急依頼か安全点検）
+    // 請け負っている仕事は単価が高いほど出やすく、新しく請け負った仕事は翌日に必ず出る
+    const ownedOther = JOBS.filter(function (j) { return s.jobs[j.id] && j.id !== 'teiki'; });
+    function wpick(items, r) {
+      let total = 0;
+      items.forEach(function (it) { total += it.w; });
+      let x = r * total;
+      for (let i = 0; i < items.length; i++) { x -= items[i].w; if (x < 0) return items[i].id; }
+      return items[items.length - 1].id;
+    }
+    function jobItems(list) { return list.map(function (j) { return { id: j.id, w: j.ticket }; }); }
+
+    const rSpecial = hashRand((s.seed ^ 0x2f5b1d3d) | 0, day * 131 + 7);
+    const rPick1 = hashRand((s.seed ^ 0x7f4a7c15) | 0, day * 197 + 23);
+    const rPick2 = hashRand((s.seed ^ 0x51ed270b) | 0, day * 239 + 31);
+    const featured = (s.featured && s.jobs[s.featured] && s.featured !== 'teiki') ? s.featured : null;
+    const picks = [];           // 2枠のうち、日常点検以外の仕事
+    let specialKind = null;
+
+    if (featured) {
+      picks.push(featured);
+      const rest = ownedOther.filter(function (j) { return j.id !== featured; });
+      if (rest.length) picks.push(wpick(jobItems(rest), rPick1));
+      else specialKind = (rSpecial < 0.5 ? 'urgent' : 'patrol');
+    } else if (day === 1) {
+      specialKind = 'patrol';
+      picks.push(wpick(jobItems(ownedOther), rPick1));
+    } else if (rSpecial < 0.24) {
+      specialKind = 'urgent';
+      picks.push(wpick(jobItems(ownedOther), rPick1));
+    } else if (rSpecial < 0.48) {
+      specialKind = 'patrol';
+      picks.push(wpick(jobItems(ownedOther), rPick1));
+    } else if (ownedOther.length >= 2) {
+      const a = wpick(jobItems(ownedOther), rPick1);
+      picks.push(a);
+      picks.push(wpick(jobItems(ownedOther.filter(function (j) { return j.id !== a; })), rPick2));
+    } else {
+      // 請け負っている仕事が1つだけのときは、特別な依頼で3枚そろえる
+      picks.push(ownedOther[0].id);
+      specialKind = (rSpecial < 0.74 ? 'urgent' : 'patrol');
+    }
+
+    const list = [];
+    list.push(makeOffer(s, m, JOBS[0], 'job', 0, wxKey));
+    list.push(makeOffer(s, m, JOB_MAP[picks[0]], 'job', 1, wxKey));
+    if (picks[1]) list.push(makeOffer(s, m, JOB_MAP[picks[1]], 'job', 2, wxKey));
+    else list.push(makeOffer(s, m, SPECIALS[specialKind || 'patrol'], specialKind || 'patrol', 2, wxKey));
+    list.push(restOffer(s, m));
+
+    const rest = list[list.length - 1];
+    let maxSales = 0;
+    list.forEach(function (o) { if (o.kind !== 'rest' && o.sales > maxSales) maxSales = o.sales; });
+    // つかれ1ポイントを休みで解消するといくらかかるか（売上の機会損失で考える）
+    const valuePerFatigue = (maxSales * 0.9) / Math.max(20, rest.recover);
+    let best = null, bestScore = -Infinity;
+    list.forEach(function (o) {
+      o.score = Math.round(offerScore(s, o, m, valuePerFatigue));
+      if (o.score > bestScore) { bestScore = o.score; best = o; }
+    });
+    list.forEach(function (o) { o.rec = o === best; });
+    return list;
+  }
+
+  // ---------- 工事メニューを請け負う ----------
   function buyJob(s, id) {
     const item = JOB_MAP[id];
     if (!item) return { ok: false, msg: '工事メニューが見つかりません' };
-    if (s.jobs[id]) return { ok: false, msg: 'もう導入済みだよ' };
+    if (s.jobs[id]) return { ok: false, msg: 'もう請け負っているよ' };
     if (s.money < item.cost) return { ok: false, msg: 'お金がたりない…' };
     s.money -= item.cost;
     s.jobs[id] = true;
-    if (item.rep) s.rep = clamp(s.rep + item.rep, 0, 100);
-    return { ok: true, msg: item.name + 'を導入！ 単価 +' + fmtMoney(item.ticket) + ' ／ 安全 +' + item.rep };
+    if (item.instantRep) s.rep = clamp(s.rep + item.instantRep, 0, 100);
+    s.featured = id;
+    return { ok: true, msg: item.name + 'を請け負った！ 安全 +' + item.instantRep + '／明日の依頼に登場するよ' };
   }
 
   // ---------- 会社をグレードアップ ----------
@@ -599,55 +951,152 @@ button { font-family: inherit; }
     if (s.money < cost) return { ok: false, msg: 'お金がたりない…' };
     s.money -= cost;
     s.gear[id] += 1;
-    let msg = def.name + '！';
+    let msg = '';
     if (id === 'crew') msg = '作業班をふやした！ 1日に ' + (CFG.baseCapacity + s.gear.crew * CFG.crewStep) + 'か所まで回れるよ';
-    else if (id === 'machine') msg = '保線機械をととのえた！ 依頼 +' + CFG.machineSites + 'か所 ／ 単価 +' + fmtMoney(CFG.machineTicket);
-    else if (id === 'safety') { s.rep = clamp(s.rep + CFG.safetyRep, 0, 100); msg = '安全教育をひろげた！ 安全 +' + CFG.safetyRep + ' アップ！'; }
+    else if (id === 'machine') msg = '保線機械をととのえた！ 依頼 +' + CFG.machineSites + 'か所 ／ 単価 +' + fmtMoney(CFG.machineTicket) + ' ／ 事故リスク↓';
+    else if (id === 'safety') { s.rep = clamp(s.rep + CFG.safetyRep, 0, 100); msg = '安全教育をひろげた！ 安全 +' + CFG.safetyRep + ' ／ 毎日の安全アップも増えるよ'; }
+    else if (id === 'rest') msg = '休憩室をととのえた！ 毎日の回復 +' + CFG.restRecover + ' ／ つかれがたまりにくくなるよ';
     return { ok: true, msg: msg };
   }
 
+  // ---------- 契約 ----------
+  function reqList(s, c) {
+    const out = [];
+    if (c.req.rep) out.push({ label: '安全 ★' + (c.req.rep / 20).toFixed(1), ok: s.rep >= c.req.rep, cur: '★' + starText(s.rep) });
+    if (c.req.crew) out.push({ label: '作業班 Lv' + c.req.crew, ok: s.gear.crew >= c.req.crew, cur: 'Lv' + s.gear.crew });
+    if (c.req.machine) out.push({ label: '保線機械 Lv' + c.req.machine, ok: s.gear.machine >= c.req.machine, cur: 'Lv' + s.gear.machine });
+    return out;
+  }
+  function reqMet(s, c) { return reqList(s, c).every(function (r) { return r.ok; }); }
+  function nextContract(s) {
+    if (s.contract) return { contract: CONTRACT_MAP[s.contract.id], status: 'active' };
+    for (let i = 0; i < CONTRACTS.length; i++) {
+      const c = CONTRACTS[i];
+      if (!s.contracts[c.id].done) return { contract: c, status: reqMet(s, c) ? 'available' : 'locked' };
+    }
+    return null;
+  }
+  function signableContract(s) {
+    const nx = nextContract(s);
+    return nx && nx.status === 'available' ? nx.contract.id : '';
+  }
+  function signContract(s, id) {
+    const c = CONTRACT_MAP[id];
+    if (!c) return { ok: false, msg: '契約が見つかりません' };
+    if (s.contract) return { ok: false, msg: 'いまは「' + CONTRACT_MAP[s.contract.id].name + '」の最中だよ' };
+    const rec = s.contracts[id];
+    if (!rec) return { ok: false, msg: '契約が見つかりません' };
+    if (rec.done) return { ok: false, msg: 'この契約はもう完工しているよ' };
+    const nx = nextContract(s);
+    if (!nx || nx.contract.id !== id) return { ok: false, msg: 'まだ前の契約がのこっているよ' };
+    if (!reqMet(s, c)) return { ok: false, msg: '契約の条件がまだととのっていないよ' };
+    let fee = 0;
+    if (!rec.paid) { rec.paid = true; fee = c.fee; s.money += fee; }
+    s.contract = { id: id, daysLeft: c.days };
+    return { ok: true, fee: fee, msg: c.name + 'を結んだ！' + (fee ? ' 前金 +' + fmtMoney(fee) : '') + ' ／ 毎日 依頼 +' + c.demand + 'か所' };
+  }
+
   // ---------- 1日作業する ----------
-  function simulateDay(s) {
+  function simulateDay(s, offerId) {
     const m = calc(s);
-    const noise = 0.97 + 0.06 * hashRand(s.seed ^ 0x51ed270b, s.day);
-    const raw = (CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites) * m.weather.mult * noise;
-    const wanted = Math.max(0, Math.round(raw));
-    const served = Math.min(m.capacity, wanted);
-    const lost = Math.max(0, wanted - m.capacity);
-    const sales = served * m.ticket;
+    const offers = getOffers(s);
+    let offer = null;
+    if (offerId) offer = offers.filter(function (o) { return o.id === offerId; })[0] || null;
+    if (!offer) offer = offers.filter(function (o) { return o.rec; })[0] || offers[0];
 
-    const moneyBefore = s.money, repBefore = s.rep;
-    s.money += sales;
-    s.totalSales += sales;
-    s.totalSites += served;
-    s.rep = clamp(s.rep + m.dailyRepGain, 0, 100);
-    s.history.push({ day: s.day, sales: sales, sites: served });
-    if (s.history.length > 60) s.history.shift();
+    const day = s.day;
+    const weatherKey = m.weather.key;
+    const c = m.contract;
+    const before = { money: s.money, rep: s.rep, fatigue: s.fatigue };
 
+    let sales = 0, comp = 0, breach = 0, accident = false, nearMiss = false;
+    let repGain = 0, repLoss = 0, fatigueAdd = 0, extraFatigue = 0;
+    let contractDone = false, contractFailed = false, contractBonus = 0, contractLeft = null;
+
+    if (offer.kind !== 'rest') {
+      // 事故は日付とシードで決まる（同じ日・同じ作戦なら結果は同じ）
+      const roll = hashRand((s.seed ^ 0x2545f491) | 0, day * 97 + 13) * 100;
+      if (roll < offer.risk) accident = true;
+      else if (roll < Math.min(60, offer.risk * 1.8)) nearMiss = true;
+
+      if (accident) {
+        sales = Math.round(offer.sales * 0.12);
+        comp = Math.round(offer.sales * 0.25 + 15);
+        repLoss = 10;
+        extraFatigue = 10;
+        fatigueAdd = offer.fatigueAdd;
+        s.accidents += 1;
+        if (c) { contractFailed = true; breach = c.breach; }
+      } else {
+        sales = offer.sales;
+        fatigueAdd = offer.fatigueAdd;
+        repGain = round2(offer.repGain + (nearMiss ? 0.3 : 0));
+        if (nearMiss) s.nearMisses += 1;
+      }
+      s.totalSites += offer.served;
+      s.totalSales += sales;
+      s.fatigue = clamp(s.fatigue + fatigueAdd + extraFatigue - m.recover, 0, CFG.fatigueMax);
+      s.rep = clamp(s.rep + repGain - repLoss, 0, 100);
+      s.money = Math.max(0, s.money + sales - comp - breach);
+    } else {
+      s.fatigue = clamp(s.fatigue - offer.recover, 0, CFG.fatigueMax);
+    }
+    if (s.fatigue > s.maxFatigue) s.maxFatigue = s.fatigue;
+
+    // 契約の残り日数
+    if (s.contract) {
+      if (contractFailed) {
+        s.contracts[c.id].failed += 1;
+        s.contract = null;
+      } else {
+        s.contract.daysLeft -= 1;
+        contractLeft = s.contract.daysLeft;
+        if (s.contract.daysLeft <= 0) {
+          contractDone = true;
+          contractBonus = c.bonus;
+          s.money += contractBonus;
+          s.contracts[c.id].done = true;
+          s.contractsDone += 1;
+          s.contract = null;
+        }
+      }
+    }
+
+    s.history.push({ day: day, sales: sales, sites: offer.served, accident: accident, offer: offer.id });
+    if (s.history.length > 90) s.history.shift();
+    if (s.featured) s.featured = null;
+
+    // ---------- 30日目の成績発表 ----------
     let goal = null;
-    if (s.day === CFG.goalDays && !s.goalDone) {
+    if (day === CFG.goalDays && !s.goalDone) {
       s.goalDone = true;
       const rk = rankFor(s.totalSales);
       goal = {
         rank: rk.rank, title: rk.title, comment: rk.comment,
         totalSales: s.totalSales, totalSites: s.totalSites,
         rep: s.rep, stars: starsOf(s.rep), money: s.money,
-        days: CFG.goalDays
+        accidents: s.accidents, contractsDone: s.contractsDone, days: CFG.goalDays
       };
     }
 
     const report = {
-      day: s.day, weatherKey: m.weather.key, weather: m.weather,
-      served: served, want: wanted, capacity: m.capacity, lost: lost,
-      ticket: m.ticket, sales: sales,
-      repBefore: repBefore, repAfter: s.rep, repGain: s.rep - repBefore,
-      moneyBefore: moneyBefore, moneyAfter: s.money,
+      day: day, weatherKey: weatherKey, weather: m.weather, weatherNext: weatherNext(s),
+      offerId: offer.id, kind: offer.kind, name: offer.name, emoji: offer.emoji,
+      served: offer.served, sites: offer.sites, lost: offer.lost, ticket: offer.ticket,
+      risk: offer.risk, capacity: m.capacityNow, sales: sales, gross: offer.sales,
+      compensation: comp, breach: breach, accident: accident, nearMiss: nearMiss,
+      repBefore: before.rep, repAfter: s.rep, repGain: repGain, repLoss: repLoss,
+      fatigueBefore: before.fatigue, fatigueAfter: s.fatigue, fatigueAdd: fatigueAdd,
+      extraFatigue: extraFatigue, recover: m.recover,
+      moneyBefore: before.money, moneyAfter: s.money,
+      contract: c ? {
+        id: c.id, name: c.name, emoji: c.emoji, daysLeft: contractLeft,
+        done: contractDone, failed: contractFailed, bonus: contractBonus, breach: breach
+      } : null,
       goal: goal
     };
 
     s.day += 1;
-    s.today = null;
-    prepareDay(s);
     return report;
   }
 
@@ -655,7 +1104,7 @@ button { font-family: inherit; }
   function affordable(s) {
     const list = [];
     JOBS.forEach(function (j) {
-      if (!s.jobs[j.id] && s.money >= j.cost) list.push('job:' + j.id);
+      if (!s.jobs[j.id] && j.cost > 0 && s.money >= j.cost) list.push('job:' + j.id);
     });
     GEAR.forEach(function (g) {
       const c = gearCost(s, g.id);
@@ -672,13 +1121,15 @@ button { font-family: inherit; }
 
   return {
     CFG: CFG, JOBS: JOBS, JOB_MAP: JOB_MAP, GEAR: GEAR, GEAR_MAP: GEAR_MAP,
-    WEATHERS: WEATHERS, RANKS: RANKS,
-    newGame: newGame, prepareDay: prepareDay, calc: calc,
-    buyJob: buyJob, buyGear: buyGear, gearCost: gearCost,
-    affordable: affordable,
+    WEATHERS: WEATHERS, SPECIALS: SPECIALS, CONTRACTS: CONTRACTS, CONTRACT_MAP: CONTRACT_MAP,
+    RANKS: RANKS,
+    newGame: newGame, calc: calc, getOffers: getOffers,
+    weatherOf: weatherOf, weatherNext: weatherNext, weatherKeyOn: weatherKeyOn,
+    buyJob: buyJob, buyGear: buyGear, gearCost: gearCost, affordable: affordable,
+    reqList: reqList, reqMet: reqMet, nextContract: nextContract, signableContract: signableContract, signContract: signContract,
     simulateDay: simulateDay, rankFor: rankFor,
-    starsOf: starsOf, starText: starText,
-    round1: round1, clamp: clamp, fmtMoney: fmtMoney
+    safetyRiskMult: safetyRiskMult, fatigueRiskMult: fatigueRiskMult, riskOf: riskOf,
+    starsOf: starsOf, starText: starText, round1: round1, round2: round2, clamp: clamp, fmtMoney: fmtMoney
   };
 });
 
@@ -1148,6 +1599,35 @@ button { font-family: inherit; }
     return svg('0 0 100 100', cls, s);
   }
 
+  // 休憩室をととのえる：ソファとランプでひと休み
+  function gearRest(cls) {
+    var s = gearBg();
+    // 床
+    s += '<rect x="12" y="83" width="76" height="7" rx="3.5" fill="#CBDCE9"/>';
+    // ランプのやわらかい光
+    s += '<circle cx="82" cy="38" r="16" fill="#F9D98F" opacity=".38"/>';
+    // ソファ（背もたれ・座面・ひじかけ・脚）
+    s += '<rect x="20" y="42" width="46" height="28" rx="10" fill="#7FBF9A" stroke="#4E8F6B" stroke-width="2.2"/>';
+    s += '<rect x="13" y="55" width="60" height="24" rx="9" fill="#93CFAB" stroke="#4E8F6B" stroke-width="2.2"/>';
+    s += '<rect x="7" y="53" width="12" height="27" rx="5.5" fill="#7FBF9A" stroke="#4E8F6B" stroke-width="2.2"/>';
+    s += '<rect x="67" y="53" width="12" height="27" rx="5.5" fill="#7FBF9A" stroke="#4E8F6B" stroke-width="2.2"/>';
+    s += '<rect x="20" y="71" width="6" height="12" rx="2.5" fill="#8A6B4A"/><rect x="60" y="71" width="6" height="12" rx="2.5" fill="#8A6B4A"/>';
+    // 座面のクッション
+    s += '<rect x="24" y="47" width="19" height="15" rx="5" fill="#F4C23C" stroke="#D19E1C" stroke-width="2" transform="rotate(-8 34 55)"/>';
+    // ヘルメットを置いてひと休み
+    s += helmet(54, 62, 0.5, 2.4);
+    // 立て型ランプ
+    s += '<rect x="80.5" y="40" width="3" height="45" rx="1.5" fill="#6B7A8C"/>';
+    s += '<rect x="72" y="82" width="20" height="5" rx="2.5" fill="#6B7A8C"/>';
+    s += '<path d="M75 40 l4 -18 h8 l4 18 z" fill="#F4C23C" stroke="#D19E1C" stroke-width="2.2" stroke-linejoin="round"/>';
+    // すやすやの Zzz
+    s += '<path d="M51 22 h8 l-8 8 h8" fill="none" stroke="#5A7FA6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M61 15 h7 l-7 7 h7" fill="none" stroke="#5A7FA6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M69.5 10 h5.5 l-5.5 5.5 h5.5" fill="none" stroke="#7FA3C4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += sparkle(18, 34, 4.5, '#F7D27A');
+    return svg('0 0 100 100', cls, s);
+  }
+
   window.ILLUS = {
     scene: scene,
     worker: worker,
@@ -1169,6 +1649,7 @@ button { font-family: inherit; }
         case 'crew': return gearCrew(cls);
         case 'machine': return gearMachine(cls);
         case 'safety': return gearSafety(cls);
+        case 'rest': return gearRest(cls);
         default: return gearCrew(cls);
       }
     }
@@ -1178,25 +1659,26 @@ button { font-family: inherit; }
 </script>
 <script>
 /* ============================================================
-   線路メンテ経営記（シンプル版） - 画面まわり
-   1画面だけ。操作は「作業をはじめる」＋買い物ボタンだけ。
+   線路メンテ経営記（奥深さアップ版） - 画面まわり
+   1画面のまま「今日の依頼をえらぶ」「休む」「契約する」で経営する。
    ============================================================ */
 (function () {
   'use strict';
 
   var E = window.Engine;
   var I = window.ILLUS;
-  var SAVE_KEY = 'rail-maint-keiei-v1';
+  var SAVE_KEY = 'rail-maint-keiei-v2';
+  var OLD_KEY = 'rail-maint-keiei-v1';
 
   function $(sel) { return document.querySelector(sel); }
   var viewEl, hudEl, overlayEl, sheetEl, titleEl, toastEl;
 
   var S = null;
+  var selOfferId = null;   // 今日えらんでいる依頼（null なら「おすすめ」）
   var sheetState = { mode: null, report: null };
   var sheetSeq = 0;
   var toastTimer = null;
-  var auto = { on: false, timer: null, base: [] };
-  var last = null;     // 直前に終わった1日の結果 { r: report, auto: true/false }
+  var auto = { on: false, timer: null, last: null, base: [], baseSign: '' };
   var AUTO_MS = 900;   // 自動で進めるときの1日あたりの間隔（ミリ秒）
 
   function fmt(n) { return E.fmtMoney(n); }
@@ -1211,12 +1693,22 @@ button { font-family: inherit; }
       var raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       var s = JSON.parse(raw);
-      if (!s || s.v !== 1 || typeof s.day !== 'number' || typeof s.money !== 'number' || !s.jobs || !s.gear) return null;
+      if (!s || s.v !== 2 || typeof s.day !== 'number' || typeof s.money !== 'number' ||
+          typeof s.rep !== 'number' || typeof s.fatigue !== 'number' ||
+          !s.jobs || !s.gear || !s.contracts || !Array.isArray(s.history)) return null;
+      if (typeof s.gear.rest !== 'number') s.gear.rest = 0;
+      if (typeof s.contractsDone !== 'number') s.contractsDone = 0;
+      if (typeof s.accidents !== 'number') s.accidents = 0;
+      if (typeof s.nearMisses !== 'number') s.nearMisses = 0;
+      if (typeof s.maxFatigue !== 'number') s.maxFatigue = 0;
+      if (!('contract' in s)) s.contract = null;
+      if (!('featured' in s)) s.featured = null;
+      if (typeof s.seed !== 'number' || typeof s.totalSales !== 'number') return null;
       return s;
     } catch (e) { return null; }
   }
   function delSave() {
-    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) {}
   }
 
   // ---------- トースト ----------
@@ -1225,7 +1717,7 @@ button { font-family: inherit; }
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
 
   // ---------- ボトムシート ----------
@@ -1250,9 +1742,36 @@ button { font-family: inherit; }
     }, 230);
   }
 
+  function animateNumber(el, target, dur) {
+    if (!el) return;
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * ease));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- えらんでいる依頼 ----------
+  function selectedOffer(offers) {
+    offers = offers || E.getOffers(S);
+    var i;
+    for (i = 0; i < offers.length; i++) if (offers[i].id === selOfferId) return offers[i];
+    for (i = 0; i < offers.length; i++) if (offers[i].rec) return offers[i];
+    return offers[0];
+  }
+  function pickOffer(id) {
+    if (auto.on) { stopAuto(); auto.last = null; }
+    selOfferId = id;
+    render(true);
+  }
+
   // ============================================================
-  // 自動で進める（まとめておまかせ）
-  // 買えるものが出てくるか、30日目（成績発表）まで1日ずつ進む
+  // 自動で進める（おすすめの依頼で1日ずつ）
+  // 買い物や契約ができるようになるか、事故・契約の節目・30日目で止まる
   // ============================================================
   function stopAuto() {
     auto.on = false;
@@ -1263,7 +1782,8 @@ button { font-family: inherit; }
     if (!S || auto.on) return;
     auto.on = true;
     auto.base = E.affordable(S);
-    last = null;
+    auto.baseSign = E.signableContract(S) || '';
+    auto.last = null;
     render(false);
     viewEl.scrollTop = 0;
     scheduleAuto(220);
@@ -1275,8 +1795,9 @@ button { font-family: inherit; }
   function autoStep() {
     auto.timer = null;
     if (!auto.on || !S) return;
-    var r = E.simulateDay(S);
-    last = { r: r, auto: true };
+    var r = E.simulateDay(S);   // 引数なし＝おすすめの依頼
+    selOfferId = null;
+    auto.last = r;
     save();
     if (r.goal) {
       stopAuto();
@@ -1284,12 +1805,20 @@ button { font-family: inherit; }
       showGoal(r.goal);
       return;
     }
-    // 始めたときには買えなかった「新しい買い物」ができるようになったら止まる
+    if (r.accident || (r.contract && (r.contract.done || r.contract.failed))) {
+      stopAuto();
+      auto.last = null;
+      render(true);
+      showResult(r);
+      return;
+    }
+    // 始めたときには買えなかった「新しい買い物」や「契約」ができるようになったら止まる
     var fresh = E.affordable(S).filter(function (id) { return auto.base.indexOf(id) < 0; });
-    if (fresh.length) {
+    var signNow = E.signableContract(S) || '';
+    if (fresh.length || (signNow && signNow !== auto.baseSign)) {
       stopAuto();
       render(true);
-      toast('✨ 買い物できるようになったよ！');
+      toast(fresh.length ? '✨ 買い物できるようになったよ！' : '🤝 契約できるようになったよ！');
       return;
     }
     render(true);
@@ -1318,8 +1847,9 @@ button { font-family: inherit; }
 
   function showTitleScreen() {
     stopAuto();
-    last = null;
+    auto.last = null;
     S = null;
+    selOfferId = null;
     sheetState = { mode: null, report: null };
     $('#game').classList.add('hidden');
     titleEl.classList.remove('hidden');
@@ -1328,7 +1858,9 @@ button { font-family: inherit; }
 
   function startNew() {
     stopAuto();
-    last = null;
+    auto.last = null;
+    selOfferId = null;
+    delSave();
     S = E.newGame();
     save();
     closeSheet();
@@ -1342,7 +1874,7 @@ button { font-family: inherit; }
   }
 
   // ============================================================
-  // HUD（日数・所持金・安全の3つだけ）
+  // HUD（日数・所持金・安全の3つ）
   // ============================================================
   function renderHUD() {
     var done = Math.min(100, Math.round(((S.day - 1) / E.CFG.goalDays) * 100));
@@ -1370,35 +1902,116 @@ button { font-family: inherit; }
   // ============================================================
   // メイン画面
   // ============================================================
+  function fatigueBox() {
+    var f = Math.round(S.fatigue);
+    var lv = f >= 85 ? 4 : f >= 70 ? 3 : f >= 50 ? 2 : 1;
+    var msg = f >= 85 ? '限界！早く休もう' : f >= 70 ? 'つかれ気味…事故に注意' : f >= 50 ? '少しつかれてきた' : 'まだ元気いっぱい';
+    return '<div class="fatigue lv' + lv + '">' +
+      '<div class="fatigue-top"><span class="fatigue-label">😴 作業班のつかれ</span><span class="fatigue-msg">' + msg + '</span><b>' + f + '%</b></div>' +
+      '<div class="fatigue-bar"><i style="width:' + f + '%"></i></div>' +
+    '</div>';
+  }
+
+  function offerCard(o, isSel) {
+    var isRest = o.kind === 'rest';
+    var riskCls = o.risk < 2 ? 'low' : o.risk < 5 ? 'mid' : 'high';
+    var cls = 'offer-card' + (isRest ? ' rest' : '') + (o.rec ? ' rec' : '') + (isSel ? ' selected' : '');
+    var html = '<button type="button" class="' + cls + '" data-act="pick" data-id="' + o.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">';
+    if (o.rec) html += '<span class="offer-badge">★おすすめ</span>';
+    if (isSel) html += '<span class="offer-check">✔</span>';
+    html += '<span class="offer-head"><span class="offer-emoji">' + o.emoji + '</span><span class="offer-name">' + o.name + '</span></span>';
+    if (isRest) {
+      html += '<span class="offer-main"><small>つかれ回復</small><b>-' + o.recover + '</b></span>';
+      html += '<span class="offer-chips"><span class="ochip risk-low">事故なし</span><span class="ochip">つかれ ' + o.fatigueAfter + '%</span></span>';
+      html += '<span class="offer-foot">休んで元気チャージ</span>';
+    } else {
+      html += '<span class="offer-main"><small>売上よそう</small><b>' + fmt(o.sales) + '</b></span>';
+      html += '<span class="offer-chips">' +
+        '<span class="ochip risk-' + riskCls + '">事故 ' + o.risk.toFixed(1) + '%</span>' +
+        '<span class="ochip">つかれ +' + o.fatigueAdd + '</span>' +
+        '<span class="ochip">' + o.served + 'か所</span>' +
+        (o.lost > 0 ? '<span class="ochip warn">' + o.lost + 'か所断る</span>' : '') +
+      '</span>';
+      html += '<span class="offer-foot">安全 +' + o.repGain.toFixed(1) + '</span>';
+    }
+    html += '</button>';
+    return html;
+  }
+
+  function contractSection() {
+    var nx = E.nextContract(S);
+    var html = '<div class="sec-h"><span>🤝 鉄道会社と契約</span><small>前金＆ボーナスをねらおう</small></div>';
+    if (!nx) {
+      return html + '<div class="contract-card done">' +
+        '<div class="contract-done-title">🏅 すべての契約を完工！</div>' +
+        '<div class="contract-desc">鉄道会社からの信頼はバッチリ。このまま会社をそだて続けよう。</div>' +
+      '</div>';
+    }
+    var c = nx.contract, st = nx.status;
+    if (st === 'active') {
+      var left = S.contract.daysLeft;
+      var pips = '';
+      for (var i = 0; i < c.days; i++) pips += '<i' + (i < left ? ' class="on"' : '') + '></i>';
+      return html + '<div class="contract-card active">' +
+        '<div class="contract-head"><span class="contract-emoji">' + c.emoji + '</span>' +
+          '<div class="contract-ttl"><div class="contract-name">' + c.name + ' <span class="c-badge">契約中</span></div>' +
+          '<div class="contract-desc">' + c.desc + '</div></div></div>' +
+        '<div class="contract-progress"><span>のこり <b>' + left + '日</b></span><span class="contract-pips">' + pips + '</span></div>' +
+        '<div class="contract-chips"><span class="cchip good">毎日 依頼 +' + c.demand + 'か所</span><span class="cchip good">完工ボーナス +' + fmt(c.bonus) + '</span><span class="cchip bad">事故で違約金 -' + fmt(c.breach) + '</span></div>' +
+        '<div class="contract-note">💡 事故を起こさずに期間をまっとうすると、ボーナスがもらえるよ。</div>' +
+      '</div>';
+    }
+    var reqs = E.reqList(S, c).map(function (r) {
+      return '<span class="creq ' + (r.ok ? 'ok' : 'ng') + '">' + (r.ok ? '✔' : '✖') + ' ' + r.label + '（いま ' + r.cur + '）</span>';
+    }).join('');
+    reqs += '<span class="creq period">期間 ' + c.days + '日</span>';
+    return html + '<div class="contract-card ' + st + '">' +
+      '<div class="contract-head"><span class="contract-emoji">' + c.emoji + '</span>' +
+        '<div class="contract-ttl"><div class="contract-name">' + c.name + '</div>' +
+        '<div class="contract-desc">' + c.desc + '</div></div></div>' +
+      '<div class="contract-chips"><span class="cchip good">前金 +' + fmt(c.fee) + '</span><span class="cchip good">毎日 依頼 +' + c.demand + 'か所</span><span class="cchip good">完工 +' + fmt(c.bonus) + '</span><span class="cchip bad">事故で -' + fmt(c.breach) + '</span></div>' +
+      '<div class="contract-reqs">' + reqs + '</div>' +
+      (st === 'available'
+        ? '<button class="btn sm contract-btn" data-act="sign" data-id="' + c.id + '">🤝 この契約を結ぶ（前金 +' + fmt(c.fee) + '）</button>'
+        : '<div class="contract-lock">条件をクリアすると契約できるよ</div>') +
+    '</div>';
+  }
+
   function viewHome() {
     var m = E.calc(S);
-    var w = m.weather;
+    var offers = E.getOffers(S);
+    var sel = selectedOffer(offers);
+    var w = m.weather, wn = m.weatherNext;
     var remaining = E.CFG.goalDays - S.day + 1;
     var goalText = (S.goalDone || remaining < 1)
       ? '🎉 ランクはっぴょうは終わったよ。このまま会社をそだて続けよう！'
       : '🎯 30日目にランクはっぴょう！（あと' + remaining + '日）';
 
-    // ヒーローの操作（ふだんは「作業をはじめる」＋「自動で進める」）
+    // ヒーローの操作（ふだんは「この依頼ではじめる」＋「自動で進める」）
     var heroAction;
     if (auto.on) {
       heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>';
+      if (auto.last) {
+        var lr = auto.last;
+        heroAction += '<div class="auto-now"><span class="auto-ico">⏩</span><span>' + lr.day + '日目 ' + lr.emoji + ' ' + lr.name + ' <b>+' + fmt(lr.sales) + '</b></span></div>';
+      }
     } else {
-      heroAction = '<button class="btn big hero-open" data-act="open"><span>🛠️ 作業をはじめる</span></button>' +
-        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">買えるものが出るか30日目までおまかせ</span></button>';
+      var btnMain, btnSub;
+      if (sel.kind === 'rest') {
+        btnMain = '😴 今日は休む';
+        btnSub = 'つかれが ' + Math.min(Math.round(S.fatigue), sel.recover) + ' もどる（売上なし）';
+      } else {
+        btnMain = '🛠️ この依頼ではじめる';
+        btnSub = sel.name + '・売上よそう ' + fmt(sel.sales) + '・事故 ' + sel.risk.toFixed(1) + '%';
+      }
+      heroAction = '<button class="btn big hero-open" data-act="open"><span>' + btnMain + '</span><span class="big-sub">' + btnSub + '</span></button>' +
+        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">おすすめの依頼で進める（買い物・契約できると止まる）</span></button>';
     }
 
-    // 直前の1日の結果は、結果画面をひらかずにボタンの下へそのまま表示する
-    var resultHtml = '';
-    if (last) {
-      var rr = last.r;
-      var sub = '1か所あたり単価 ' + fmt(rr.ticket) + ' ／ 安全 +' + rr.repGain.toFixed(1);
-      if (rr.lost > 0) sub += ' ／ 😥 ' + rr.lost + 'か所は断ったよ（作業班をふやそう）';
-      else if (rr.served >= rr.capacity) sub += ' ／ 💪 フル稼働！';
-      resultHtml = '<div class="now-strip' + (last.auto ? ' running' : '') + '">' +
-        '<div class="ns-main"><span class="ns-ico">' + (last.auto ? '⏩' : '✅') + '</span><span>' + rr.day + '日目の売上 <b>+' + fmt(rr.sales) + '</b>（' + rr.served + 'か所・' + rr.weather.label + '）</span></div>' +
-        '<div class="ns-sub">' + sub + '</div>' +
-      '</div>';
-    }
+    var warns = '';
+    if (m.full) warns += '<div class="bubble-warn">😥 作業班が足りず ' + Math.max(1, Math.round(m.demand - m.capacityNow)) + 'か所ほど断りそう…</div>';
+    if (S.fatigue >= 85) warns += '<div class="bubble-warn danger">🥵 つかれが限界！ 事故リスクがとても高いよ</div>';
+    else if (S.fatigue >= 70) warns += '<div class="bubble-warn">😴 つかれがたまってきた…休むか軽い仕事にしよう</div>';
 
     var html = '';
 
@@ -1409,17 +2022,23 @@ button { font-family: inherit; }
         '<div class="owner-avatar">' + I.worker('worker-svg') + '</div>' +
         '<div class="bubble">' +
           '<div class="bubble-wx">' + I.weather(w.key, 'wx-svg') + '<span>' + w.label + '・' + w.note + '</span></div>' +
-          '<div class="bubble-main">今日は <b>約' + m.sites + 'か所</b> の依頼がきそう！<br><span>売上よそう <b>' + fmt(m.expectedSales) + '</b></span></div>' +
-          (m.full ? '<div class="bubble-warn">😥 作業班が足りず ' + (Math.round(m.potential) - m.capacity) + 'か所ほど断りそう…</div>' : '') +
+          '<div class="bubble-main">今日は <b>約' + Math.round(m.demand) + 'か所分</b> の依頼！<br><span>作業班は <b>' + m.capacityNow + 'か所</b>まで回れる</span></div>' +
+          '<div class="bubble-fc">' + I.weather(wn.key, 'wx-svg') + '<span>明日: ' + wn.label + '（' + wn.hint + '）</span></div>' +
+          warns +
         '</div>' +
       '</div>' +
+      fatigueBox() +
+      '<div class="offer-h"><span>📋 今日の依頼</span><small>えらんで はじめる</small></div>' +
+      '<div class="offer-grid">' + offers.map(function (o) { return offerCard(o, o.id === sel.id); }).join('') + '</div>' +
       heroAction +
-      resultHtml +
       '<div class="hero-goal">' + goalText + '</div>' +
     '</section>';
 
+    // --- 契約 ---
+    html += contractSection();
+
     // --- 工事メニュー ---
-    html += '<div class="sec-h"><span>🛠️ 工事メニューをふやす</span><small>よこにスワイプ →</small></div>';
+    html += '<div class="sec-h"><span>🛠️ 工事メニューをふやす</span><small>請け負うと翌日の依頼に登場 →</small></div>';
     html += '<div class="menu-scroll">';
     E.JOBS.forEach(function (item) { html += jobCard(item); });
     html += '</div>';
@@ -1434,10 +2053,11 @@ button { font-family: inherit; }
   }
 
   function jobCard(item) {
+    var tag = item.wx === 'in' ? '<span class="menu-tag in">🌧️ 雨OK</span>' : '<span class="menu-tag">☀️ 屋外</span>';
     if (S.jobs[item.id]) {
-      var eff = item.cost === 0 ? item.note : ('単価 +' + fmt(item.ticket) + ' ／ 安全 +' + item.rep);
+      var eff = '単価 ' + fmt(item.ticket) + '／つかれ ' + item.fatigue + '<br>安全 +' + item.repUse.toFixed(1) + '／事故 ' + item.danger.toFixed(1) + '%';
       return '<div class="menu-card owned">' +
-        '<div class="menu-illus">' + I.job(item.id) + '</div>' +
+        '<div class="menu-illus">' + I.job(item.id) + tag + '</div>' +
         '<div class="menu-name">' + item.name + '</div>' +
         '<div class="menu-effect">' + eff + '</div>' +
         '<div class="menu-foot"><span class="owned-badge">✔ 請負中</span></div>' +
@@ -1445,9 +2065,9 @@ button { font-family: inherit; }
     }
     var poor = S.money < item.cost;
     return '<div class="menu-card locked">' +
-      '<div class="menu-illus">' + I.job(item.id) + '</div>' +
+      '<div class="menu-illus">' + I.job(item.id) + tag + '</div>' +
       '<div class="menu-name">' + item.name + '</div>' +
-      '<div class="menu-effect">単価 +' + fmt(item.ticket) + '<br>安全 +' + item.rep + '</div>' +
+      '<div class="menu-effect">単価 ' + fmt(item.ticket) + '／つかれ ' + item.fatigue + '<br>安全 +' + item.instantRep + '／事故 ' + item.danger.toFixed(1) + '%</div>' +
       '<div class="menu-foot"><button class="btn sm" data-act="job" data-id="' + item.id + '"' + (poor ? ' disabled' : '') + '>導入 ' + fmt(item.cost) + '</button></div>' +
     '</div>';
   }
@@ -1465,9 +2085,11 @@ button { font-family: inherit; }
       var cap = E.CFG.baseCapacity + lv * E.CFG.crewStep;
       desc = max ? ('1日に ' + cap + 'か所まで回れる！') : ('回れる現場 ' + cap + 'か所 → ' + (cap + E.CFG.crewStep) + 'か所');
     } else if (def.id === 'machine') {
-      desc = '依頼 +' + E.CFG.machineSites + 'か所 ／ 単価 +' + fmt(E.CFG.machineTicket);
+      desc = '依頼 +' + E.CFG.machineSites + 'か所 ／ 単価 +' + fmt(E.CFG.machineTicket) + ' ／ 事故リスク ×' + E.CFG.machineRisk;
+    } else if (def.id === 'safety') {
+      desc = '安全 +' + E.CFG.safetyRep + '（★+0.4）／ 毎日の安全アップ +' + E.CFG.safetyDaily;
     } else {
-      desc = '安全 +' + E.CFG.safetyRep + '（★ +' + (E.CFG.safetyRep / 20).toFixed(1) + '）';
+      desc = '毎日の回復 +' + E.CFG.restRecover + ' ／ つかれの増加 -' + Math.round(E.CFG.restCut * 100) + '%';
     }
     return '<div class="shop-card' + (max ? ' maxed' : '') + '">' +
       '<div class="shop-illus">' + I.gear(def.id) + '</div>' +
@@ -1479,6 +2101,83 @@ button { font-family: inherit; }
         ? '<span class="shop-max">MAX</span>'
         : '<button class="btn sm shop-btn" data-act="gear" data-key="' + def.id + '"' + (S.money < cost ? ' disabled' : '') + '>' + fmt(cost) + '</button>') +
     '</div>';
+  }
+
+  // ============================================================
+  // 1日の結果シート
+  // ============================================================
+  function showResult(r) {
+    sheetState = { mode: 'result', report: r };
+    var w = r.weather;
+    var isRest = r.kind === 'rest';
+    var acc = r.accident;
+    var html = '<div class="sheet-handle"></div><div class="res">';
+
+    var headText = acc ? (r.day + '日目… 事故が起きてしまった！')
+      : isRest ? (r.day + '日目 今日はゆっくり休養日')
+      : (r.day + '日目の作業、おつかれさま！');
+    html += '<div class="res-head"><div class="res-avatar">' + I.worker('') + '</div><div>' +
+      '<div class="res-day' + (acc ? ' bad' : '') + '">' + headText + '</div>' +
+      '<div class="res-wx">' + I.weather(r.weatherKey) + '<span>' + w.label + '・' + w.note + '</span></div>' +
+    '</div></div>';
+
+    html += '<div class="res-label">今日の売上</div>';
+    html += '<div class="res-money" id="res-money">0万円</div>';
+
+    var tags = '';
+    if (isRest) {
+      tags += '<span class="tag">😴 休養日</span><span class="tag good">つかれ -' + Math.round(r.fatigueBefore - r.fatigueAfter) + '</span>';
+    } else {
+      tags += '<span class="tag">' + r.emoji + ' ' + r.name + '</span>';
+      tags += '<span class="tag">🛠️ ' + r.served + 'か所</span>';
+      if (r.lost > 0) tags += '<span class="tag warn">😥 ' + r.lost + 'か所断った</span>';
+      if (!acc && r.lost === 0 && r.served >= r.capacity) tags += '<span class="tag good">💪 フル稼働！</span>';
+      if (acc) tags += '<span class="tag danger">🚨 事故</span>';
+    }
+    html += '<div class="res-tags">' + tags + '</div>';
+
+    if (acc) {
+      html += '<div class="res-accident">' +
+        '<div class="acc-title">🚨 事故発生！</div>' +
+        '<div class="acc-line">作業を中断し、売上は <b>' + fmt(r.sales) + '</b> だけになった。</div>' +
+        '<div class="acc-line">お詫び・修繕費 <b>-' + fmt(r.compensation) + '</b></div>' +
+        (r.contract && r.contract.failed ? '<div class="acc-line">契約違反で違約金 <b>-' + fmt(r.breach) + '</b> ／ 契約は失敗…</div>' : '') +
+        '<div class="acc-line">安全 ★が下がり、つかれも増えた…</div>' +
+      '</div>';
+    } else if (r.nearMiss) {
+      html += '<div class="note warn">⚠️ ヒヤリハット！ あぶない場面があったけど、セーフだった。つかれをためないようにしよう。</div>';
+    }
+
+    html += '<div class="res-rows">';
+    if (!isRest) html += '<div class="res-row"><span>事故リスク（予想）</span><b>' + r.risk.toFixed(1) + '%</b></div>';
+    if (!isRest) html += '<div class="res-row"><span>1か所あたり単価</span><b>' + fmt(r.ticket) + '</b></div>';
+
+    var repDelta = r.repAfter - r.repBefore;
+    var repHtml = '★' + E.starText(r.repAfter);
+    if (Math.abs(repDelta) >= 0.05) repHtml += '<em class="' + (repDelta > 0 ? 'good' : 'bad') + '">' + (repDelta > 0 ? '+' : '') + repDelta.toFixed(1) + '</em>';
+    html += '<div class="res-row"><span>安全</span><b>' + repHtml + '</b></div>';
+
+    var fb = Math.round(r.fatigueBefore), fa = Math.round(r.fatigueAfter);
+    var fatHtml = fb + '% → ' + fa + '%';
+    if (fa !== fb) fatHtml += '<em class="' + (fa > fb ? 'bad' : 'good') + '">' + (fa > fb ? '+' : '') + (fa - fb) + '</em>';
+    html += '<div class="res-row"><span>つかれ</span><b>' + fatHtml + '</b></div>';
+
+    html += '<div class="res-row"><span>所持金</span><b>' + fmt(r.moneyAfter) + '</b></div>';
+    html += '</div>';
+
+    if (r.contract) {
+      var c = r.contract;
+      if (c.done) {
+        html += '<div class="res-contract done">🎉 契約完工！「' + c.name + '」<br>完工ボーナス <b>+' + fmt(c.bonus) + '</b> を受け取った！</div>';
+      } else if (!c.failed && c.daysLeft !== null) {
+        html += '<div class="res-contract">' + c.emoji + ' 「' + c.name + '」の最中<br>のこり <b>' + c.daysLeft + '日</b> ／ 事故で違約金 -' + fmt(c.breach) + '</div>';
+      }
+    }
+
+    html += '<div class="sheet-action"><button class="btn big" data-act="result-next"><span>' + (r.goal ? '🏆 30日間の成績を見る' : 'つぎの日へ ▶') + '</span></button></div>';
+    html += '</div>';
+    openSheet(html, false);
+    animateNumber($('#res-money'), r.sales, r.sales > 0 ? 650 : 1);
   }
 
   // ============================================================
@@ -1501,6 +2200,8 @@ button { font-family: inherit; }
         '<div class="goal-stats">' +
           '<div><span>のべ作業現場</span><b>' + g.totalSites + 'か所</b></div>' +
           '<div><span>さいごの安全</span><b>★' + g.stars.toFixed(1) + '</b></div>' +
+          '<div><span>事故の回数</span><b>' + g.accidents + '回</b></div>' +
+          '<div><span>契約の完工</span><b>' + g.contractsDone + '件</b></div>' +
         '</div>' +
         '<div class="goal-next">ランクの目安：' + tiers + '</div>' +
         '<button class="btn big" data-act="goal-continue"><span>🛠️ このままつづける</span></button>' +
@@ -1520,11 +2221,13 @@ button { font-family: inherit; }
     var html = '<div class="sheet-handle"></div>' +
       '<div class="howto-title">📖 あそびかた</div>' +
       '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div><b>「🛠️ 作業をはじめる」</b>をタップすると1日の仕事スタート。売上はボタンの下にすぐ表示されて、そのままつぎの日も作業できるよ。</div></li>' +
-        '<li><span class="num">2</span><div>売上で<b>工事メニュー</b>や<b>会社のグレードアップ</b>を買おう。単価・安全・作業班が増えて、もっと売上が伸びる！</div></li>' +
-        '<li><span class="num">3</span><div>会社の<b>安全（★）</b>が上がると、毎日届く依頼が増えるよ。安全は作業・工事メニュー・安全教育でアップ。</div></li>' +
-        '<li><span class="num">4</span><div>忙しいときは<b>「⏩ 自動で進める」</b>が便利。買えるメニューが出てくるか30日目まで、まとめて進めてくれるよ。<b>「⏹ 自動を止める」</b>でいつでも止められる。</div></li>' +
-        '<li><span class="num">5</span><div><b>30日目</b>に「30日間の売上」でランクはっぴょう！ その後もエンドレスで続けられるよ。</div></li>' +
+        '<li><span class="num">1</span><div><b>「今日の依頼」</b>から1つえらんで「🛠️ この依頼ではじめる」をタップ。売上・事故リスク・つかれを見比べよう。★おすすめは迷ったときの目安。</div></li>' +
+        '<li><span class="num">2</span><div>仕事をすると<b>つかれ</b>がたまる。つかれがたまると回れる現場がへり、70%をこえると事故リスクが一気に上がるよ。<b>😴 休養日</b>でしっかり休もう。</div></li>' +
+        '<li><span class="num">3</span><div><b>事故</b>が起きると売上はほとんど入らず、お詫び代をはらって安全★もダウン。安全★が高いほど事故は起きにくくなる。</div></li>' +
+        '<li><span class="num">4</span><div>天気は<b>明日の分まで予報</b>でわかる。雨の日は屋外の依頼がへるけど、🚇トンネル点検は雨でもOK。明日を見こんで今日を決めよう。</div></li>' +
+        '<li><span class="num">5</span><div>もうけで<b>工事メニュー</b>（請け負うと依頼の種類がふえる）や<b>グレードアップ</b>（作業班・保線機械・安全教育・休憩室）を買おう。</div></li>' +
+        '<li><span class="num">6</span><div><b>🤝契約</b>すると前金と毎日の依頼アップ。でも期間中に事故を起こすと違約金。条件をととのえて結ぼう。</div></li>' +
+        '<li><span class="num">7</span><div>忙しいときは<b>「⏩ 自動で進める」</b>が便利（おすすめの依頼で進み、買い物や契約ができると止まる）。<b>30日目</b>にランクはっぴょう！</div></li>' +
       '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
@@ -1557,9 +2260,9 @@ button { font-family: inherit; }
       var sv = loadSave();
       if (!sv) { renderTitle(); return; }
       stopAuto();
-      last = null;
+      auto.last = null;
+      selOfferId = null;
       S = sv;
-      if (!S.today || S.today.day !== S.day) E.prepareDay(S);
       showGame();
       return;
     }
@@ -1567,7 +2270,7 @@ button { font-family: inherit; }
     if (act === 'confirm-new') { startNew(); return; }
     if (act === 'close-sheet') { closeSheet(); return; }
     if (act === 'goal-continue') {
-      save(); closeSheet();
+      save(); closeSheet(); selOfferId = null;
       render(false);
       viewEl.scrollTop = 0;
       toast('このまま会社をそだてよう！');
@@ -1578,30 +2281,52 @@ button { font-family: inherit; }
     if (!S) return;
 
     if (act === 'auto-start') { startAuto(); return; }
-    if (act === 'auto-stop') { stopAuto(); render(true); toast('自動を止めたよ'); return; }
+    if (act === 'auto-stop') { stopAuto(); auto.last = null; render(true); toast('自動を止めたよ'); return; }
 
     switch (act) {
+      case 'pick': {
+        pickOffer(el.dataset.id);
+        break;
+      }
       case 'open': {
         if (auto.on) stopAuto();
-        var rep = E.simulateDay(S);
-        last = { r: rep, auto: false };
+        var offers = E.getOffers(S);
+        var sel = selectedOffer(offers);
+        var rep = E.simulateDay(S, sel.id);
+        selOfferId = null;
         save();
-        render(true);
-        if (rep.goal) showGoal(rep.goal);
+        showResult(rep);
+        break;
+      }
+      case 'result-next': {
+        var r = sheetState.report;
+        if (!r) { closeSheet(); break; }
+        if (r.goal) { showGoal(r.goal); break; }
+        save();
+        closeSheet();
+        render(false);
+        viewEl.scrollTop = 0;
+        break;
+      }
+      case 'sign': {
+        if (auto.on) { stopAuto(); auto.last = null; }
+        var rsg = E.signContract(S, el.dataset.id);
+        toast(rsg.msg);
+        if (rsg.ok) refresh();
         break;
       }
       case 'job': {
-        if (auto.on) stopAuto();
+        if (auto.on) { stopAuto(); auto.last = null; }
         var rm = E.buyJob(S, el.dataset.id);
         toast(rm.msg);
         if (rm.ok) refresh();
         break;
       }
       case 'gear': {
-        if (auto.on) stopAuto();
-        var rs = E.buyGear(S, el.dataset.key);
-        toast(rs.msg);
-        if (rs.ok) refresh();
+        if (auto.on) { stopAuto(); auto.last = null; }
+        var rg = E.buyGear(S, el.dataset.key);
+        toast(rg.msg);
+        if (rg.ok) refresh();
         break;
       }
       default: break;
