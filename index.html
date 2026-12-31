@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="線路メンテ経営記">
-<meta name="description" content="小さな保線会社「ひばり野保線」の30日間を描く、物語つき経営シミュレーション。毎朝の物語の場面と、1日1つの判断。選んだ積み重ねが会社をそだて、物語の選択が結末を変えます。">
+<meta name="description" content="小さな保線会社「ひばり野保線」の30日間を描く、チャット風の物語つき経営シミュレーション。登場人物とのトークと返事で毎日が進み、選んだ積み重ねが会社をそだて、物語の選択が結末を変えます。">
 <title>線路メンテ経営記 〜小さな保線会社の30日間の物語〜</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
 <style>
@@ -623,6 +623,350 @@ details.nb-item[open] summary::after { content: '−'; }
   .spk-face { width: 40px; height: 40px; }
 }
 
+/* ============================================================
+   チャット風テーマ（現場トーク）
+   画面全体をLINE風のトーク画面として見せる
+   ============================================================ */
+:root {
+  --chat-h: #1f5a44;
+  --chat-h-d: #123a2b;
+  --chat-bg: #e9e2d2;
+  --chat-in: #fffdf7;
+  --chat-out: #b9e6a3;
+  --chat-out-line: #8cc178;
+  --chat-sys: #f2ecdc;
+  --chat-card-line: #ddd4bf;
+}
+html { background: #cfc8b6; }
+#app {
+  background-color: var(--chat-bg);
+  background-image: repeating-linear-gradient(180deg, rgba(70, 80, 90, 0) 0 31px, rgba(70, 80, 90, .03) 31px 32px);
+}
+
+/* ---------- ヘッダー（チャットアプリのバー） ---------- */
+#hud {
+  background: var(--chat-h);
+  border-bottom: none;
+  padding: calc(7px + env(safe-area-inset-top)) 12px 7px;
+  color: #f7f2e4;
+  box-shadow: 0 2px 6px rgba(20, 40, 30, .25);
+}
+.chat-appbar { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; min-width: 0; }
+.room-avatar {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; background: #f7f2e4;
+  display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1;
+}
+.room-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1; line-height: 1.25; white-space: nowrap; overflow: hidden; }
+.room-title b { font-size: 13.5px; font-weight: 900; letter-spacing: .04em; color: #fffdf5; }
+.room-title small { font-size: 9.5px; font-weight: 700; color: rgba(247, 242, 228, .72); letter-spacing: .02em; }
+.room-mark {
+  flex: none; font-size: 9px; font-weight: 800; letter-spacing: .1em; color: rgba(247, 242, 228, .88);
+  border: 1px solid rgba(247, 242, 228, .45); border-radius: 999px; padding: 0 7px; line-height: 1.55;
+}
+#hud .hud-row { align-items: end; background: rgba(255, 253, 245, .10); border-radius: 10px; padding: 3px 8px 4px; }
+#hud .hud-pill { padding: 0 8px; }
+#hud .hud-pill.day { padding-left: 2px; }
+#hud .hud-pill + .hud-pill { border-left-color: rgba(247, 242, 228, .28); }
+#hud .hud-pill .pill-unit { color: rgba(247, 242, 228, .72); }
+#hud .hud-pill b { color: #fffdf5; font-size: 15.5px; }
+#hud .hud-pill.money b { color: #ffe08a; }
+#hud .hud-pill.star b { color: #c9f0d6; }
+#hud .hud-bar { background: rgba(247, 242, 228, .22); margin-top: 5px; }
+#hud .hud-bar > i { background: #ffe08a; }
+
+#view { padding: 12px 12px 26px; }
+
+/* ---------- 画面下のタブバー ---------- */
+#tabbar {
+  flex: none; display: flex; background: #fbf7ea; border-top: 1px solid #d9d0ba;
+  padding: 3px 6px calc(3px + env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 8px rgba(40, 40, 30, .08); z-index: 5;
+}
+#tabbar .tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: none; border-bottom: none; background: none; color: var(--chat-h);
+  font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.25;
+  padding: 3px 2px; cursor: pointer; border-radius: 10px; min-width: 0; touch-action: manipulation;
+}
+#tabbar .tab:active { background: rgba(31, 90, 68, .10); opacity: 1; }
+.tab-ico { font-size: 17px; line-height: 1.15; }
+.tab-lbl { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.tab-lbl small { font-size: 8.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- チャットの基本部品 ---------- */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat-daysep { display: flex; justify-content: center; margin: 1px 0 0; }
+.chat-daysep span {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: #55615a;
+  background: rgba(255, 253, 245, .78); border: 1px solid rgba(215, 207, 187, .7);
+  border-radius: 999px; padding: 1px 12px; line-height: 1.7; white-space: nowrap; max-width: 100%;
+}
+.chat-daysep.night span { background: rgba(47, 76, 122, .13); border-color: rgba(47, 76, 122, .22); color: #2f4c7a; }
+.chat-feed { display: flex; flex-direction: column; gap: 9px; }
+
+.chat-msg { display: flex; align-items: flex-start; gap: 7px; max-width: 100%; }
+.chat-msg .chat-col { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.msg-in .chat-col { flex: 1; max-width: calc(100% - 45px); }
+.msg-out { justify-content: flex-end; }
+.msg-out .chat-col { align-items: flex-end; margin-left: auto; max-width: 86%; }
+.msg-narr .chat-col { margin-left: 4px; max-width: 92%; }
+
+.chat-avatar {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid #35424f; background: #fffdf5; box-shadow: 1px 1px 0 rgba(34, 48, 60, .12);
+}
+.chat-avatar .illus { width: 100%; height: 100%; display: block; }
+.chat-who {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 5px;
+  font-size: 11px; font-weight: 900; color: #42514a; line-height: 1.35; margin-bottom: 2px;
+}
+.chat-who small { font-size: 9px; font-weight: 700; color: #857f70; }
+.chat-who::before { width: 6px; height: 6px; }
+
+.chat-bubble {
+  position: relative; max-width: 100%; background: var(--chat-in); border: 1px solid #d8cfb9;
+  border-radius: 4px 16px 16px 16px; padding: 9px 12px;
+  box-shadow: 0 1px 0 rgba(50, 45, 30, .06);
+  font-size: 13.5px; line-height: 1.8; font-weight: 600; color: var(--ink);
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.msg-out .chat-bubble, .chat-bubble.me {
+  background: var(--chat-out); border-color: var(--chat-out-line);
+  border-radius: 16px 4px 16px 16px; color: #1d2a22; font-weight: 700;
+}
+.chat-line-text { margin: 0; }
+.chat-choice-bubble { font-size: 13px; line-height: 1.6; }
+
+.chat-sys-card {
+  background: var(--chat-sys); border: 1px solid var(--chat-card-line); border-radius: 14px;
+  padding: 10px 12px; min-width: 0;
+}
+.sys-kicker { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: #7a5a14; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+
+/* ---------- 物語（朝のトーク） ---------- */
+.story { display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
+.story-head.chat-roomhead {
+  border: 1px solid #d8cfb9; background: rgba(255, 253, 245, .78); border-radius: 14px;
+  padding: 8px 12px; border-bottom: 1px solid #d8cfb9;
+}
+.story-ch-label { font-family: var(--mincho); font-size: 12.5px; }
+.story-chapter {
+  margin: 0; border-left: 5px solid var(--red); border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(135deg, #fbefe1, #fffdf5 78%); padding: 11px 14px 12px;
+}
+.story-chapter-title { font-size: 23px; }
+.story-log.chat-feed { margin-top: 0; }
+.story-line { padding: 0; border-bottom: none; }
+.story-line.narr.chat-sys {
+  align-self: center; max-width: 93%; background: var(--chat-sys); border: 1px solid #ddd4bf;
+  border-left: 1px solid #ddd4bf; border-radius: 12px; padding: 6px 12px;
+  font-size: 12px; line-height: 1.75; font-weight: 600; color: #4b544e;
+}
+.story-line.narr.chat-sys p { margin: 0; }
+.story-line.spk { display: flex; gap: 7px; align-items: flex-start; }
+.spk-name.chat-who { margin-bottom: 2px; }
+.spk-text.chat-bubble { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.8; white-space: normal; }
+.story-line.spk.msg-in .chat-col { flex: 1; max-width: calc(100% - 45px); }
+.story-line.spk.msg-out .chat-col { align-items: flex-end; margin-left: auto; max-width: 86%; }
+
+.story-next-btn.chat-more {
+  width: auto; align-self: center; min-height: 44px; padding: 6px 22px 7px;
+  font-size: 15.5px; border-radius: 999px; background: var(--chat-h); border-color: var(--chat-h);
+  box-shadow: 0 3px 0 var(--chat-h-d), 0 6px 12px rgba(20, 40, 30, .18);
+}
+.story-next-btn.chat-more:active { box-shadow: 0 1px 0 var(--chat-h-d); }
+.story-next-btn.chat-more .big-sub { font-size: 10px; }
+
+/* ---------- 問い・返事（チャットの吹き出し＋返事ボタン） ---------- */
+.question.chat-q { margin-top: 0; display: flex; flex-direction: column; gap: 8px; }
+.question.story-choice { margin-top: 0; }
+.question.evening { margin-top: 0; }
+.chat-q-msg .chat-bubble.q-bubble { padding: 10px 12px 11px; }
+.q-bubble .q-head { gap: 6px; }
+.q-bubble .q-tag { font-size: 10px; letter-spacing: .07em; }
+.q-bubble .q-day { font-size: 10px; }
+.q-bubble .q-title { margin-top: 5px; font-size: 16.5px; line-height: 1.45; }
+.q-bubble .q-text { margin-top: 3px; font-size: 12px; line-height: 1.7; }
+.q-event .chat-bubble, .q-story .chat-bubble { background: #eef3f8; border-color: #cbd8e4; border-radius: 4px 16px 16px 16px; }
+.question.evening .chat-bubble { background: #eef0f8; border-color: #ccd2e6; }
+
+.offers.chat-replies { gap: 8px; margin-top: 0; }
+.replies-label { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: #5f6b63; text-align: center; margin: 1px 0 -1px; }
+.chat-replies .opt {
+  border-radius: 16px; border: 1.5px solid #b9c4bb; background: #fffef9;
+  box-shadow: 0 2px 0 rgba(34, 48, 60, .10); padding: 10px 12px 10px 14px;
+}
+.chat-replies .opt::before { display: none; }
+.chat-replies .opt:hover { background: #fbfef7; }
+.chat-replies .opt:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(34, 48, 60, .12); background: #f0f7ea; }
+.chat-replies .opt.rest { border-style: dashed; background: #f6f3e6; box-shadow: 0 1px 0 rgba(34, 48, 60, .08); }
+.chat-replies .opt-name { font-size: 15px; }
+
+/* ---------- システムカード（会社の状態・天気・ひとくせ・週目標） ---------- */
+.state3.chat-sys-card { border-top: 1px solid var(--chat-card-line); padding: 7px 11px 8px; }
+.chat-sys-card .st { padding: 5px 7px 4px 1px; }
+.chat-sys-card .st + .st { border-left-color: #d9cfb6; padding-left: 8px; }
+.c-info.chat-sys-card { border-top: 1px solid var(--chat-card-line); border-bottom: 1px solid var(--chat-card-line); padding: 3px 12px 4px; }
+.c-info.chat-sys-card .c-row { padding: 5px 0; font-size: 11.5px; gap: 6px; }
+.c-info.chat-sys-card .c-row + .c-row { border-top-color: #e0d7c1; }
+.c-info.chat-sys-card .c-k { width: 26px; font-size: 9px; padding-top: 4px; }
+.c-info.chat-sys-card .wx-part { font-size: 10px; margin-right: 7px; gap: 2px; }
+.quirk.chat-sys-card {
+  margin-top: 0; border-left: 4px solid #cf9414; border-radius: 4px 14px 14px 4px;
+  padding: 7px 11px 8px 10px; background: rgba(242, 210, 100, .20); gap: 1px 7px;
+}
+.week-goal.chat-sys-card { margin-top: 0; padding: 8px 12px 9px; border-top: 1px solid var(--chat-card-line); border-bottom: 1px solid var(--chat-card-line); }
+
+/* ---------- 結果（日報メッセージ・返信・学び） ---------- */
+.chat-report-msg .chat-col { flex: 1; max-width: calc(100% - 45px); }
+.chat-report-msg.msg-narr .chat-col { max-width: 93%; }
+.chat-report-msg .report {
+  border: 1px solid #d8cfb9; border-radius: 4px 16px 16px 16px; background: var(--chat-in);
+  padding: 10px 12px 11px; box-shadow: 0 1px 0 rgba(50, 45, 30, .06); min-width: 0;
+}
+.chat-report-msg .report.tone-accident { background: #fdf1ec; border-color: #e2b3a8; }
+.chat-report-msg .report.tone-rest { background: #f0f7ee; border-color: #b9d6b4; }
+.chat-report-msg .report.tone-event { background: #eff4f9; border-color: #c2d3e2; }
+.chat-report-msg .report.nearmiss { background: #fdf6e8; border-color: #e2cfa2; }
+.chat-report-msg .report-head { gap: 6px; }
+.chat-report-msg .report-day { font-size: 9.5px; letter-spacing: .1em; }
+.chat-report-msg .seal { font-size: 11.5px; padding: 0 6px; border-width: 1.5px; }
+.chat-report-msg .report-title { font-size: 17px; margin-top: 6px; gap: 5px; flex-wrap: wrap; }
+.chat-report-msg .report-emoji { font-size: 20px; }
+.chat-report-msg .report-big small { font-size: 10px; }
+.chat-report-msg .report-big b { font-size: 36px; }
+.chat-report-msg .report-big span { font-size: 13px; }
+.chat-report-msg .report-text { font-size: 12.5px; line-height: 1.75; margin-top: 5px; }
+.chat-report-msg .report-tags { gap: 3px 10px; margin-top: 7px; }
+.chat-report-msg .report-tags .tag { font-size: 10.5px; }
+
+.chat-sys-card .note-line, .chat-sys-card .week-note { margin: 0; padding: 0; border-left: none; background: none; font-size: 11.5px; line-height: 1.7; }
+.chat-sys-card .week-note.cleared { padding-right: 0; background: none; }
+.chat-sys-card.chain-card { padding: 9px 11px 10px; }
+.chain-list { margin-top: 0; gap: 5px; }
+.chain-item { border-radius: 10px; padding: 6px 10px 6px 9px; font-size: 11.5px; line-height: 1.65; }
+.lesson.chat-sys-card { margin-top: 0; padding: 9px 12px 10px 13px; border-left: 4px solid var(--red); border-radius: 4px 14px 14px 4px; }
+.chat-sys-card .lesson-kicker { font-size: 11.5px; }
+.chat-sys-card .lesson-title { font-size: 15.5px; margin-top: 3px; }
+.chat-sys-card .lesson-body { font-size: 12px; line-height: 1.8; }
+.night-report.chat-sys-card { margin-top: 0; padding: 10px 12px 11px; border: 1px solid #ccd2e6; border-radius: 14px; background: #eef0f8; }
+.night-report.chat-sys-card.skipped { border-color: #d5d1c3; background: #f1eee2; }
+.chat-sys-card .night-kicker { font-size: 10px; }
+.chat-sys-card .night-choice { font-size: 14px; }
+.chat-sys-card .night-msg { font-size: 12px; line-height: 1.7; }
+
+.chat-nextbar {
+  margin-top: 2px; border-radius: 16px; min-height: 54px; font-size: 16.5px;
+  background: var(--chat-h); border-color: var(--chat-h);
+  box-shadow: 0 4px 0 var(--chat-h-d), 0 6px 12px rgba(20, 40, 30, .15);
+}
+.chat-nextbar:active { box-shadow: 0 1px 0 var(--chat-h-d); }
+.chat-nextbar .big-sub { font-size: 10px; }
+
+/* ---------- ボタン類の角丸をそろえる ---------- */
+.btn { border-radius: 12px; }
+.btn.big { background: var(--chat-h); border-color: var(--chat-h); box-shadow: 0 5px 0 var(--chat-h-d), 0 8px 14px rgba(20, 40, 30, .16); }
+.btn.big:active { box-shadow: 0 2px 0 var(--chat-h-d); }
+.btn.sec { border-radius: 12px; border-color: #a8bcb0; box-shadow: 0 2px 0 #d4d0c0; }
+.btn.sec:active { box-shadow: 0 0 0 #d4d0c0; }
+.btn.ghost { border-radius: 12px; }
+
+/* ---------- タイトル（チャットアプリのようこそ画面） ---------- */
+#title-screen {
+  background-color: #e9e2d2;
+  background-image: repeating-linear-gradient(180deg, rgba(70, 80, 90, 0) 0 31px, rgba(70, 80, 90, .035) 31px 32px);
+}
+.hazard { background: repeating-linear-gradient(-45deg, #e0b33a 0 14px, var(--chat-h) 14px 28px); }
+.title-badge { border-color: #9ab5a6; box-shadow: 3px 4px 0 rgba(31, 90, 68, .16); }
+.title-stamp { color: var(--chat-h); border-color: var(--chat-h); }
+.title-kicker { color: var(--chat-h); }
+.title-foot { color: #7c7768; }
+
+/* ---------- シート（メモ・連絡先・あそびかた・成績発表） ---------- */
+#sheet {
+  background-color: #ece5d4;
+  background-image: repeating-linear-gradient(180deg, rgba(70, 80, 90, 0) 0 31px, rgba(70, 80, 90, .03) 31px 32px);
+  border-top: none; border-radius: 20px 20px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(20, 30, 25, .25);
+}
+#overlay.center #sheet { border: 1.5px solid #b9c4bb; border-radius: 18px; padding-top: 14px; }
+.sheet-handle { background: #b9b19e; }
+
+.nb-head { border-bottom: none; padding-bottom: 2px; }
+.nb-title { font-family: var(--sans); font-size: 16.5px; font-weight: 900; letter-spacing: .02em; }
+.nb-count { color: var(--chat-h); }
+.nb-lead { margin: 4px 0 8px; font-size: 11px; }
+.nb-cat { margin-top: 10px; }
+.nb-cat-h { justify-content: center; gap: 6px; border-bottom: none; margin: 0 0 2px; padding: 0; font-size: 10.5px; color: #55615a; }
+.nb-cat-h span { background: rgba(255, 253, 245, .8); border: 1px solid rgba(215, 207, 187, .7); border-radius: 999px; padding: 1px 12px; }
+.nb-cat-h small { font-size: 10px; }
+details.nb-item.memo-bubble {
+  display: block; width: fit-content; max-width: 88%; margin: 6px 0 0 auto;
+  background: var(--chat-out); border: 1px solid var(--chat-out-line); border-bottom: 1px solid var(--chat-out-line);
+  border-radius: 16px 4px 16px 16px; padding: 8px 12px 9px;
+  font-size: 12.5px; font-weight: 700; color: #1d2a22;
+}
+details.nb-item.memo-bubble summary { justify-content: flex-start; gap: 6px; }
+details.nb-item.memo-bubble .nb-item-title { flex: 0 1 auto; color: #1d2a22; }
+details.nb-item.memo-bubble summary::after { color: #2f5d3f; }
+details.nb-item.memo-bubble p { font-size: 11.5px; line-height: 1.8; color: #24352b; margin: 5px 0 2px; }
+.nb-locked-row { justify-content: center; }
+.nb-locked-label { width: 100%; text-align: center; }
+.nb-lock { background: rgba(255, 253, 245, .6); border-radius: 999px; padding: 1px 9px; }
+
+.cast-item {
+  align-items: center; background: #fbf8ee; border: 1px solid var(--chat-card-line);
+  border-bottom: 1px solid var(--chat-card-line); border-radius: 14px; padding: 9px 11px; margin-top: 8px;
+}
+.cast-face { width: 46px; height: 46px; }
+.cast-item.locked { background: #f0ebdd; }
+
+.howto-title { font-family: var(--sans); font-size: 16.5px; font-weight: 900; letter-spacing: .02em; margin: 0 0 8px; }
+ul.howto-list.chat-feed { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.howto-list li.howto-msg { display: flex; gap: 7px; align-items: flex-start; padding: 0; border-bottom: none; font-size: inherit; line-height: inherit; font-weight: inherit; color: inherit; }
+.howto-list li.howto-msg:first-child { border-top: none; }
+.howto-msg .chat-col { flex: 1; min-width: 0; max-width: calc(100% - 45px); }
+.howto-msg .howto-bubble { display: flex; gap: 7px; align-items: flex-start; width: 100%; font-size: 12px; line-height: 1.75; font-weight: 600; }
+.howto-list .howto-msg .num { flex: none; width: 20px; height: 20px; border-radius: 50%; border: none; background: var(--chat-h); color: #fff; font-size: 10.5px; margin-top: 2px; }
+.howto-list b { color: var(--ink); }
+.howto-ranks { margin-top: 12px; padding: 5px 11px; background: #fbf8ee; border: 1px solid var(--chat-card-line); border-radius: 14px; }
+.howto-rank { padding: 4px 0; }
+
+.goal-kicker { font-size: 10px; }
+.goal-ending { border-radius: 4px 16px 16px 16px; }
+.goal-stats { border-top: 1px solid var(--chat-card-line); }
+
+@media (max-width: 340px) {
+  .room-title small { display: none; }
+  .chat-bubble { font-size: 13px; padding: 8px 11px; }
+  .spk-text.chat-bubble { font-size: 13px; }
+  .chat-avatar { width: 34px; height: 34px; }
+  .msg-in .chat-col, .story-line.spk.msg-in .chat-col, .chat-report-msg .chat-col { max-width: calc(100% - 41px); }
+  .chat-msg { gap: 6px; }
+  .q-bubble .q-title { font-size: 15.5px; }
+  .chat-report-msg .report-title { font-size: 15.5px; }
+  .chat-report-msg .report-big b { font-size: 32px; }
+  .chat-nextbar { font-size: 15px; }
+  .story-chapter-title { font-size: 20px; }
+  .tab-lbl { font-size: 10px; }
+  .chat-replies .opt { padding: 9px 10px 9px 12px; }
+}
+
+/* 仕上げ：物語の選択結果と、差出人なしの問いの吹き出し */
+.story-outcome.chat-outcome {
+  display: flex; flex-direction: column; gap: 9px;
+  margin-top: 2px; padding: 0; border-left: none; background: none;
+}
+.story-outcome .outcome-kicker { font-size: 10px; text-align: right; }
+.story-outcome .outcome-choice.chat-bubble { margin-top: 0; gap: 5px; font-size: 13px; line-height: 1.6; }
+.story-outcome-card.chat-sys-card { padding: 9px 12px 10px; }
+.story-outcome .outcome-text { margin: 0; font-size: 12.5px; line-height: 1.75; }
+.story-outcome .report-tags { margin-top: 7px; gap: 3px 10px; }
+.story-outcome .report-tags .tag { white-space: normal; font-size: 10.5px; }
+.chat-q .msg-narr .chat-col { flex: 1; width: 100%; max-width: 100%; margin-left: 0; }
+.goal-ending { border-radius: 4px 18px 18px 18px; box-shadow: 0 2px 0 rgba(34, 48, 60, .10); }
+
 </style>
 </head>
 <body>
@@ -632,21 +976,22 @@ details.nb-item[open] summary::after { content: '−'; }
   <section id="title-screen">
     <div class="hazard"></div>
     <div class="title-body">
-      <div class="title-stamp">保線日報</div>
+      <div class="title-stamp">現場連絡帳</div>
       <div class="title-badge" id="title-badge"></div>
-      <div class="title-kicker">RAILWAY MAINTENANCE GAME</div>
+      <div class="title-kicker">RAILWAY MAINTENANCE CHAT</div>
       <h1 class="title-main">線路メンテ<br>経営記</h1>
-      <p class="title-sub">1日1つの判断と物語で、線路を守る会社を30日そだてよう。</p>
+      <p class="title-sub">トークと返事で進む、線路を守る会社の30日間。</p>
       <div class="title-buttons" id="title-buttons"></div>
-      <div class="title-foot">スマホ・PC両対応 ｜ 自動保存 ｜ 手帳・人物名鑑つき</div>
+      <div class="title-foot">スマホ・PC両対応 ｜ 自動保存 ｜ 保線手帳・人物名鑑つき</div>
     </div>
     <div class="title-deco" id="title-deco"></div>
   </section>
 
-  <!-- ゲーム画面（1画面だけ） -->
+  <!-- ゲーム画面（チャット画面） -->
   <section id="game" class="hidden">
     <header id="hud"></header>
     <main id="view" aria-live="polite"></main>
+    <nav id="tabbar" aria-label="メニュー"></nav>
   </section>
 
   <!-- ボトムシート -->
@@ -3656,7 +4001,7 @@ details.nb-item[open] summary::after { content: '−'; }
   var OLD_KEYS = ['rail-maint-keiei-v2', 'rail-maint-keiei-v1'];
 
   function $(sel) { return document.querySelector(sel); }
-  var viewEl, hudEl, overlayEl, sheetEl, titleEl, toastEl;
+  var viewEl, hudEl, tabEl, overlayEl, sheetEl, titleEl, toastEl;
 
   var S = null;
   var last = null;   // 直前の結果 { report, evening, eveningOnly }
@@ -3745,7 +4090,7 @@ details.nb-item[open] summary::after { content: '−'; }
       html += '<button class="btn big" data-act="title-continue"><span>▶ つづきから</span><span class="big-sub">' + sv.day + '日目・所持金 ' + fmt(sv.money) + '・安全 ★' + E.starText(sv.rep) + '</span></button>';
       html += '<button class="btn sec" data-act="title-new">はじめから</button>';
     } else {
-      html += '<button class="btn big" data-act="title-new"><span>▶ はじめから</span><span class="big-sub">1日1つの判断と物語で、30日そだてよう</span></button>';
+      html += '<button class="btn big" data-act="title-new"><span>▶ はじめから</span><span class="big-sub">トークと返事で、30日そだてよう</span></button>';
     }
     html += '<div class="title-subbtns">' +
       '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>' +
@@ -3776,7 +4121,7 @@ details.nb-item[open] summary::after { content: '−'; }
   }
 
   // ============================================================
-  // HUD（日報のヘッダー：DAY・所持金・安全）
+  // HUD（チャット画面のヘッダー：ルーム名・DAY・所持金・安全）
   // ============================================================
   function renderHUD() {
     var dayShown = S.day;
@@ -3784,6 +4129,11 @@ details.nb-item[open] summary::after { content: '−'; }
     else if (last && last.eveningOnly) dayShown = last.eveningOnly.day;
     var done = Math.min(100, Math.round(((dayShown - 1) / E.CFG.goalDays) * 100));
     hudEl.innerHTML =
+      '<div class="chat-appbar">' +
+        '<span class="room-avatar">🚆</span>' +
+        '<div class="room-title"><b>ひばり野保線 現場トーク</b><small>現場の連絡</small></div>' +
+        '<span class="room-mark">保線</span>' +
+      '</div>' +
       '<div class="hud-row">' +
         '<div class="hud-pill day"><span class="pill-unit">DAY</span><b>' + dayShown + '</b></div>' +
         '<div class="hud-pill money"><span class="pill-unit">所持金</span><b>' + fmt(S.money) + '</b></div>' +
@@ -3792,9 +4142,58 @@ details.nb-item[open] summary::after { content: '−'; }
       '<div class="hud-bar"><i style="width:' + done + '%"></i></div>';
   }
 
+  // 画面下のタブバー（チャットアプリのメニュー）
+  function renderTabbar() {
+    if (!tabEl || !S) return;
+    tabEl.innerHTML =
+      '<button type="button" class="link-btn tab" data-act="notebook"><span class="tab-ico">📒</span><span class="tab-lbl">保線手帳<small>' + learnedCount() + ' / ' + E.MEMOS.length + '</small></span></button>' +
+      '<button type="button" class="link-btn tab" data-act="open-cast"><span class="tab-ico">👥</span><span class="tab-lbl">人物名鑑</span></button>' +
+      '<button type="button" class="link-btn tab" data-act="open-title"><span class="tab-ico">🏠</span><span class="tab-lbl">タイトル</span></button>';
+  }
+
+  // ============================================================
+  // チャット風の部品（メッセージ・吹き出し・システムカード）
+  // ============================================================
+  function spkOf(who) {
+    return (E.SPEAKERS && E.SPEAKERS[who]) || { name: who, role: '' };
+  }
+  function faceHTML(who) {
+    if (I.face) return I.face(who, '');
+    return '';
+  }
+  function chatAvatarHTML(who) {
+    return '<div class="spk-face chat-avatar">' + faceHTML(who) + '</div>';
+  }
+  // 相手からのメッセージ（顔アイコン＋名前＋吹き出し）。bubbleCls に 'none' を渡すと中身をそのまま吹き出し扱いにする
+  function chatInHTML(who, inner, bubbleCls, msgCls) {
+    var sp = spkOf(who);
+    var body = bubbleCls === 'none' ? inner : '<div class="chat-bubble ' + (bubbleCls || '') + '">' + inner + '</div>';
+    return '<div class="chat-msg msg-in who-' + who + (msgCls ? ' ' + msgCls : '') + '">' +
+      chatAvatarHTML(who) +
+      '<div class="chat-col">' +
+        '<div class="chat-who spk-name">' + sp.name + (sp.role ? '<small>' + sp.role + '</small>' : '') + '</div>' +
+        body +
+      '</div>' +
+    '</div>';
+  }
+  // 自分（社長）のメッセージ（右側の緑の吹き出し）
+  function chatOutHTML(inner, bubbleCls, name) {
+    var sp = spkOf('you');
+    return '<div class="chat-msg msg-out who-you">' +
+      '<div class="chat-col">' +
+        '<div class="chat-who spk-name">' + (name || sp.name) + '</div>' +
+        '<div class="chat-bubble ' + (bubbleCls || '') + '">' + inner + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function chatDaySepHTML(text, night) {
+    return '<div class="chat-daysep' + (night ? ' night' : '') + '"><span>' + text + '</span></div>';
+  }
+
   function render(keepScroll) {
     var st = viewEl.scrollTop;
     renderHUD();
+    renderTabbar();
     var sc = (!last && S.phase === 'story') ? E.getStory(S) : null;
     if (sc) {
       // 同じ日の物語を開き直したときは続きから。選択ずみで再開したときは結果まで開いておく
@@ -3842,7 +4241,7 @@ details.nb-item[open] summary::after { content: '−'; }
       '<span class="' + (m.levels.structure > 0 ? 'on' : '') + '">構造物 <b>Lv' + m.levels.structure + '</b></span>' +
       '<span class="' + (m.levels.safety > 0 ? 'on' : '') + '">安全管理 <b>Lv' + m.levels.safety + '</b></span>' +
       (S.cert ? '<span class="cert">🎓 軌道整備士</span>' : '');
-    return '<section class="state3">' +
+    return '<section class="state3 chat-sys-card">' +
         '<div class="st">' +
           '<div class="st-top"><span class="st-k">信頼</span><b class="st-v blue">' + trust + '</b></div>' +
           '<div class="st-bar"><i style="width:' + Math.min(100, trust) + '%"></i></div>' +
@@ -3877,13 +4276,13 @@ details.nb-item[open] summary::after { content: '−'; }
       text = '今日は<b>特別な出来事</b>が起きた。落ち着いて判断しよう。';
       if (S.fatigue >= 70) text += '<span class="warn-in">つかれ ' + Math.round(S.fatigue) + '%・事故に注意</span>';
     }
-    return '<div class="c-info">' + wxRow +
+    return '<div class="c-info chat-sys-card">' + wxRow +
         '<div class="c-row"><span class="c-k">' + label + '</span><span class="c-v">' + text + '</span></div>' +
       '</div>';
   }
 
   function eveningInfoHTML() {
-    return '<div class="c-info"><div class="c-row"><span class="c-k">今夜</span><span class="c-v">夜 ・ <b>会社の決断</b>。今日の成果を、明日につながる力に変えよう。</span></div></div>';
+    return '<div class="c-info chat-sys-card"><div class="c-row"><span class="c-k">今夜</span><span class="c-v">夜 ・ <b>会社の決断</b>。今日の成果を、明日につながる力に変えよう。</span></div></div>';
   }
 
   // ---------- 今日のひとくせ（その日だけの現場条件） ----------
@@ -3891,7 +4290,7 @@ details.nb-item[open] summary::after { content: '−'; }
     if (dec.kind !== 'field' || !E.quirkOf) return '';
     var q = E.quirkOf(S);
     if (!q) return '';
-    return '<div class="quirk"><span class="quirk-k">🃏 今日のひとくせ</span>' +
+    return '<div class="quirk chat-sys-card"><span class="quirk-k">🃏 今日のひとくせ</span>' +
       '<span class="quirk-name">' + q.emoji + ' ' + q.name + '</span>' +
       '<span class="quirk-desc">' + q.desc + '</span></div>';
   }
@@ -3909,7 +4308,7 @@ details.nb-item[open] summary::after { content: '−'; }
     if (w.state === 'cleared') right = '<span class="wg-stamp">達成！</span>';
     else if (w.state === 'failed') right = '<span class="wg-stamp ng">失敗</span>';
     else right = '<span class="wg-count">' + fmtWeekVal(w.progress, w.unit) + ' / ' + fmtWeekVal(w.target, w.unit) + '</span>';
-    return '<section class="week-goal' + (w.state === 'cleared' ? ' cleared' : w.state === 'failed' ? ' failed' : '') + '">' +
+    return '<section class="week-goal chat-sys-card' + (w.state === 'cleared' ? ' cleared' : w.state === 'failed' ? ' failed' : '') + '">' +
       '<div class="wg-head"><span class="wg-kicker">🎯 今週の重点目標</span><span class="wg-day">第' + w.n + '週 ・ ' + w.dayInWeek + '/' + w.weekDays + '日目</span></div>' +
       '<div class="wg-main"><span class="wg-emoji">' + w.emoji + '</span><span class="wg-title">' + w.title + '</span>' + right + '</div>' +
       '<div class="wg-bar"><i style="width:' + (w.state === 'cleared' ? 100 : Math.round(ratio * 100)) + '%"></i></div>' +
@@ -3977,15 +4376,30 @@ details.nb-item[open] summary::after { content: '−'; }
     '</button>';
   }
 
-  function decisionSectionHTML(dec, act) {
+  // 問い（今日の現場・特別な出来事・会社の決断・物語の選択）をチャットの吹き出しで出す
+  function questionBubbleHTML(dec) {
     var isEvening = dec.phase === 'evening';
     var ico = isEvening ? '🌙' : (dec.kind === 'event' ? '📌' : '📋');
     var tagText = isEvening ? '会社の決断' : (dec.kind === 'event' ? '特別な出来事' : '本日の判断');
-    return '<section class="question' + (isEvening ? ' evening' : '') + '">' +
-      '<div class="q-head"><span class="q-tag">' + ico + ' ' + tagText + '</span><span class="q-day">' + dec.options.length + '択から選ぶ</span></div>' +
+    var head = '<div class="q-head"><span class="q-tag">' + ico + ' ' + tagText + '</span><span class="q-day">' + dec.options.length + '択から選ぶ</span></div>' +
       '<h2 class="q-title">' + dec.title + '</h2>' +
-      '<p class="q-text">' + dec.text + '</p>' +
-      '<div class="offers">' + dec.options.map(function (o) { return optionButtonHTML(o, act); }).join('') + '</div>' +
+      '<p class="q-text">' + dec.text + '</p>';
+    if (dec.kind === 'event') {
+      return '<div class="chat-msg msg-in msg-narr q-event">' +
+        '<div class="chat-col"><div class="q-bubble chat-bubble">' + head + '</div></div></div>';
+    }
+    // ふつうの日の現場と夜の決断は、現場監督の岩田さんからのメッセージ
+    return chatInHTML('iwata', head, 'q-bubble', 'chat-q-msg');
+  }
+
+  function decisionSectionHTML(dec, act) {
+    var isEvening = dec.phase === 'evening';
+    return '<section class="question' + (isEvening ? ' evening' : '') + ' chat-q">' +
+      questionBubbleHTML(dec) +
+      '<div class="offers chat-replies">' +
+        '<div class="replies-label">▼ 返事をえらぶ</div>' +
+        dec.options.map(function (o) { return optionButtonHTML(o, act); }).join('') +
+      '</div>' +
     '</section>';
   }
 
@@ -3993,28 +4407,39 @@ details.nb-item[open] summary::after { content: '−'; }
     var dec = E.getDecision(S);
     var m = E.calc(S);
     if (dec.phase === 'evening') {
-      return stateHTML(m) + eveningInfoHTML() + decisionSectionHTML(dec, 'choose-evening') + pageFootHTML();
+      return '<div class="chat chat-day chat-day-evening">' +
+        chatDaySepHTML('🌙 夜 ・ 会社の決断', true) +
+        stateHTML(m) + eveningInfoHTML() + decisionSectionHTML(dec, 'choose-evening') +
+      '</div>';
     }
-    return stateHTML(m) + todayInfoHTML(dec, m) + quirkHTML(dec) + weekGoalHTML(E.currentWeekInfo(S)) + decisionSectionHTML(dec, 'choose') + pageFootHTML();
+    return '<div class="chat chat-day">' +
+      chatDaySepHTML('DAY ' + S.day + ' ・ 昼 ・ ' + m.weather.label) +
+      stateHTML(m) + todayInfoHTML(dec, m) + quirkHTML(dec) + weekGoalHTML(E.currentWeekInfo(S)) +
+      decisionSectionHTML(dec, 'choose') +
+    '</div>';
   }
 
   // ============================================================
-  // 物語（朝の場面）：台詞を読み進め、要所で「物語の選択」→ 今日の判断へ
+  // 物語（朝の場面）：チャットのトークとして台詞を読み進め、
+  // 要所で「物語の選択」→ 今日の判断へ
   // ============================================================
-  function faceHTML(who) {
-    if (I.face) return I.face(who, '');
-    return '';
-  }
-
   function storyLineHTML(l, isNew) {
     if (l.who === 'n') {
-      return '<div class="story-line narr' + (isNew ? ' new' : '') + '"><p>' + l.text + '</p></div>';
+      return '<div class="story-line narr chat-sys' + (isNew ? ' new' : '') + '"><p>' + l.text + '</p></div>';
     }
-    return '<div class="story-line spk who-' + l.who + (isNew ? ' new' : '') + '">' +
-      '<div class="spk-face">' + faceHTML(l.who) + '</div>' +
-      '<div class="spk-body">' +
-        '<div class="spk-name">' + l.name + '<small>' + l.role + '</small></div>' +
-        '<p class="spk-text">' + l.text + '</p>' +
+    if (l.who === 'you') {
+      return '<div class="story-line spk msg-out who-you' + (isNew ? ' new' : '') + '">' +
+        '<div class="chat-col">' +
+          '<div class="spk-name chat-who">' + l.name + '<small>' + l.role + '</small></div>' +
+          '<p class="spk-text chat-bubble">' + l.text + '</p>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="story-line spk msg-in who-' + l.who + (isNew ? ' new' : '') + '">' +
+      '<div class="spk-face chat-avatar">' + faceHTML(l.who) + '</div>' +
+      '<div class="chat-col">' +
+        '<div class="spk-name chat-who">' + l.name + '<small>' + l.role + '</small></div>' +
+        '<p class="spk-text chat-bubble">' + l.text + '</p>' +
       '</div>' +
     '</div>';
   }
@@ -4023,8 +4448,8 @@ details.nb-item[open] summary::after { content: '−'; }
     var lines = sc.lines;
     var shown = Math.max(1, Math.min(storyIdx, lines.length));
     var allShown = shown >= lines.length;
-    var html = '<section class="story" data-chapter="' + sc.chapter + '">';
-    html += '<header class="story-head">' +
+    var html = '<section class="story chat chat-story" data-chapter="' + sc.chapter + '">';
+    html += '<header class="story-head chat-roomhead">' +
         '<div class="story-ch"><span class="story-ch-label">' + sc.chapterTitle + '</span><span class="story-ch-no">' + sc.sceneNo + ' / ' + sc.sceneTotal + '</span></div>' +
         '<div class="story-meta"><span class="story-day">DAY ' + sc.day + '</span><span class="story-place">' + sc.place + '</span></div>' +
       '</header>';
@@ -4035,43 +4460,58 @@ details.nb-item[open] summary::after { content: '−'; }
         '<p class="story-chapter-sub">' + sc.chapterSub + '</p>' +
       '</div>';
     }
-    html += '<div class="story-log"' + (!allShown ? ' data-act="story-next"' : '') + '>';
+    html += chatDaySepHTML('DAY ' + sc.day + ' ・ 朝');
+    html += '<div class="story-log chat-feed"' + (!allShown ? ' data-act="story-next"' : '') + '>';
     for (var i = 0; i < shown; i++) html += storyLineHTML(lines[i], i === shown - 1);
     html += '</div>';
 
     if (!allShown) {
-      html += '<button type="button" class="btn big story-next-btn" data-act="story-next">' +
-        '<span>▼ つづきを読む</span><span class="big-sub">タップで次の台詞へ（' + shown + ' / ' + lines.length + '）</span></button>';
+      html += '<button type="button" class="btn big story-next-btn chat-more" data-act="story-next">' +
+        '<span>▼ つづきを読む</span><span class="big-sub">タップで次のメッセージへ（' + shown + ' / ' + lines.length + '）</span></button>';
     } else if (sc.picked) {
       html += storyOutcomeHTML(sc.picked);
-      html += '<button type="button" class="btn big story-done-btn" data-act="story-done">' +
-        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">物語を終えて、今日の現場へ</span></button>';
+      html += '<button type="button" class="btn big story-done-btn chat-nextbar" data-act="story-done">' +
+        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">トークを終えて、今日の現場へ</span></button>';
     } else if (sc.choice) {
       html += storyChoiceHTML(sc.choice);
     } else {
-      html += '<button type="button" class="btn big story-done-btn" data-act="story-done">' +
-        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">物語を終えて、今日の現場へ</span></button>';
+      html += '<button type="button" class="btn big story-done-btn chat-nextbar" data-act="story-done">' +
+        '<span>▶ 今日の判断へ（DAY ' + sc.day + '）</span><span class="big-sub">トークを終えて、今日の現場へ</span></button>';
     }
-    html += pageFootHTML();
     html += '</section>';
     return html;
   }
 
   function storyChoiceHTML(choice) {
-    return '<section class="question story-choice">' +
-      '<div class="q-head"><span class="q-tag">📖 物語の選択</span><span class="q-day">' + choice.options.length + '択から選ぶ</span></div>' +
-      '<h2 class="q-title">' + choice.title + '</h2>' +
-      '<p class="q-text">' + choice.text + '</p>' +
-      '<div class="offers">' + choice.options.map(function (o) { return optionButtonHTML(o, 'story-choice'); }).join('') + '</div>' +
+    return '<section class="question story-choice chat-q q-story">' +
+      '<div class="chat-msg msg-in msg-narr">' +
+        '<div class="chat-col">' +
+          '<div class="q-bubble chat-bubble">' +
+            '<div class="q-head"><span class="q-tag">📖 物語の選択</span><span class="q-day">' + choice.options.length + '択から選ぶ</span></div>' +
+            '<h2 class="q-title">' + choice.title + '</h2>' +
+            '<p class="q-text">' + choice.text + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="offers chat-replies">' +
+        '<div class="replies-label">▼ 返事をえらぶ</div>' +
+        choice.options.map(function (o) { return optionButtonHTML(o, 'story-choice'); }).join('') +
+      '</div>' +
     '</section>';
   }
 
   function storyOutcomeHTML(p) {
-    return '<section class="story-outcome">' +
-      '<div class="outcome-kicker">📖 あなたの選択</div>' +
-      '<div class="outcome-choice"><span class="outcome-emoji">' + p.emoji + '</span><span>' + p.label + '</span></div>' +
-      '<p class="outcome-text">' + p.result + '</p>' +
-      (p.chips && p.chips.length ? '<div class="report-tags">' + p.chips.map(function (c) { return tagHTML(c.text, c.tone); }).join('') + '</div>' : '') +
+    return '<section class="story-outcome chat-outcome">' +
+      '<div class="chat-msg msg-out who-you">' +
+        '<div class="chat-col">' +
+          '<div class="outcome-kicker">📖 あなたの選択</div>' +
+          '<div class="outcome-choice chat-bubble"><span class="outcome-emoji">' + p.emoji + '</span><span>' + p.label + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="chat-sys-card story-outcome-card">' +
+        '<p class="outcome-text">' + p.result + '</p>' +
+        (p.chips && p.chips.length ? '<div class="report-tags">' + p.chips.map(function (c) { return tagHTML(c.text, c.tone); }).join('') + '</div>' : '') +
+      '</div>' +
     '</section>';
   }
 
@@ -4127,13 +4567,16 @@ details.nb-item[open] summary::after { content: '−'; }
   }
 
   function chainHTML(list) {
-    return '<div class="chain-list">' + list.map(function (c) {
-      return '<div class="chain-item ' + c.tone + '"><span class="chain-ico">' + (c.tone === 'down' ? '⚠️' : '⛓') + '</span><span>' + c.text + '</span></div>';
-    }).join('') + '</div>';
+    return '<div class="chat-sys-card chain-card">' +
+      '<div class="sys-kicker">⛓ 成果の連鎖</div>' +
+      '<div class="chain-list">' + list.map(function (c) {
+        return '<div class="chain-item ' + c.tone + '"><span class="chain-ico">' + (c.tone === 'down' ? '⚠️' : '⛓') + '</span><span>' + c.text + '</span></div>';
+      }).join('') + '</div>' +
+    '</div>';
   }
 
   function lessonHTML(memo, kicker) {
-    return '<section class="lesson">' +
+    return '<section class="lesson chat-sys-card">' +
       '<div class="lesson-head">' +
         '<span class="lesson-kicker">' + kicker + '</span>' +
         '<span class="lesson-cat">【' + memo.cat + '】</span>' +
@@ -4149,7 +4592,7 @@ details.nb-item[open] summary::after { content: '−'; }
     if (er.delta.money !== 0) tags.push(tagHTML('所持金 ' + E.fmtDelta(er.delta.money) + '万円（' + Math.round(er.after.money) + '万円）', er.delta.money > 0 ? 'money' : 'cost'));
     if (er.delta.rep !== 0) tags.push(tagHTML('安全 ' + E.fmtDelta(er.delta.rep), er.delta.rep > 0 ? 'good' : 'bad'));
     if (er.delta.trust !== 0) tags.push(tagHTML('信頼 ' + E.fmtDelta(er.delta.trust) + '（' + Math.round(er.after.trust) + '）', er.delta.trust > 0 ? 'good' : 'bad'));
-    return '<section class="night-report' + (er.skipped ? ' skipped' : '') + '">' +
+    return '<section class="night-report chat-sys-card' + (er.skipped ? ' skipped' : '') + '">' +
       '<div class="night-kicker">🌙 会社の決断 ｜ 結果</div>' +
       '<div class="night-choice"><span class="night-emoji">' + er.emoji + '</span><span>' + er.label + '</span></div>' +
       '<p class="night-msg">' + er.msg + '</p>' +
@@ -4157,34 +4600,68 @@ details.nb-item[open] summary::after { content: '−'; }
     '</section>';
   }
 
+  // 今日の日報をチャットに送ってくる人（ふつうの現場は岩田さん、休養日はひなた、出来事はお知らせ）
+  function resultSpeaker(r) {
+    if (r.kind === 'event') return null;
+    if (r.resultKind === 'rest') return 'hinata';
+    return 'iwata';
+  }
+  // 日報のあとにひとこと返してくれるメッセージ
+  function resultReply(r) {
+    if (r.kind !== 'field') return null;
+    if (r.accident) return { who: 'hinata', text: '社長……大丈夫ですか。明日は安全第一でいきましょう。' };
+    if (r.nearMiss) return { who: 'iwata', text: 'ヒヤリハットで済んでよかった。記録を見直しておきましょう。' };
+    if (r.resultKind === 'rest') return { who: 'iwata', text: 'たまには休むのも仕事のうちです。明日に備えましょう。' };
+    var lines = [
+      '社長、おつかれさまでした！ 今日も無事に終わりましたね。',
+      '社長、おつかれさまです。現場のみんなもホッとしています。',
+      'おつかれさまです、社長！ 明日もこの調子でいきましょう。'
+    ];
+    return { who: 'hinata', text: lines[(r.day || 1) % lines.length] };
+  }
+
+  function resultMsgHTML(r) {
+    var speaker = resultSpeaker(r);
+    if (speaker) return chatInHTML(speaker, reportHTML(r), 'none', 'chat-report-msg');
+    return '<div class="chat-msg msg-in msg-narr chat-report-msg"><div class="chat-col">' + reportHTML(r) + '</div></div>';
+  }
+
   function viewResult() {
     var r = last.report;
     var er = last.evening || last.eveningOnly || null;
-    var html = '';
+    var html = '<div class="chat chat-result">';
     if (r) {
-      html += reportHTML(r);
-      if (r.contract) html += contractNoteHTML(r.contract);
+      html += chatDaySepHTML('DAY ' + r.day + ' ・ 夕方');
+      // あなたが送った返事
+      var choiceTxt = (r.emoji ? r.emoji + ' ' : '') + (r.choiceLabel || r.name);
+      html += chatOutHTML(choiceTxt, 'chat-choice-bubble');
+      // 現場からの日報メッセージ
+      html += resultMsgHTML(r);
+      var rp = resultReply(r);
+      if (rp) html += chatInHTML(rp.who, '<p class="chat-line-text">' + rp.text + '</p>', '');
+      if (r.contract) html += '<div class="chat-sys-card">' + contractNoteHTML(r.contract) + '</div>';
       if (r.chain && r.chain.length) html += chainHTML(r.chain);
-      if (r.week) html += weekNoteHTML(r.week);
+      if (r.week) html += '<div class="chat-sys-card week-card">' + weekNoteHTML(r.week) + '</div>';
       if (r.memo) html += lessonHTML(r.memo, '今日の学び');
     }
     if (er) {
+      html += chatDaySepHTML('🌙 夜 ・ 会社の決断', true);
       html += nightReportHTML(er);
       if (er.chain && er.chain.length) html += chainHTML(er.chain);
       if (er.memo) html += lessonHTML(er.memo, '会社の学び');
     }
     if (r && r.evening && !last.evening) {
-      html += '<div class="night-sep"><span>夜</span></div>';
+      html += chatDaySepHTML('🌙 夜 ・ 会社の決断', true);
       html += decisionSectionHTML(r.evening, 'choose-evening');
     } else {
-      var goal = (er && er.goal) || (r && r.goal) || null;
+      var goal = (er && er.goal) || (r && r.goal) || (last.eveningOnly && last.eveningOnly.goal) || null;
       if (goal) {
-        html += '<button type="button" class="btn big next-btn" data-act="show-goal"><span>🏁 成績はっぴょうを見る</span><span class="big-sub">30日間の売上と覚えた保線メモをチェック</span></button>';
+        html += '<button type="button" class="btn big next-btn chat-nextbar" data-act="show-goal"><span>🏁 成績はっぴょうを見る</span><span class="big-sub">30日間の売上と覚えた保線メモをチェック</span></button>';
       } else {
-        html += '<button type="button" class="btn big next-btn" data-act="next-day"><span>▶ つぎの日へ（' + S.day + '日目）</span><span class="big-sub">つぎの判断へワンタップ</span></button>';
+        html += '<button type="button" class="btn big next-btn chat-nextbar" data-act="next-day"><span>▶ つぎの日へ（' + S.day + '日目）</span><span class="big-sub">つぎのトークへワンタップ</span></button>';
       }
     }
-    html += pageFootHTML();
+    html += '</div>';
     return html;
   }
 
@@ -4207,8 +4684,8 @@ details.nb-item[open] summary::after { content: '−'; }
   function showGoal(g) {
     var tiers = E.RANKS.filter(function (r) { return isFinite(r.min); }).map(function (r) { return r.rank + ' ' + fmt(r.min); }).join(' ／ ');
     var html = '<div class="sheet-handle"></div>' +
-      '<div class="goal">' +
-        '<div class="goal-kicker">竣工報告書 ｜ 30日間の物語、おつかれさま</div>' +
+      '<div class="sheet-chat goal-sheet"><div class="goal">' +
+        '<div class="goal-kicker">🏁 竣工報告書 ｜ 30日間のトーク、おつかれさま</div>' +
         endingHTML(g.ending) +
         '<div class="goal-sep"><span>経営の成績</span></div>' +
         '<div class="goal-top">' +
@@ -4231,7 +4708,7 @@ details.nb-item[open] summary::after { content: '−'; }
         '<div class="goal-next">ランクの目安：' + tiers + '</div>' +
         '<button class="btn big" data-act="goal-continue"><span>▶ このままつづける</span></button>' +
         '<button class="btn ghost" data-act="goal-title">タイトルへ</button>' +
-      '</div>';
+      '</div></div>';
     openSheet(html, false);
   }
 
@@ -4244,8 +4721,9 @@ details.nb-item[open] summary::after { content: '−'; }
     E.MEMOS.forEach(function (m) { if (learned[m.id]) got++; });
     var cats = ['軌道', '構造物', '安全', 'しくみ', '天気・災害', '会社'];
     var html = '<div class="sheet-handle"></div>' +
+      '<div class="sheet-chat nb-sheet">' +
       '<div class="nb-head"><div class="nb-title">📒 保線手帳</div><div class="nb-count">覚えたメモ <b>' + got + '</b> / ' + total + '</div></div>' +
-      '<p class="nb-lead">現場で判断するたびに、鉄道保全の知識が1つずつ手に入ります。タイトルをタップすると、メモを読み返せます。</p>';
+      '<p class="nb-lead">現場で返事をするたびに、鉄道保全の知識が1つずつ「自分メモ」に届きます。タイトルをタップすると、メモを読み返せます。</p>';
     cats.forEach(function (cat) {
       var items = E.MEMOS.filter(function (m) { return m.cat === cat; });
       if (!items.length) return;
@@ -4253,7 +4731,7 @@ details.nb-item[open] summary::after { content: '−'; }
       html += '<div class="nb-cat"><div class="nb-cat-h"><span>' + cat + '</span><small>' + gotCat + ' / ' + items.length + '</small></div>';
       items.forEach(function (m) {
         if (learned[m.id]) {
-          html += '<details class="nb-item"><summary><span class="nb-item-title">' + m.title + '</span></summary><p>' + m.body + '</p></details>';
+          html += '<details class="nb-item memo-bubble"><summary><span class="nb-item-title">' + m.title + '</span></summary><p>' + m.body + '</p></details>';
         }
       });
       var locked = items.length - gotCat;
@@ -4264,20 +4742,21 @@ details.nb-item[open] summary::after { content: '−'; }
       }
       html += '</div>';
     });
-    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
+    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div></div>';
     openSheet(html, false);
   }
 
   // ============================================================
-  // 登場人物（物語で出会った人たち）
+  // 登場人物（トークで出会った人たち＝連絡先リスト）
   // ============================================================
   function showCast() {
     var day = S ? S.day : (loadSave() ? loadSave().day : 1);
     var chars = E.CHARACTERS || [];
     var known = chars.filter(function (c) { return day >= c.unlockDay; }).length;
     var html = '<div class="sheet-handle"></div>' +
+      '<div class="sheet-chat cast-sheet">' +
       '<div class="nb-head"><div class="nb-title">👥 登場人物</div><div class="nb-count">出会った人 <b>' + known + '</b> / ' + chars.length + '</div></div>' +
-      '<p class="nb-lead">「ひばり野保線」の30日間の物語に登場する人たち。物語を進めると、出会った人がここに増えていきます。</p>';
+      '<p class="nb-lead">「ひばり野保線」のトークに登場する人たち。トークを進めると、出会った人がここに増えていきます。</p>';
     chars.forEach(function (c) {
       var sp = E.SPEAKERS[c.id] || { name: c.id, role: '' };
       if (day >= c.unlockDay) {
@@ -4292,34 +4771,46 @@ details.nb-item[open] summary::after { content: '−'; }
         '</div>';
       }
     });
-    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
+    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div></div>';
     openSheet(html, false);
   }
 
   // ============================================================
-  // あそびかた・確認シート
+  // あそびかた（ひなたと岩田さんのトークで説明）
   // ============================================================
   function showHowto() {
     var ranks = E.RANKS.map(function (r) {
       var minTxt = r.rank === 'D' ? fmt(E.RANKS[E.RANKS.length - 2].min) + '未満' : fmt(r.min) + '以上';
       return '<div class="howto-rank"><span class="rl ' + r.rank + '">' + r.rank + '</span><span class="rt">' + r.title + '</span><span class="rm">' + minTxt + '</span></div>';
     }).join('');
+    var steps = [
+      ['hinata', '毎日の朝は、みんなとの<b>トーク</b>からはじまるよ。「▼ つづきを読む」でメッセージを読み進めよう。要所で出てくる<b>📖物語の選択</b>は、選んだ内容が物語のフラグになって、<b>30日目の結末</b>が変わるんだ。'],
+      ['hinata', 'トークのあとは、今日の<b>「1つの判断」</b>。チャットに届いた2〜3この返事から、いちばん良いと思うものをタップしよう。選ぶとすぐに日報と<b>保線メモ</b>が届くよ。'],
+      ['iwata', '結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>だ。'],
+      ['iwata', 'つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるから、無理は禁物だ。事故ると売上・安全★・信頼が大きくダウンするぞ。'],
+      ['hinata', '日によって、夜に<b>🌙会社の決断</b>の連絡が来るよ（契約・新しい工事・設備投資）。これも2〜3この返事から選ぶだけなんだ。'],
+      ['hinata', '3日ごとに<b>特別な出来事</b>が起きるよ。天気は明日の分まで予報でわかるんだ。雨の日は屋外が不利で、🚇トンネル点検は雨に強いの。'],
+      ['hinata', 'ふつうの日は<b>🃏今日のひとくせ</b>（猛暑・急な雨・取材など）がつくことがあるよ。効果は返事の数字に反映されるから、いつもとちがう現場の顔を見て選ぼう。'],
+      ['iwata', '7日ごとに<b>🎯今週の重点目標</b>が出る。達成すると所持金や信頼などのボーナスだ。週ごとにちがう目標に合わせて立ち回れ。'],
+      ['hinata', '📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまるよ。画面下のタブからいつでも読み返せるんだ。'],
+      ['hinata', '<b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まるよ。その後は「このままつづける」でエンドレスに遊べるんだ。']
+    ];
+    var li = steps.map(function (st, i) {
+      var sp = spkOf(st[0]);
+      return '<li class="howto-msg chat-msg msg-in who-' + st[0] + '">' +
+        chatAvatarHTML(st[0]) +
+        '<div class="chat-col">' +
+          '<div class="chat-who spk-name">' + sp.name + '<small>' + sp.role + '</small></div>' +
+          '<div class="howto-bubble chat-bubble"><span class="num">' + (i + 1) + '</span><div>' + st[1] + '</div></div>' +
+        '</div>' +
+      '</li>';
+    }).join('');
     var html = '<div class="sheet-handle"></div>' +
+      '<div class="sheet-chat howto">' +
       '<div class="howto-title">📖 あそびかた</div>' +
-      '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div>毎日の朝は<b>物語の場面</b>からはじまる。「▼ つづきを読む」で台詞を読み進めよう。要所で出てくる<b>📖物語の選択</b>は、選んだ内容が物語のフラグになって、<b>30日目の結末</b>が変わるよ。</div></li>' +
-        '<li><span class="num">2</span><div>物語のあと、今日の<b>「1つの判断」</b>。2〜3この選択肢から、いちばん良いと思うものをタップしよう。選ぶとすぐに結果と<b>保線メモ</b>が出るよ。</div></li>' +
-        '<li><span class="num">3</span><div>結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>！</div></li>' +
-        '<li><span class="num">4</span><div>つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるので、無理は禁物。事故ると売上・安全★・信頼が大きくダウンするよ。</div></li>' +
-        '<li><span class="num">5</span><div>日によって、夜に<b>🌙会社の決断</b>がある（契約・新しい工事・設備投資）。これも2〜3この選択肢から選ぶだけ。</div></li>' +
-        '<li><span class="num">6</span><div>3日ごとに<b>特別な出来事</b>が起きる。天気は明日の分まで予報でわかる。雨の日は屋外が不利で、🚇トンネル点検は雨に強いよ。</div></li>' +
-        '<li><span class="num">7</span><div>ふつうの日は<b>🃏今日のひとくせ</b>（猛暑・急な雨・取材など）がつくことがある。効果は選択肢の数字に反映されるので、いつもとちがう現場の顔を見て選ぼう。</div></li>' +
-        '<li><span class="num">8</span><div>7日ごとに<b>🎯今週の重点目標</b>が出る。達成すると所持金や信頼などのボーナス！ 週ごとにちがう目標に合わせて立ち回ろう。</div></li>' +
-        '<li><span class="num">9</span><div>📒<b>保線手帳</b>には覚えた鉄道保全のメモ、👥<b>人物名鑑</b>には出会った人たちがたまる。いつでも開いて読み返せるよ。</div></li>' +
-        '<li><span class="num">10</span><div><b>30日目</b>に物語の結末とランクはっぴょう！ ランクは30日間の売上で決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
-      '</ul>' +
+      '<ul class="howto-list chat-feed">' + li + '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
-      '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
+      '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div></div>';
     openSheet(html, true);
   }
 
@@ -4434,6 +4925,7 @@ details.nb-item[open] summary::after { content: '−'; }
   function init() {
     viewEl = $('#view');
     hudEl = $('#hud');
+    tabEl = $('#tabbar');
     overlayEl = $('#overlay');
     sheetEl = $('#sheet');
     titleEl = $('#title-screen');
