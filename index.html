@@ -474,6 +474,34 @@ button { font-family: inherit; }
   box-shadow: 0 1px 2px rgba(30, 70, 110, .3);
 }
 .offer-card.rest.selected .offer-check { background: #3d8f60; }
+
+/* --- ボタンの下にそのまま出す1日の結果 --- */
+.now-strip {
+  margin-top: 8px; padding: 8px 10px; border-radius: 13px;
+  background: #eaf4fb; border: 1px solid #cfe2f1;
+  font-size: 12.5px; font-weight: 800; color: #2c5f8c; line-height: 1.5; text-align: center;
+  animation: autoPop .22s ease;
+}
+.now-strip.running { background: #e6f3fb; border-color: #c3ddf1; }
+.now-strip .ns-main { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+.now-strip .ns-ico { font-size: 14px; flex: none; }
+.now-strip .ns-main b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.now-strip .ns-sub { font-size: 10.5px; font-weight: 700; color: #5e7e99; margin-top: 2px; line-height: 1.55; }
+.now-strip .ns-sub b.bad { color: #b23628; font-weight: 900; }
+.now-strip .ns-line { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #c5dcee; font-size: 11px; font-weight: 800; color: #2c5f8c; line-height: 1.5; }
+.now-strip .ns-line.good { color: #23613f; }
+.now-strip .ns-line b { font-weight: 900; }
+.now-strip.nearmiss { background: #fdf3df; border-color: #f0dcb2; color: #7c5510; }
+.now-strip.nearmiss .ns-sub { color: #8b6a2e; }
+.now-strip.nearmiss .ns-line { border-top-color: #ecd9b4; color: #7c5510; }
+.now-strip.accident { background: #fde9e4; border-color: #f0bfb6; color: #9c2d20; }
+.now-strip.accident .ns-main b { color: #a33022; }
+.now-strip.accident .ns-sub { color: #8a3a30; }
+.now-strip.accident .ns-sub b.bad { color: #a01e12; }
+.now-strip.done { background: #eaf5ee; border-color: #c3e2ce; color: #23613f; }
+.now-strip.done .ns-main b { color: #1f6a45; }
+.now-strip.done .ns-sub { color: #3d7560; }
+.now-strip.done .ns-line { border-top-color: #c3e2ce; color: #1c5a3a; }
 .offer-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .offer-emoji { font-size: 15px; line-height: 1; flex: none; }
 .offer-name { font-size: 12.5px; font-weight: 900; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1675,10 +1703,11 @@ button { font-family: inherit; }
 
   var S = null;
   var selOfferId = null;   // 今日えらんでいる依頼（null なら「おすすめ」）
+  var last = null;         // 直前の1日の結果 { r, auto }（画面をとばさず、ボタンの下に表示する）
   var sheetState = { mode: null, report: null };
   var sheetSeq = 0;
   var toastTimer = null;
-  var auto = { on: false, timer: null, last: null, base: [], baseSign: '' };
+  var auto = { on: false, timer: null, base: [], baseSign: '' };
   var AUTO_MS = 900;   // 自動で進めるときの1日あたりの間隔（ミリ秒）
 
   function fmt(n) { return E.fmtMoney(n); }
@@ -1742,19 +1771,6 @@ button { font-family: inherit; }
     }, 230);
   }
 
-  function animateNumber(el, target, dur) {
-    if (!el) return;
-    var start = null;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur);
-      var ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(Math.round(target * ease));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
   // ---------- えらんでいる依頼 ----------
   function selectedOffer(offers) {
     offers = offers || E.getOffers(S);
@@ -1764,9 +1780,20 @@ button { font-family: inherit; }
     return offers[0];
   }
   function pickOffer(id) {
-    if (auto.on) { stopAuto(); auto.last = null; }
+    if (auto.on) { stopAuto(); if (last) last.auto = false; }
     selOfferId = id;
     render(true);
+  }
+
+  // 直前の結果（.now-strip）が画面内に見えるように、必要な分だけスクロールする
+  function ensureResultVisible() {
+    var el = viewEl.querySelector('.now-strip');
+    if (!el) return;
+    var vr = viewEl.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var pad = 10;
+    if (er.bottom > vr.bottom - pad) viewEl.scrollTop += (er.bottom - (vr.bottom - pad));
+    else if (er.top < vr.top + pad) viewEl.scrollTop -= ((vr.top + pad) - er.top);
   }
 
   // ============================================================
@@ -1783,9 +1810,9 @@ button { font-family: inherit; }
     auto.on = true;
     auto.base = E.affordable(S);
     auto.baseSign = E.signableContract(S) || '';
-    auto.last = null;
-    render(false);
-    viewEl.scrollTop = 0;
+    last = null;
+    render(true);
+    ensureResultVisible();
     scheduleAuto(220);
   }
   function scheduleAuto(ms) {
@@ -1797,19 +1824,23 @@ button { font-family: inherit; }
     if (!auto.on || !S) return;
     var r = E.simulateDay(S);   // 引数なし＝おすすめの依頼
     selOfferId = null;
-    auto.last = r;
+    last = { r: r, auto: true };
     save();
     if (r.goal) {
       stopAuto();
+      last.auto = false;
       render(true);
+      ensureResultVisible();
       showGoal(r.goal);
       return;
     }
+    // 事故・契約の節目は、その場で止まって結果をよく見せる
     if (r.accident || (r.contract && (r.contract.done || r.contract.failed))) {
       stopAuto();
-      auto.last = null;
+      last.auto = false;
       render(true);
-      showResult(r);
+      ensureResultVisible();
+      toast(r.accident ? '🚨 事故が起きたよ！ つかれと依頼を確認しよう' : '🎉 契約の節目だよ！');
       return;
     }
     // 始めたときには買えなかった「新しい買い物」や「契約」ができるようになったら止まる
@@ -1817,11 +1848,14 @@ button { font-family: inherit; }
     var signNow = E.signableContract(S) || '';
     if (fresh.length || (signNow && signNow !== auto.baseSign)) {
       stopAuto();
+      last.auto = false;
       render(true);
+      ensureResultVisible();
       toast(fresh.length ? '✨ 買い物できるようになったよ！' : '🤝 契約できるようになったよ！');
       return;
     }
     render(true);
+    ensureResultVisible();
     scheduleAuto(AUTO_MS);
   }
 
@@ -1847,7 +1881,7 @@ button { font-family: inherit; }
 
   function showTitleScreen() {
     stopAuto();
-    auto.last = null;
+    last = null;
     S = null;
     selOfferId = null;
     sheetState = { mode: null, report: null };
@@ -1858,7 +1892,7 @@ button { font-family: inherit; }
 
   function startNew() {
     stopAuto();
-    auto.last = null;
+    last = null;
     selOfferId = null;
     delSave();
     S = E.newGame();
@@ -1990,11 +2024,8 @@ button { font-family: inherit; }
     // ヒーローの操作（ふだんは「この依頼ではじめる」＋「自動で進める」）
     var heroAction;
     if (auto.on) {
-      heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>';
-      if (auto.last) {
-        var lr = auto.last;
-        heroAction += '<div class="auto-now"><span class="auto-ico">⏩</span><span>' + lr.day + '日目 ' + lr.emoji + ' ' + lr.name + ' <b>+' + fmt(lr.sales) + '</b></span></div>';
-      }
+      heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>' +
+        resultStrip(last ? last.r : null, true);
     } else {
       var btnMain, btnSub;
       if (sel.kind === 'rest') {
@@ -2005,7 +2036,8 @@ button { font-family: inherit; }
         btnSub = sel.name + '・売上よそう ' + fmt(sel.sales) + '・事故 ' + sel.risk.toFixed(1) + '%';
       }
       heroAction = '<button class="btn big hero-open" data-act="open"><span>' + btnMain + '</span><span class="big-sub">' + btnSub + '</span></button>' +
-        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">おすすめの依頼で進める（買い物・契約できると止まる）</span></button>';
+        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">おすすめの依頼で進める（買い物・契約できると止まる）</span></button>' +
+        resultStrip(last ? last.r : null, false);
     }
 
     var warns = '';
@@ -2104,80 +2136,47 @@ button { font-family: inherit; }
   }
 
   // ============================================================
-  // 1日の結果シート
+  // 1日の結果（画面をひらかず、ボタンの下にそのまま表示する）
   // ============================================================
-  function showResult(r) {
-    sheetState = { mode: 'result', report: r };
-    var w = r.weather;
+  function resultStrip(r, isAuto) {
+    if (!r) return '';
     var isRest = r.kind === 'rest';
-    var acc = r.accident;
-    var html = '<div class="sheet-handle"></div><div class="res">';
+    var contractDone = !!(r.contract && r.contract.done);
+    var cls = 'now-strip' +
+      (r.accident ? ' accident' : r.nearMiss ? ' nearmiss' : contractDone ? ' done' : '') +
+      (isAuto ? ' running' : '');
+    var ico = isAuto ? '⏩' : r.accident ? '🚨' : isRest ? '😴' : contractDone ? '🎉' : '✅';
+    var main, sub;
 
-    var headText = acc ? (r.day + '日目… 事故が起きてしまった！')
-      : isRest ? (r.day + '日目 今日はゆっくり休養日')
-      : (r.day + '日目の作業、おつかれさま！');
-    html += '<div class="res-head"><div class="res-avatar">' + I.worker('') + '</div><div>' +
-      '<div class="res-day' + (acc ? ' bad' : '') + '">' + headText + '</div>' +
-      '<div class="res-wx">' + I.weather(r.weatherKey) + '<span>' + w.label + '・' + w.note + '</span></div>' +
-    '</div></div>';
-
-    html += '<div class="res-label">今日の売上</div>';
-    html += '<div class="res-money" id="res-money">0万円</div>';
-
-    var tags = '';
-    if (isRest) {
-      tags += '<span class="tag">😴 休養日</span><span class="tag good">つかれ -' + Math.round(r.fatigueBefore - r.fatigueAfter) + '</span>';
+    if (r.accident) {
+      main = r.day + '日目 事故発生！ 売上 <b>+' + fmt(r.sales) + '</b>（' + r.name + '）';
+      sub = 'お詫び・修繕費 <b class="bad">-' + fmt(r.compensation) + '</b>' +
+        (r.contract && r.contract.failed ? ' ／ 違約金 <b class="bad">-' + fmt(r.breach) + '</b>（契約は失敗…）' : '') +
+        ' ／ 安全 -' + r.repLoss.toFixed(1) +
+        ' ／ つかれ +' + Math.round(r.fatigueAfter - r.fatigueBefore) + '%';
+    } else if (isRest) {
+      main = r.day + '日目 休養日（売上 +0万円）';
+      sub = 'つかれ ' + Math.round(r.fatigueBefore) + '% → ' + Math.round(r.fatigueAfter) + '%（-' + Math.round(r.fatigueBefore - r.fatigueAfter) + '）';
     } else {
-      tags += '<span class="tag">' + r.emoji + ' ' + r.name + '</span>';
-      tags += '<span class="tag">🛠️ ' + r.served + 'か所</span>';
-      if (r.lost > 0) tags += '<span class="tag warn">😥 ' + r.lost + 'か所断った</span>';
-      if (!acc && r.lost === 0 && r.served >= r.capacity) tags += '<span class="tag good">💪 フル稼働！</span>';
-      if (acc) tags += '<span class="tag danger">🚨 事故</span>';
-    }
-    html += '<div class="res-tags">' + tags + '</div>';
-
-    if (acc) {
-      html += '<div class="res-accident">' +
-        '<div class="acc-title">🚨 事故発生！</div>' +
-        '<div class="acc-line">作業を中断し、売上は <b>' + fmt(r.sales) + '</b> だけになった。</div>' +
-        '<div class="acc-line">お詫び・修繕費 <b>-' + fmt(r.compensation) + '</b></div>' +
-        (r.contract && r.contract.failed ? '<div class="acc-line">契約違反で違約金 <b>-' + fmt(r.breach) + '</b> ／ 契約は失敗…</div>' : '') +
-        '<div class="acc-line">安全 ★が下がり、つかれも増えた…</div>' +
-      '</div>';
-    } else if (r.nearMiss) {
-      html += '<div class="note warn">⚠️ ヒヤリハット！ あぶない場面があったけど、セーフだった。つかれをためないようにしよう。</div>';
+      main = r.day + '日目の売上 <b>+' + fmt(r.sales) + '</b>（' + r.name + '・' + r.served + 'か所・' + r.weather.label + '）';
+      sub = '安全 +' + r.repGain.toFixed(1) +
+        ' ／ つかれ ' + Math.round(r.fatigueBefore) + '% → ' + Math.round(r.fatigueAfter) + '%' +
+        '（' + (Math.round(r.fatigueAfter) - Math.round(r.fatigueBefore) >= 0 ? '+' : '') + (Math.round(r.fatigueAfter) - Math.round(r.fatigueBefore)) + '）';
+      if (r.lost > 0) sub += ' ／ 😥 ' + r.lost + 'か所断った';
+      if (r.nearMiss) sub += ' ／ ⚠️ ヒヤリハット';
     }
 
-    html += '<div class="res-rows">';
-    if (!isRest) html += '<div class="res-row"><span>事故リスク（予想）</span><b>' + r.risk.toFixed(1) + '%</b></div>';
-    if (!isRest) html += '<div class="res-row"><span>1か所あたり単価</span><b>' + fmt(r.ticket) + '</b></div>';
-
-    var repDelta = r.repAfter - r.repBefore;
-    var repHtml = '★' + E.starText(r.repAfter);
-    if (Math.abs(repDelta) >= 0.05) repHtml += '<em class="' + (repDelta > 0 ? 'good' : 'bad') + '">' + (repDelta > 0 ? '+' : '') + repDelta.toFixed(1) + '</em>';
-    html += '<div class="res-row"><span>安全</span><b>' + repHtml + '</b></div>';
-
-    var fb = Math.round(r.fatigueBefore), fa = Math.round(r.fatigueAfter);
-    var fatHtml = fb + '% → ' + fa + '%';
-    if (fa !== fb) fatHtml += '<em class="' + (fa > fb ? 'bad' : 'good') + '">' + (fa > fb ? '+' : '') + (fa - fb) + '</em>';
-    html += '<div class="res-row"><span>つかれ</span><b>' + fatHtml + '</b></div>';
-
-    html += '<div class="res-row"><span>所持金</span><b>' + fmt(r.moneyAfter) + '</b></div>';
-    html += '</div>';
-
+    var extra = '';
     if (r.contract) {
       var c = r.contract;
-      if (c.done) {
-        html += '<div class="res-contract done">🎉 契約完工！「' + c.name + '」<br>完工ボーナス <b>+' + fmt(c.bonus) + '</b> を受け取った！</div>';
-      } else if (!c.failed && c.daysLeft !== null) {
-        html += '<div class="res-contract">' + c.emoji + ' 「' + c.name + '」の最中<br>のこり <b>' + c.daysLeft + '日</b> ／ 事故で違約金 -' + fmt(c.breach) + '</div>';
-      }
+      if (c.done) extra = '<div class="ns-line good">🎉 契約完工！「' + c.name + '」完工ボーナス <b>+' + fmt(c.bonus) + '</b></div>';
+      else if (!c.failed && c.daysLeft !== null) extra = '<div class="ns-line">' + c.emoji + ' 「' + c.name + '」のこり <b>' + c.daysLeft + '日</b></div>';
     }
 
-    html += '<div class="sheet-action"><button class="btn big" data-act="result-next"><span>' + (r.goal ? '🏆 30日間の成績を見る' : 'つぎの日へ ▶') + '</span></button></div>';
-    html += '</div>';
-    openSheet(html, false);
-    animateNumber($('#res-money'), r.sales, r.sales > 0 ? 650 : 1);
+    return '<div class="' + cls + '" role="status">' +
+      '<div class="ns-main"><span class="ns-ico">' + ico + '</span><span>' + main + '</span></div>' +
+      '<div class="ns-sub">' + sub + '</div>' + extra +
+    '</div>';
   }
 
   // ============================================================
@@ -2221,7 +2220,7 @@ button { font-family: inherit; }
     var html = '<div class="sheet-handle"></div>' +
       '<div class="howto-title">📖 あそびかた</div>' +
       '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div><b>「今日の依頼」</b>から1つえらんで「🛠️ この依頼ではじめる」をタップ。売上・事故リスク・つかれを見比べよう。★おすすめは迷ったときの目安。</div></li>' +
+        '<li><span class="num">1</span><div><b>「今日の依頼」</b>から1つえらんで「🛠️ この依頼ではじめる」をタップ。売上と結果はボタンの下にすぐ表示され、そのまま次の日へ進めるよ。売上・事故リスク・つかれを見比べてえらぼう。★おすすめは迷ったときの目安。</div></li>' +
         '<li><span class="num">2</span><div>仕事をすると<b>つかれ</b>がたまる。つかれがたまると回れる現場がへり、70%をこえると事故リスクが一気に上がるよ。<b>😴 休養日</b>でしっかり休もう。</div></li>' +
         '<li><span class="num">3</span><div><b>事故</b>が起きると売上はほとんど入らず、お詫び代をはらって安全★もダウン。安全★が高いほど事故は起きにくくなる。</div></li>' +
         '<li><span class="num">4</span><div>天気は<b>明日の分まで予報</b>でわかる。雨の日は屋外の依頼がへるけど、🚇トンネル点検は雨でもOK。明日を見こんで今日を決めよう。</div></li>' +
@@ -2260,7 +2259,7 @@ button { font-family: inherit; }
       var sv = loadSave();
       if (!sv) { renderTitle(); return; }
       stopAuto();
-      auto.last = null;
+      last = null;
       selOfferId = null;
       S = sv;
       showGame();
@@ -2271,8 +2270,8 @@ button { font-family: inherit; }
     if (act === 'close-sheet') { closeSheet(); return; }
     if (act === 'goal-continue') {
       save(); closeSheet(); selOfferId = null;
-      render(false);
-      viewEl.scrollTop = 0;
+      render(true);
+      ensureResultVisible();
       toast('このまま会社をそだてよう！');
       return;
     }
@@ -2281,7 +2280,13 @@ button { font-family: inherit; }
     if (!S) return;
 
     if (act === 'auto-start') { startAuto(); return; }
-    if (act === 'auto-stop') { stopAuto(); auto.last = null; render(true); toast('自動を止めたよ'); return; }
+    if (act === 'auto-stop') {
+      stopAuto();
+      if (last) last.auto = false;
+      render(true); ensureResultVisible();
+      toast('自動を止めたよ');
+      return;
+    }
 
     switch (act) {
       case 'pick': {
@@ -2294,36 +2299,29 @@ button { font-family: inherit; }
         var sel = selectedOffer(offers);
         var rep = E.simulateDay(S, sel.id);
         selOfferId = null;
+        last = { r: rep, auto: false };
         save();
-        showResult(rep);
-        break;
-      }
-      case 'result-next': {
-        var r = sheetState.report;
-        if (!r) { closeSheet(); break; }
-        if (r.goal) { showGoal(r.goal); break; }
-        save();
-        closeSheet();
-        render(false);
-        viewEl.scrollTop = 0;
+        render(true);
+        ensureResultVisible();
+        if (rep.goal) showGoal(rep.goal);
         break;
       }
       case 'sign': {
-        if (auto.on) { stopAuto(); auto.last = null; }
+        if (auto.on) { stopAuto(); if (last) last.auto = false; }
         var rsg = E.signContract(S, el.dataset.id);
         toast(rsg.msg);
         if (rsg.ok) refresh();
         break;
       }
       case 'job': {
-        if (auto.on) { stopAuto(); auto.last = null; }
+        if (auto.on) { stopAuto(); if (last) last.auto = false; }
         var rm = E.buyJob(S, el.dataset.id);
         toast(rm.msg);
         if (rm.ok) refresh();
         break;
       }
       case 'gear': {
-        if (auto.on) { stopAuto(); auto.last = null; }
+        if (auto.on) { stopAuto(); if (last) last.auto = false; }
         var rg = E.buyGear(S, el.dataset.key);
         toast(rg.msg);
         if (rg.ok) refresh();
