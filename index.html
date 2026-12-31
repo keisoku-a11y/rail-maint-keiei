@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="線路メンテ経営記">
-<meta name="description" content="依頼をえらび、つかれと事故リスクを見きわめて線路のメンテナンス会社を30日でそだてる、スマホで遊べる経営シミュレーション。">
+<meta name="description" content="毎日1つの判断を2〜3の選択肢から選んで、線路メンテナンス会社を30日でそだてる経営シミュレーション。選ぶたびに安全・信頼・経験が積み重なって成果が連鎖し、鉄道保全の知識が自然に身につきます。">
 <title>線路メンテ経営記 〜線路を守る会社を30日でそだてよう〜</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   線路メンテ経営記（シンプル版） - スタイル
+   線路メンテ経営記（1日1判断版） - スタイル
    ============================================================ */
 :root {
   --bg: #f7f4ea;
@@ -34,7 +34,6 @@
   --amber-bg: #fcf0d6;
   --radius: 20px;
   --shadow: 0 4px 14px rgba(45, 58, 74, .08);
-  --nav: 0px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -89,10 +88,9 @@ button { font-family: inherit; }
   margin: 6px 0 0; font-size: 44px; line-height: 1.12; font-weight: 900; letter-spacing: .05em;
   color: var(--navy); text-shadow: 0 2px 0 #fff, 0 5px 14px rgba(40, 58, 80, .2);
 }
-.title-sub { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; color: #52627a; letter-spacing: .02em; }
-.title-buttons { width: 100%; max-width: 320px; margin-top: 26px; display: flex; flex-direction: column; gap: 11px; }
+.title-sub { margin: 12px 0 0; font-size: 14px; font-weight: 700; color: #52627a; letter-spacing: .02em; line-height: 1.6; }
+.title-buttons { width: 100%; max-width: 320px; margin-top: 24px; display: flex; flex-direction: column; gap: 11px; }
 .title-buttons .btn { width: 100%; }
-.title-save-note { font-size: 12px; color: var(--ink-soft); margin-top: -3px; font-weight: 600; }
 .title-foot { margin-top: 18px; font-size: 11px; color: #7c8896; }
 .title-deco { flex: none; display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding: 4px 0 18px; }
 .title-deco .illus { width: 74px; }
@@ -111,50 +109,19 @@ button { font-family: inherit; }
   transition: transform .06s ease, box-shadow .06s ease, filter .15s;
 }
 .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b07c10; }
-.btn[disabled], .btn.big[disabled] {
-  background: #ddd8c9; color: #9a9484; box-shadow: 0 3px 0 #c7c1b0; cursor: not-allowed;
-  transform: none; animation: none;
-}
 .btn.sec { background: #fffdf6; color: #2c4a66; box-shadow: 0 2px 0 #cfd8dd; border: 1px solid #d5dde2; }
 .btn.ghost { background: transparent; color: var(--blue-d); box-shadow: none; border: 1.5px dashed #a9c3d6; }
-.btn.sm { min-height: 38px; padding: 5px 11px; font-size: 12.5px; border-radius: 12px; box-shadow: 0 2px 0 #b07c10; white-space: nowrap; }
+.btn.sm { min-height: 38px; padding: 5px 13px; font-size: 12.5px; border-radius: 12px; white-space: nowrap; }
 .btn.big {
-  flex-direction: column; gap: 0; width: 100%; min-height: 64px; font-size: 20px; border-radius: 20px; letter-spacing: .05em;
+  flex-direction: column; gap: 0; width: 100%; min-height: 62px; font-size: 19px; border-radius: 20px; letter-spacing: .04em;
   background: linear-gradient(180deg, #f7c843 0%, #e3a41a 100%);
   box-shadow: 0 5px 0 #b07c10, 0 10px 22px rgba(170, 125, 20, .3);
 }
 .btn.big:active { transform: translateY(3px); box-shadow: 0 2px 0 #b07c10; }
 .btn .big-sub { font-size: 10.5px; font-weight: 700; opacity: .82; letter-spacing: .02em; }
-.btn.auto {
-  display: flex; flex-direction: column; gap: 0; width: 100%; min-height: 50px; margin-top: 8px;
-  font-size: 15px; border-radius: 16px; letter-spacing: .04em;
-  background: linear-gradient(180deg, #5b9bd0 0%, #3a77ad 100%); color: #fff;
-  box-shadow: 0 4px 0 #285a87, 0 7px 14px rgba(40, 90, 140, .22);
-  text-shadow: 0 1px 0 rgba(20, 55, 90, .3);
-}
-.btn.auto:active { transform: translateY(2px); box-shadow: 0 2px 0 #285a87; }
-.btn .auto-sub { font-size: 10px; font-weight: 700; opacity: .92; letter-spacing: .01em; text-shadow: none; }
-.btn.big.stop {
-  background: linear-gradient(180deg, #ec8a78 0%, #d45847 100%);
-  color: #fff; box-shadow: 0 5px 0 #a63c2f, 0 10px 22px rgba(170, 70, 55, .28);
-  text-shadow: 0 1px 0 rgba(120, 35, 25, .3);
-}
-.btn.big.stop .big-sub { opacity: .92; }
-.now-strip {
-  margin-top: 8px; padding: 7px 10px; border-radius: 13px;
-  background: #eaf4fb; border: 1px solid #cfe2f1;
-  font-size: 12.5px; font-weight: 800; color: #2c5f8c; line-height: 1.5; text-align: center;
-  animation: autoPop .22s ease;
-}
-.now-strip.running { background: #e6f3fb; border-color: #c3ddf1; }
-.now-strip .ns-main { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.now-strip .ns-ico { font-size: 14px; flex: none; }
-.now-strip .ns-main b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.now-strip .ns-sub { font-size: 10.5px; font-weight: 700; color: #5e7e99; margin-top: 1px; line-height: 1.5; }
-@keyframes autoPop { from { transform: translateY(3px); opacity: .75; } to { transform: none; opacity: 1; } }
 
 /* ============================================================
-   HUD（3つの数字だけ）
+   HUD（日数・所持金・安全の3つ）
    ============================================================ */
 #game { position: absolute; inset: 0; display: flex; flex-direction: column; }
 #hud {
@@ -182,105 +149,209 @@ button { font-family: inherit; }
 .hud-bar { height: 5px; border-radius: 3px; background: #ebe5d4; margin-top: 8px; overflow: hidden; }
 .hud-bar > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #7fb7e0, #3e7cb1); transition: width .4s ease; }
 
-#view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 12px 14px 30px; }
+#view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 12px 13px 34px; }
 
 /* ============================================================
-   カード・共通
+   今日のようす（ヒーロー）
    ============================================================ */
-.card {
-  background: var(--card); border-radius: var(--radius); padding: 12px;
-  border: 1px solid rgba(230, 224, 207, .9); box-shadow: var(--shadow); margin-bottom: 14px;
+.brief-card {
+  background: var(--card); border-radius: var(--radius); padding: 9px 9px 10px;
+  border: 1px solid rgba(230, 224, 207, .9); box-shadow: var(--shadow); margin-bottom: 11px;
 }
-.sec-h {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  margin: 20px 4px 9px; font-size: 16px; font-weight: 900; color: var(--navy); line-height: 1.3;
+.scene-banner { height: 108px; border-radius: 15px; overflow: hidden; background: #cfe4f3; }
+.scene-banner .illus { width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; }
+.brief-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 2px 2px; }
+.avatar {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(40, 58, 80, .16); background: #EAF3F9;
 }
-.sec-h small { font-size: 11px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
-.note { border-radius: 13px; padding: 9px 12px; font-size: 12.5px; line-height: 1.6; font-weight: 700; background: #f1efe4; color: #5c6672; }
-.note.warn { background: var(--amber-bg); color: #80530f; }
-.note.good { background: var(--green-bg); color: #23613f; }
-.note.bad { background: var(--red-bg); color: #97352a; }
+.avatar .illus { width: 100%; height: 100%; }
+.speech {
+  flex: 1; min-width: 0; position: relative; background: #eef6fc; border: 1px solid #d3e4f2;
+  border-radius: 13px; padding: 6px 9px 7px;
+}
+.speech::before {
+  content: ''; position: absolute; left: -6px; top: 13px; width: 11px; height: 11px;
+  background: #eef6fc; border-left: 1px solid #d3e4f2; border-bottom: 1px solid #d3e4f2; transform: rotate(45deg);
+}
+.speech-wx { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 4px; font-size: 10.5px; font-weight: 700; color: #5f7285; line-height: 1.4; }
+.speech-wx .illus { width: 17px; height: 17px; flex: none; }
+.speech-wx b { color: var(--navy); font-size: 11px; }
+.speech-wx .wx-today { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.speech-wx .wx-next { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.speech-wx .wx-next .illus { width: 15px; height: 15px; }
+.speech-main { font-size: 12.5px; font-weight: 700; color: var(--navy); line-height: 1.55; margin-top: 2px; }
+.speech-main b { font-size: 14px; color: #b06f0a; font-weight: 900; }
+.speech-warn { margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #a24a2f; background: #fdeadd; border-radius: 8px; padding: 2px 6px; display: inline-block; line-height: 1.45; }
+
+/* 信頼・つかれ・経験 */
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.gauge { border-radius: 13px; padding: 6px 9px 7px; border: 1px solid #d9e7dc; background: #eef6ef; min-width: 0; }
+.gauge.trust { background: #edf5fc; border-color: #d5e5f2; }
+.gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: 11px; font-weight: 800; color: #345b44; line-height: 1.3; }
+.gauge-top span { white-space: nowrap; }
+.gauge-top b { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.gauge.trust .gauge-top { color: #2c5f8c; }
+.gauge-bar { height: 7px; border-radius: 4px; background: #dbe6d9; overflow: hidden; margin-top: 4px; }
+.gauge.trust .gauge-bar { background: #d9e6f2; }
+.gauge-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7cc79a, #3f9a6a); transition: width .35s ease; }
+.gauge.trust .gauge-bar i { background: linear-gradient(90deg, #7fb7e0, #3e7cb1); }
+.gauge-note { font-size: 9.5px; font-weight: 700; color: #64806e; margin-top: 3px; line-height: 1.35; }
+.gauge.trust .gauge-note { color: #5d7d99; }
+.gauge.fatigue.lv2 { background: #f8f4e2; border-color: #ece1b8; }
+.gauge.fatigue.lv2 .gauge-top { color: #6b5613; } .gauge.fatigue.lv2 .gauge-note { color: #8b7633; }
+.gauge.fatigue.lv2 .gauge-bar { background: #eae0c0; } .gauge.fatigue.lv2 .gauge-bar i { background: linear-gradient(90deg, #f0c94a, #d79a1c); }
+.gauge.fatigue.lv3 { background: #fdf0e2; border-color: #f5d7b0; }
+.gauge.fatigue.lv3 .gauge-top { color: #8a4b10; } .gauge.fatigue.lv3 .gauge-note { color: #a36224; }
+.gauge.fatigue.lv3 .gauge-bar { background: #f0dcc2; } .gauge.fatigue.lv3 .gauge-bar i { background: linear-gradient(90deg, #f3a651, #e16e1e); }
+.gauge.fatigue.lv4 { background: #fde7e3; border-color: #f2c0b8; }
+.gauge.fatigue.lv4 .gauge-top { color: #8f2a1d; } .gauge.fatigue.lv4 .gauge-note { color: #a94436; }
+.gauge.fatigue.lv4 .gauge-bar { background: #efd0ca; } .gauge.fatigue.lv4 .gauge-bar i { background: linear-gradient(90deg, #ef8a70, #d14233); }
+.skills-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding: 0 1px; }
+.skill {
+  font-size: 10px; font-weight: 800; color: #6b7784; background: #f1eee2; border: 1px solid #e4dfcf;
+  border-radius: 999px; padding: 2px 8px; line-height: 1.5; white-space: nowrap;
+}
+.skill b { color: #566574; font-size: 10.5px; margin-left: 2px; }
+.skill.on { background: #e7f0f9; border-color: #cddff0; color: #2c5f8c; }
+.skill.on b { color: #2c5f8c; }
+.skill.cert { background: #fdf3d9; border-color: #f1dca6; color: #7a4c0d; }
 
 /* ============================================================
-   ホーム（ヒーロー）
+   今日の判断カード
    ============================================================ */
-.hero { padding: 10px 10px 12px; }
-.hero-art { border-radius: 16px; overflow: hidden; }
-.owner-row { display: flex; align-items: flex-start; gap: 8px; padding: 10px 2px 4px; }
-.owner-avatar {
-  flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-  border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); background: #EAF3F9;
+.decision-card {
+  background: var(--card); border-radius: var(--radius); padding: 12px 11px 12px;
+  border: 1px solid rgba(230, 224, 207, .95); box-shadow: var(--shadow);
 }
-.owner-avatar .illus { width: 100%; height: 100%; }
-.bubble {
-  position: relative; flex: 1; min-width: 0;
-  background: #f0f6fb; border: 1px solid #dbe7f0; border-radius: 16px; padding: 8px 11px 9px;
-  margin-top: 3px;
+.decision-card.evening { background: linear-gradient(180deg, #f4f7fc 0%, #fffdf7 62%); border-color: #cfdcec; }
+.dec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+.dec-tag {
+  font-size: 11px; font-weight: 800; color: #2c5f8c; letter-spacing: .05em;
+  background: #e8f2fb; border-radius: 999px; padding: 2px 10px; white-space: nowrap;
 }
-.bubble::before {
-  content: ""; position: absolute; left: -7px; top: 18px; width: 12px; height: 12px;
-  background: #f0f6fb; border-left: 1px solid #dbe7f0; border-bottom: 1px solid #dbe7f0;
-  transform: rotate(45deg);
+.decision-card.evening .dec-tag { background: #e3e9f6; color: #3a4d79; }
+.dec-day { font-size: 11px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.dec-title { margin: 6px 2px 0; font-size: 18px; line-height: 1.4; font-weight: 900; color: var(--navy); letter-spacing: .01em; }
+.dec-text { margin: 4px 2px 0; font-size: 12.5px; line-height: 1.65; color: #55616d; font-weight: 600; }
+.options { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+
+.opt {
+  appearance: none; -webkit-appearance: none; display: flex; flex-direction: column; align-items: stretch; text-align: left;
+  width: 100%; cursor: pointer; touch-action: manipulation; color: var(--ink); font-family: inherit;
+  background: #fffdf8; border: 1.5px solid #d9d3bf; border-radius: 16px; padding: 10px 11px 9px;
+  box-shadow: 0 3px 0 #e2dcc9, 0 5px 10px rgba(60, 70, 80, .06);
+  transition: transform .06s ease, box-shadow .06s ease, border-color .15s, background .15s;
 }
-.bubble-wx { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #5f7285; line-height: 1.4; }
-.bubble-wx .illus { width: 20px; height: 20px; flex: none; }
-.bubble-main { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.55; margin-top: 2px; }
-.bubble-main b { font-size: 17px; font-weight: 900; color: #b06f0a; }
-.bubble-main span { font-size: 12px; color: #58687a; font-weight: 700; }
-.bubble-main span b { font-size: 14px; color: var(--navy); }
-.bubble-warn { margin-top: 4px; font-size: 11.5px; font-weight: 800; color: #a24a2f; background: #fdeadd; border-radius: 9px; padding: 3px 7px; display: inline-block; line-height: 1.45; }
-.hero-open { margin-top: 8px; }
-.hero-goal { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-top: 9px; line-height: 1.5; }
+.opt:hover { border-color: #b9c9da; }
+.opt:active { transform: translateY(2px); box-shadow: 0 1px 0 #e2dcc9; border-color: #3e7cb1; background: #f2f8fd; }
+.opt.rest { background: #f4f7ef; border-color: #cbdcc8; box-shadow: 0 3px 0 #d6e2d2, 0 5px 10px rgba(60, 70, 80, .05); }
+.opt-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.opt-emoji { font-size: 19px; line-height: 1; flex: none; }
+.opt-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.4; }
+.opt-arrow { flex: none; font-size: 20px; font-weight: 900; color: #b8b19c; line-height: 1; margin-left: 2px; }
+.opt-desc { display: block; font-size: 11px; font-weight: 600; color: #6d7a87; line-height: 1.5; margin-top: 2px; }
+.opt-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.opt-foot { display: block; font-size: 10px; font-weight: 700; color: #6d7a87; line-height: 1.5; margin-top: 4px; }
+
+/* 小さなチップ */
+.ochip {
+  display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; line-height: 1.5;
+  border-radius: 8px; padding: 1px 7px; background: #eef1f4; color: #4f6072; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ochip.money { background: #fdf0cf; color: #8a590e; }
+.ochip.good { background: #dff1e5; color: #256245; }
+.ochip.bad { background: #fbe0da; color: #a33022; }
+.ochip.warn { background: #fbedd0; color: #8a590e; }
+.ochip.cost { background: #f8e3d6; color: #8c4316; }
+.ochip.exp { background: #e6effa; color: #2c5f8c; }
+.ochip.risk-low { background: #dff1e5; color: #256245; }
+.ochip.risk-mid { background: #fbedd0; color: #8a590e; }
+.ochip.risk-high { background: #fbe0da; color: #a33022; }
+
+.notebook-link { display: flex; justify-content: center; margin-top: 12px; }
 
 /* ============================================================
-   工事メニュー（横スクロール）
+   結果画面
    ============================================================ */
-.menu-scroll {
-  display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px;
-  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+.result-card {
+  background: linear-gradient(180deg, #f7fcf8 0%, #fffdf7 72%);
+  border-radius: var(--radius); padding: 13px 13px 12px;
+  border: 1.5px solid #cfe3d4; box-shadow: var(--shadow); margin-bottom: 10px;
 }
-.menu-scroll::-webkit-scrollbar { display: none; }
-.menu-card {
-  flex: none; width: 142px; scroll-snap-align: start;
-  background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px;
-  box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 8px 8px 9px;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  min-height: 232px;
-}
-.menu-card.owned { background: #fffdf7; }
-.menu-card.locked { background: #f5f2e8; box-shadow: none; border-style: dashed; }
-.menu-card.locked .menu-illus { filter: grayscale(.6) opacity(.78); }
-.menu-illus { width: 100px; height: 100px; margin: 0 auto; }
-.menu-illus .illus { width: 100%; height: 100%; }
-.menu-name { font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.35; margin-top: 2px; min-height: 35px; display: flex; align-items: center; justify-content: center; }
-.menu-effect { font-size: 10.5px; font-weight: 700; color: #6d7a87; line-height: 1.45; min-height: 30px; margin-top: 1px; }
-.menu-foot { margin-top: auto; padding-top: 5px; width: 100%; display: flex; justify-content: center; }
-.menu-foot .btn { width: 100%; }
-.owned-badge {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 38px;
-  border-radius: 12px; background: var(--green-bg); color: var(--green); font-size: 12.5px; font-weight: 800;
-}
+.result-card.tone-accident { border-color: #efb9ae; background: linear-gradient(180deg, #fdeeea 0%, #fffdf7 78%); }
+.result-card.tone-nearmiss { border-color: #efd9a8; background: linear-gradient(180deg, #fdf6e6 0%, #fffdf7 78%); }
+.result-card.tone-rest { border-color: #d5dcc8; background: linear-gradient(180deg, #f2f7ec 0%, #fffdf7 78%); }
+.result-card.tone-event { border-color: #cbd8ec; background: linear-gradient(180deg, #f0f5fc 0%, #fffdf7 78%); }
+.res-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--blue-d); }
+.res-head { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+.res-emoji { font-size: 24px; line-height: 1; flex: none; }
+.res-title { font-size: 19px; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.result-card.tone-accident .res-title { color: #a33022; }
+.res-big { display: flex; align-items: baseline; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+.res-big small { font-size: 11px; font-weight: 800; color: #5d768c; letter-spacing: .04em; }
+.res-big b { font-size: 38px; font-weight: 900; color: #b06f0a; line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.res-big span { font-size: 15px; font-weight: 800; color: #8a6a2a; }
+.result-card.tone-rest .res-big b { color: #2f8057; }
+.result-card.tone-rest .res-big span { color: #3d7a58; }
+.result-card.tone-accident .res-big b { color: #a33022; }
+.result-card.tone-accident .res-big span { color: #8a3a30; }
+.result-card.tone-event .res-big b { color: #2c5f8c; }
+.result-card.tone-event .res-big span { color: #4f6d88; }
+.res-narrative { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #50606f; line-height: 1.68; }
+.res-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.res-chips .ochip { font-size: 11px; padding: 2px 8px; white-space: normal; text-align: left; }
 
-/* ============================================================
-   会社グレードアップ
-   ============================================================ */
-.shop-list { display: flex; flex-direction: column; gap: 9px; }
-.shop-card {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px;
-  box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 9px 10px;
+.chain-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; }
+.chain-item {
+  display: flex; gap: 6px; align-items: flex-start;
+  background: linear-gradient(90deg, #fff6dc, #fffdf5); border: 1.5px solid #efd28a; border-radius: 13px;
+  padding: 7px 10px; font-size: 12.5px; font-weight: 800; color: #6f4a0c; line-height: 1.6;
+  box-shadow: 0 2px 6px rgba(180, 140, 40, .12); animation: chainPop .28s ease;
 }
-.shop-card.maxed { background: #f6f4ea; box-shadow: none; }
-.shop-illus { flex: none; width: 66px; height: 66px; border-radius: 15px; overflow: hidden; }
-.shop-illus .illus { width: 100%; height: 100%; }
-.shop-card.maxed .shop-illus { filter: grayscale(.3) opacity(.85); }
-.shop-info { flex: 1; min-width: 0; }
-.shop-name { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-.dots { font-size: 12px; letter-spacing: 1px; color: var(--blue); font-weight: 900; }
-.dots .off { color: #d3dbe2; }
-.shop-desc { font-size: 11.5px; font-weight: 600; color: #64717f; line-height: 1.5; margin-top: 2px; }
-.shop-btn { flex: none; min-width: 86px; }
-.shop-max { flex: none; min-width: 60px; text-align: center; font-size: 12px; font-weight: 900; color: var(--green); background: var(--green-bg); border-radius: 11px; padding: 7px 8px; }
+.chain-item.down { background: #fdf0ec; border-color: #efc2b8; color: #8f3a2d; box-shadow: none; }
+.chain-item .chain-ico { flex: none; line-height: 1.5; }
+@keyframes chainPop { from { transform: scale(.96); opacity: .6; } to { transform: none; opacity: 1; } }
+
+.contract-line {
+  margin: 0 0 10px; border-radius: 13px; padding: 8px 11px; font-size: 12px; font-weight: 800; line-height: 1.6;
+  background: #edf5fb; border: 1px solid #cfe0ef; color: #2f5678;
+}
+.contract-line b { font-weight: 900; }
+.contract-line.done { background: var(--green-bg); border-color: #c3e2ce; color: #23613f; }
+.contract-line.failed { background: var(--red-bg); border-color: #f0bfb6; color: #97352a; }
+
+/* 保線メモ */
+.memo-card {
+  background: #fffaf0; border: 1.5px solid #eadfbf; border-radius: 18px; padding: 11px 12px 12px;
+  box-shadow: var(--shadow); margin-bottom: 10px;
+}
+.memo-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.memo-kicker { font-size: 11px; font-weight: 900; color: #8a6418; letter-spacing: .04em; }
+.memo-cat { font-size: 10px; font-weight: 800; color: #2c5f8c; background: #e6f0fa; border-radius: 999px; padding: 1px 8px; }
+.memo-new { margin-left: auto; font-size: 10px; font-weight: 800; color: #23613f; background: #dff1e5; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.memo-seen { margin-left: auto; font-size: 10px; font-weight: 700; color: #8a8f96; white-space: nowrap; }
+.memo-title { font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.45; margin-top: 5px; }
+.memo-body { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: #4f5c6a; line-height: 1.78; }
+
+/* 夜の会社の決断 */
+.evening-sep {
+  display: flex; align-items: center; gap: 8px; margin: 14px 2px 9px;
+  font-size: 12px; font-weight: 900; color: #3a4d79; letter-spacing: .05em; white-space: nowrap;
+}
+.evening-sep::before, .evening-sep::after { content: ''; flex: 1; height: 1px; background: #cfd8e6; }
+.evening-result {
+  background: #f1f5fb; border: 1.5px solid #cfdcec; border-radius: 16px; padding: 10px 12px 11px;
+  margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.evening-result.skipped { background: #f5f4ee; border-color: #dfdbc9; }
+.er-kicker { font-size: 10.5px; font-weight: 900; color: #3a4d79; letter-spacing: .04em; }
+.er-choice { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14.5px; font-weight: 900; color: var(--navy); line-height: 1.45; }
+.er-emoji { flex: none; }
+.er-label { flex: 1; min-width: 0; }
+.er-msg { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: #50606f; line-height: 1.68; }
+.next-btn { margin-top: 12px; }
 
 /* ============================================================
    ボトムシート
@@ -303,38 +374,14 @@ button { font-family: inherit; }
 #overlay.center { align-items: center; padding: 16px; }
 #overlay.center #sheet { border-radius: 24px; max-height: 88%; padding-top: 16px; }
 .sheet-handle { width: 42px; height: 5px; border-radius: 3px; background: #d8d2c0; margin: 2px auto 12px; }
-
-/* --- 1日の結果 --- */
-.res { text-align: center; }
-.res-head { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
-.res-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); }
-.res-avatar .illus { width: 100%; height: 100%; }
-.res-day { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.35; }
-.res-wx { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #5f7285; margin-top: 2px; }
-.res-wx .illus { width: 20px; height: 20px; flex: none; }
-.res-label { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--blue-d); margin-top: 16px; }
-.res-money { font-size: clamp(38px, 12vw, 48px); font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-top: 2px; }
-.res-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-.tag { display: inline-flex; align-items: center; gap: 4px; background: #eef2f6; border: 1px solid #dbe5ec; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: #4f6072; line-height: 1.5; }
-.tag b { color: var(--navy); font-weight: 900; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.tag.warn { background: var(--amber-bg); border-color: #f1dcb4; color: #855611; }
-.res-rows { margin: 14px 0 0; background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 16px; padding: 6px 12px; text-align: left; }
-.res-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: #5c6773; border-bottom: 1px dashed #ddd7c5; }
-.res-row:last-child { border-bottom: none; }
-.res-row b { font-size: 15px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.res-row em { font-style: normal; font-size: 12px; font-weight: 800; margin-left: 3px; }
-.res-row em.up { color: var(--green); }
-.res .note { margin-top: 10px; text-align: left; }
-
-/* --- シート内の操作ボタン --- */
 .sheet-action { margin-top: 16px; }
 .sheet-action .btn { width: 100%; }
 
 /* --- 30日目の成績発表 --- */
 .goal { text-align: center; }
-.goal-kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--blue-d); }
+.goal-kicker { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--blue-d); }
 .goal-top { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 2px; }
-.goal-illus { width: 138px; flex: none; }
+.goal-illus { width: 132px; flex: none; }
 .goal-illus .illus { width: 100%; animation: floaty 3.4s ease-in-out infinite; }
 .goal-rank {
   width: 92px; height: 92px; flex: none; border-radius: 50%;
@@ -365,7 +412,7 @@ button { font-family: inherit; }
 /* --- あそびかた --- */
 .howto-title { font-size: 18px; font-weight: 900; color: var(--navy); text-align: center; margin: 2px 0 12px; }
 .howto-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.howto-list li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.65; font-weight: 600; color: #4f5c6a; }
+.howto-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.68; font-weight: 600; color: #4f5c6a; }
 .howto-list .num {
   flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
   font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px;
@@ -386,6 +433,29 @@ button { font-family: inherit; }
 .confirm-title { font-size: 17px; font-weight: 900; color: var(--navy); text-align: center; margin: 2px 0 10px; }
 .confirm-btns { display: flex; gap: 8px; margin-top: 14px; }
 .confirm-btns .btn { flex: 1; }
+.note { border-radius: 13px; padding: 9px 12px; font-size: 12.5px; line-height: 1.6; font-weight: 700; background: #f1efe4; color: #5c6672; }
+.note.warn { background: var(--amber-bg); color: #80530f; }
+
+/* --- 保線手帳 --- */
+.nb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.nb-title { font-size: 19px; font-weight: 900; color: var(--navy); }
+.nb-count { font-size: 12px; font-weight: 800; color: #2c5f8c; white-space: nowrap; }
+.nb-count b { font-size: 16px; }
+.nb-lead { margin: 6px 0 8px; font-size: 12px; font-weight: 600; color: #65717d; line-height: 1.65; }
+.nb-cat { margin-top: 11px; }
+.nb-cat-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 900; color: #2c4a66; border-bottom: 2px solid #e6e0cf; padding-bottom: 3px; margin-bottom: 2px; }
+.nb-cat-h small { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.nb-item { padding: 4px 2px; font-size: 12.5px; font-weight: 700; color: #4f5c6a; line-height: 1.65; }
+details.nb-item { border-bottom: 1px dashed #e6e0cf; }
+details.nb-item summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; list-style: none; padding: 2px 0; }
+details.nb-item summary::-webkit-details-marker { display: none; }
+details.nb-item summary::after { content: '＋'; flex: none; color: #8aa0b5; font-weight: 900; font-size: 13px; }
+details.nb-item[open] summary::after { content: '−'; }
+.nb-item-title { flex: 1; min-width: 0; color: #34495c; font-weight: 800; }
+.nb-item p { margin: 2px 0 6px; font-size: 12px; font-weight: 600; color: #5a6774; line-height: 1.78; }
+.nb-locked-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 6px 2px 2px; }
+.nb-locked-label { font-size: 10.5px; font-weight: 700; color: #a8a294; margin-right: 2px; }
+.nb-lock { font-size: 10px; font-weight: 700; color: #a8a294; background: #f1eee2; border-radius: 999px; padding: 1px 8px; line-height: 1.5; }
 
 /* ============================================================
    トースト
@@ -412,184 +482,21 @@ button { font-family: inherit; }
   .hud-pill .pill-ico { font-size: 13px; }
   .hud-pill.star b { font-size: 13.5px; }
   .hud-pill .pill-unit { font-size: 10px; }
-  .menu-card { width: 132px; }
-  .shop-illus { width: 58px; height: 58px; }
-  .shop-btn { min-width: 78px; font-size: 12px; padding: 5px 8px; }
-}
-
-/* ============================================================
-   奥深さアップ版：予報・つかれ・今日の依頼・契約・事故
-   ============================================================ */
-.bubble-fc {
-  display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 5px;
-  border-top: 1px dashed #cfdeea;
-  font-size: 11px; font-weight: 700; color: #4f6a82; line-height: 1.45;
-}
-.bubble-fc .illus { width: 18px; height: 18px; flex: none; }
-.bubble-warn.danger { background: #fde3de; color: #a02f21; }
-
-/* --- つかれゲージ --- */
-.fatigue { margin-top: 8px; padding: 7px 10px 8px; border-radius: 14px; background: #f1f5ee; border: 1px solid #dde6d6; }
-.fatigue-top { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; color: #345b44; line-height: 1.3; }
-.fatigue-top .fatigue-label { flex: none; white-space: nowrap; }
-.fatigue-top .fatigue-msg { flex: 1; min-width: 0; font-size: 10.5px; font-weight: 700; color: #64806e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fatigue-top b { flex: none; font-size: 15px; font-weight: 900; color: #235c3c; font-variant-numeric: tabular-nums; margin-left: auto; }
-.fatigue-bar { height: 8px; margin-top: 5px; border-radius: 4px; background: #dfe6d8; overflow: hidden; }
-.fatigue-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7cc79a, #3f9a6a); transition: width .35s ease; }
-.fatigue.lv2 { background: #f8f4e2; border-color: #ece1b8; }
-.fatigue.lv2 .fatigue-top { color: #6b5613; } .fatigue.lv2 .fatigue-msg { color: #8b7633; } .fatigue.lv2 .fatigue-top b { color: #8a6a12; }
-.fatigue.lv2 .fatigue-bar { background: #eae0c0; } .fatigue.lv2 .fatigue-bar i { background: linear-gradient(90deg, #f0c94a, #d79a1c); }
-.fatigue.lv3 { background: #fdf0e2; border-color: #f5d7b0; }
-.fatigue.lv3 .fatigue-top { color: #8a4b10; } .fatigue.lv3 .fatigue-msg { color: #a36224; } .fatigue.lv3 .fatigue-top b { color: #b6570c; }
-.fatigue.lv3 .fatigue-bar { background: #f0dcc2; } .fatigue.lv3 .fatigue-bar i { background: linear-gradient(90deg, #f3a651, #e16e1e); }
-.fatigue.lv4 { background: #fde7e3; border-color: #f2c0b8; }
-.fatigue.lv4 .fatigue-top { color: #8f2a1d; } .fatigue.lv4 .fatigue-msg { color: #a94436; } .fatigue.lv4 .fatigue-top b { color: #c0362a; }
-.fatigue.lv4 .fatigue-bar { background: #efd0ca; } .fatigue.lv4 .fatigue-bar i { background: linear-gradient(90deg, #ef8a70, #d14233); }
-
-/* --- 今日の依頼（2×2） --- */
-.offer-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 2px 10px; font-size: 14.5px; font-weight: 900; color: var(--navy); line-height: 1.3; }
-.offer-h small { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
-.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 8px; padding-top: 5px; }
-.offer-card {
-  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px;
-  appearance: none; text-align: left; font-family: inherit; color: var(--ink); cursor: pointer; touch-action: manipulation;
-  background: #f7f4e9; border: 1.5px solid #e4decd; border-radius: 15px; padding: 12px 8px 8px; min-height: 118px;
-  transition: border-color .12s, background .12s, box-shadow .12s;
-}
-.offer-card:active { transform: translateY(1px); }
-.offer-card.selected { background: #edf6fd; border-color: #3e7cb1; box-shadow: 0 0 0 2px rgba(62, 124, 177, .18); }
-.offer-card.rest { background: #f4f3ec; }
-.offer-card.rest.selected { background: #eef6ef; border-color: #3d8f60; box-shadow: 0 0 0 2px rgba(61, 143, 96, .16); }
-.offer-badge {
-  position: absolute; top: -10px; left: 7px; padding: 1px 8px; border-radius: 999px;
-  background: linear-gradient(180deg, #f7cd4f, #e9ae22); color: #4a3206; font-size: 9.5px; font-weight: 900; letter-spacing: .02em;
-  box-shadow: 0 1px 3px rgba(120, 85, 10, .28); line-height: 1.5; white-space: nowrap; pointer-events: none;
-}
-.offer-card.rec { border-color: #e2b03c; }
-.offer-card.rec.selected { border-color: #3e7cb1; }
-.offer-check {
-  position: absolute; top: 6px; right: 6px; width: 17px; height: 17px; border-radius: 50%;
-  background: #3e7cb1; color: #fff; font-size: 10px; font-weight: 900; line-height: 1;
-  display: flex; align-items: center; justify-content: center; pointer-events: none;
-  box-shadow: 0 1px 2px rgba(30, 70, 110, .3);
-}
-.offer-card.rest.selected .offer-check { background: #3d8f60; }
-
-/* --- ボタンの下にそのまま出す1日の結果 --- */
-.now-strip {
-  margin-top: 8px; padding: 8px 10px; border-radius: 13px;
-  background: #eaf4fb; border: 1px solid #cfe2f1;
-  font-size: 12.5px; font-weight: 800; color: #2c5f8c; line-height: 1.5; text-align: center;
-  animation: autoPop .22s ease;
-}
-.now-strip.running { background: #e6f3fb; border-color: #c3ddf1; }
-.now-strip .ns-main { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
-.now-strip .ns-ico { font-size: 14px; flex: none; }
-.now-strip .ns-main b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.now-strip .ns-sub { font-size: 10.5px; font-weight: 700; color: #5e7e99; margin-top: 2px; line-height: 1.55; }
-.now-strip .ns-sub b.bad { color: #b23628; font-weight: 900; }
-.now-strip .ns-line { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #c5dcee; font-size: 11px; font-weight: 800; color: #2c5f8c; line-height: 1.5; }
-.now-strip .ns-line.good { color: #23613f; }
-.now-strip .ns-line b { font-weight: 900; }
-.now-strip.nearmiss { background: #fdf3df; border-color: #f0dcb2; color: #7c5510; }
-.now-strip.nearmiss .ns-sub { color: #8b6a2e; }
-.now-strip.nearmiss .ns-line { border-top-color: #ecd9b4; color: #7c5510; }
-.now-strip.accident { background: #fde9e4; border-color: #f0bfb6; color: #9c2d20; }
-.now-strip.accident .ns-main b { color: #a33022; }
-.now-strip.accident .ns-sub { color: #8a3a30; }
-.now-strip.accident .ns-sub b.bad { color: #a01e12; }
-.now-strip.done { background: #eaf5ee; border-color: #c3e2ce; color: #23613f; }
-.now-strip.done .ns-main b { color: #1f6a45; }
-.now-strip.done .ns-sub { color: #3d7560; }
-.now-strip.done .ns-line { border-top-color: #c3e2ce; color: #1c5a3a; }
-.offer-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.offer-emoji { font-size: 15px; line-height: 1; flex: none; }
-.offer-name { font-size: 12.5px; font-weight: 900; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.offer-main { display: flex; flex-direction: column; margin-top: 1px; line-height: 1.2; }
-.offer-main small { font-size: 9px; font-weight: 700; color: #7a8590; letter-spacing: .01em; }
-.offer-main b { font-size: 17px; font-weight: 900; color: #8f5c0d; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.offer-card.rest .offer-main b { color: #2f7a55; }
-.offer-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 1px; }
-.ochip {
-  display: inline-block; padding: 1px 5px; border-radius: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.5;
-  background: #ece9dc; color: #5b6672; white-space: nowrap; font-variant-numeric: tabular-nums;
-}
-.ochip.risk-low { background: #dff1e5; color: #256245; }
-.ochip.risk-mid { background: #fbedd0; color: #8a590e; }
-.ochip.risk-high { background: #fbe0da; color: #a33022; }
-.ochip.warn { background: #fbe0da; color: #a33022; }
-.offer-foot { font-size: 9.5px; font-weight: 700; color: #6d7a87; margin-top: auto; padding-top: 2px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.offer-card.selected .offer-foot { color: #2c5f8c; font-weight: 800; }
-.offer-card.rest.selected .offer-foot { color: #286744; }
-
-/* --- 工事メニューのタグ --- */
-.menu-illus { position: relative; }
-.menu-tag {
-  position: absolute; top: 0; left: 0; padding: 1px 6px; border-radius: 8px; white-space: nowrap;
-  background: #fff6df; color: #8a6415; font-size: 9px; font-weight: 800; line-height: 1.5; border: 1px solid #f0dfb6;
-}
-.menu-tag.in { background: #e4f1fb; color: #2a679b; border-color: #c6def1; }
-
-/* --- 契約カード --- */
-.contract-card { background: var(--card); border: 1px solid rgba(230, 224, 207, .95); border-radius: 18px; box-shadow: 0 3px 10px rgba(45, 58, 74, .07); padding: 11px 12px; }
-.contract-card.active { border-color: #bcd6ea; background: #f4f9fd; box-shadow: 0 3px 10px rgba(46, 95, 140, .10); }
-.contract-card.done { background: #eef7f1; border-color: #c7e3d2; }
-.contract-card.locked { background: #f5f2e8; box-shadow: none; border-style: dashed; }
-.contract-head { display: flex; align-items: flex-start; gap: 9px; }
-.contract-emoji { flex: none; width: 42px; height: 42px; border-radius: 13px; background: #eaf2fa; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 1; }
-.contract-card.locked .contract-emoji { background: #ece8da; filter: grayscale(.5); }
-.contract-ttl { flex: 1; min-width: 0; }
-.contract-name { font-size: 14px; font-weight: 900; color: var(--navy); line-height: 1.35; }
-.contract-desc { font-size: 11.5px; font-weight: 600; color: #64717f; line-height: 1.5; margin-top: 1px; }
-.c-badge { display: inline-block; margin-left: 3px; padding: 1px 7px; border-radius: 999px; background: #3e7cb1; color: #fff; font-size: 9.5px; font-weight: 800; vertical-align: 1px; white-space: nowrap; }
-.contract-progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 800; color: #2c4a66; }
-.contract-progress b { font-size: 14px; font-weight: 900; }
-.contract-pips { display: inline-flex; gap: 4px; }
-.contract-pips i { width: 10px; height: 10px; border-radius: 50%; background: #d6e2ec; display: block; }
-.contract-pips i.on { background: #3e7cb1; }
-.contract-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.cchip { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cchip.good { background: #e2f2e6; color: #23613f; }
-.cchip.bad { background: #fbe6e1; color: #97352a; }
-.contract-reqs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
-.creq { display: inline-block; padding: 1px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; line-height: 1.6; white-space: nowrap; }
-.creq.ok { background: #e2f2e6; color: #23613f; }
-.creq.ng { background: #fbe6e1; color: #97352a; }
-.creq.period { background: #eef2f6; color: #4f6072; }
-.contract-btn { width: 100%; margin-top: 10px; }
-.contract-lock { margin-top: 8px; text-align: center; font-size: 11px; font-weight: 800; color: #9a6a1c; background: #fcf0d6; border-radius: 10px; padding: 6px 8px; line-height: 1.5; }
-.contract-note { margin-top: 8px; font-size: 11px; font-weight: 700; color: #5a6b7c; line-height: 1.55; }
-.contract-done-title { font-size: 15px; font-weight: 900; color: #23613f; }
-
-/* --- 結果シートの事故・契約 --- */
-.res-day.bad { color: #a33022; }
-.res-row em.good { color: var(--green); }
-.res-row em.bad { color: var(--red); }
-.tag.good { background: var(--green-bg); border-color: #c7e4d0; color: #23613f; }
-.tag.danger { background: var(--red-bg); border-color: #f0c5bd; color: #97352a; }
-.res-accident { margin-top: 12px; text-align: left; background: #fdeae6; border: 1px solid #f1c1b8; border-radius: 16px; padding: 10px 12px; }
-.acc-title { font-size: 15px; font-weight: 900; color: #a33022; margin-bottom: 3px; }
-.acc-line { font-size: 12.5px; font-weight: 700; color: #7d3a31; line-height: 1.65; }
-.acc-line b { color: #8f2418; font-weight: 900; font-variant-numeric: tabular-nums; }
-.res-contract { margin-top: 10px; background: #eef5fb; border: 1px solid #cfe0ef; border-radius: 14px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #3c5c7a; line-height: 1.6; text-align: left; }
-.res-contract b { color: #244d72; font-weight: 900; }
-.res-contract.done { background: var(--green-bg); border-color: #c3e2ce; color: #23613f; }
-.res-contract.done b { color: #1c5a3a; }
-
-@media (max-width: 340px) {
-  .offer-h { font-size: 13.5px; }
-  .offer-h small { font-size: 9.5px; }
-  .offer-grid { gap: 10px 6px; }
-  .offer-card { padding: 11px 6px 7px; min-height: 112px; }
-  .offer-name { font-size: 12px; }
-  .offer-main b { font-size: 15.5px; }
-  .ochip { font-size: 9px; padding: 1px 4px; }
-  .offer-foot { font-size: 9px; }
-  .fatigue-top { font-size: 11.5px; }
-  .contract-card { padding: 10px; }
-  .contract-chips { gap: 3px; }
-  .cchip { font-size: 9.5px; padding: 2px 6px; }
-  .creq { font-size: 9.5px; padding: 1px 6px; }
+  .scene-banner { height: 92px; }
+  .dec-title { font-size: 16.5px; }
+  .opt-name { font-size: 14px; }
+  .opt { padding: 9px 9px 8px; }
+  .opt-emoji { font-size: 17px; }
+  .ochip { font-size: 9.5px; padding: 1px 5px; }
+  .res-title { font-size: 17px; }
+  .res-big b { font-size: 33px; }
+  .memo-title { font-size: 14.5px; }
+  .memo-body, .res-narrative { font-size: 12px; }
+  .gauge-top { font-size: 10px; }
+  .gauge-top b { font-size: 13.5px; }
+  .gauge-note { font-size: 9px; }
+  .nb-title { font-size: 17px; }
+  .goal-title { font-size: 19px; }
 }
 
 </style>
@@ -604,9 +511,9 @@ button { font-family: inherit; }
       <div class="title-badge" id="title-badge"></div>
       <div class="title-kicker">RAILWAY MAINTENANCE GAME</div>
       <h1 class="title-main">線路メンテ<br>経営記</h1>
-      <p class="title-sub">線路を守る会社を、30日でそだてよう。</p>
+      <p class="title-sub">1日1つの判断で、線路を守る会社を30日そだてよう。</p>
       <div class="title-buttons" id="title-buttons"></div>
-      <div class="title-foot">📱 スマホ・PC両対応　💾 自動保存</div>
+      <div class="title-foot">📱 スマホ・PC両対応　💾 自動保存　📒 保線手帳つき</div>
     </div>
     <div class="title-deco" id="title-deco"></div>
   </section>
@@ -627,9 +534,12 @@ button { font-family: inherit; }
 </div>
 <script>
 /* ============================================================
-   線路メンテ経営記（奥深さアップ版） - ゲームエンジン
-   ブラウザ・Node 両対応。ここには計算だけを置く。
-   お金の単位は「万円」（整数）。
+   線路メンテ経営記（1日1判断版） - ゲームエンジン
+   ブラウザ・Node 両対応。ここには計算とデータだけを置く。
+   お金の単位は「万円」。
+   ・毎日「1つの判断」を2〜3個の選択肢から選ぶ
+   ・選んだ結果は 安全・信頼・つかれ・経験 に積み重なり、次の成果を変える
+   ・選択のたびに「保線メモ」が手に入り、鉄道保全の知識がたまっていく
    ============================================================ */
 (function (root, factory) {
   const api = factory();
@@ -642,6 +552,7 @@ button { font-family: inherit; }
     goalDays: 30,         // 30日でいったん成績発表
     startMoney: 50,       // 万円
     startRep: 20,         // 安全度 0〜100（★ = rep / 20）
+    startTrust: 10,       // 信頼度 0〜100
     baseSites: 6,         // 基本の依頼数（1日あたりの現場数）
     baseCapacity: 12,     // 1日に回れる現場数（作業班の数）
     crewStep: 9,          // 作業班グレード1回で増える現場数（12→21→30→39）
@@ -657,19 +568,47 @@ button { font-family: inherit; }
     maxLevel: 3,
     fatigueMax: 100,
     fatigueWarn: 70,      // このあたりから事故リスクがぐんと上がる
-    baseRecover: 3        // 毎日の基本回復量
+    baseRecover: 3,       // 毎日の基本回復量
+    restOfferAt: 40,      // つかれがこの値をこえると「休養日」が選択肢に出る
+    urgentChance: 0.22,   // 緊急依頼が出る確率（3日目以降）
+    expBonus: 0.08,       // 分野Lv1ごとの単価アップ（×1.08）
+    expRisk: 0.95,        // 分野Lv1ごとの事故リスク（×0.95）
+    trustStep: 20,        // 信頼の区切り（20ごとに段階アップ）
+    trustTicket: 0.05,    // 信頼段階1ごとの単価アップ
+    trustDemand: 1,       // 信頼段階1ごとの依頼数アップ
+    trustMaxTier: 5,
+    certBonus: 1.03,      // 軌道整備士の単価倍率（ずっと）
+    accidentSales: 0.12,
+    accidentCompPct: 0.25,
+    accidentCompFlat: 15,
+    accidentRep: 10,
+    accidentTrust: 12,
+    accidentFatigue: 10,
+    contractDoneTrust: 6,
+    contractFailTrust: 5,
+    investEvery: 3        // 設備投資の打診は最低これだけ日数をあける
   };
+
+  // ---------- 経験の分野 ----------
+  const DOMAINS = {
+    track:     { id: 'track',     name: '軌道' },
+    structure: { id: 'structure', name: '構造物' },
+    safety:    { id: 'safety',    name: '安全管理' }
+  };
+  const DOMAIN_ORDER = ['track', 'structure', 'safety'];
+  const EXP_THRESHOLDS = [2, 5, 9, 14, 20];   // 経験がここに届くたびにLvアップ（Lv0〜5）
 
   // ---------- 工事メニュー（請け負うと、その仕事の依頼が来るようになる） ----------
   // ticket: 1か所あたり単価 / siteMult: 依頼の多さ / fatigue: つかれの増え方
   // danger: 基本の事故リスク(%) / repUse: 働いたときの安全アップ / wx: out=屋外, in=トンネル
+  // domain: 経験がたまる分野 / trust: 働いたときの信頼アップ
   const JOBS = [
-    { id: 'teiki',   name: '日常点検',     emoji: '🔍', owned: true, cost: 0,   ticket: 5,  siteMult: 1.00, fatigue: 11, danger: 0.9, repUse: 1.0, wx: 'out', instantRep: 0, note: '毎日こつこつ。安全を守る基本業務' },
-    { id: 'rail',    name: 'レール交換',   emoji: '🛤️', owned: true, cost: 0,   ticket: 9,  siteMult: 0.74, fatigue: 19, danger: 1.6, repUse: 0.8, wx: 'out', instantRep: 0, note: 'すり減ったレールを新品に' },
-    { id: 'bunki',   name: '分岐器整備',   emoji: '🔀', owned: false, cost: 110, ticket: 12, siteMult: 0.66, fatigue: 18, danger: 1.4, repUse: 0.9, wx: 'out', instantRep: 4, note: 'ポイントを整備して詰まりを防ぐ' },
-    { id: 'ballast', name: 'バラスト補充', emoji: '🪨', owned: false, cost: 170, ticket: 15, siteMult: 0.68, fatigue: 23, danger: 1.9, repUse: 0.9, wx: 'out', instantRep: 4, note: '砕石を入れて線路をがっしりと' },
-    { id: 'tunnel',  name: 'トンネル点検', emoji: '🚇', owned: false, cost: 270, ticket: 14, siteMult: 0.82, fatigue: 16, danger: 1.3, repUse: 1.1, wx: 'in',  instantRep: 6, note: '雨の日でも進めやすい。トンネルは雨に強い' },
-    { id: 'bridge',  name: '橋りょう補修', emoji: '🌉', owned: false, cost: 400, ticket: 27, siteMult: 0.48, fatigue: 27, danger: 2.4, repUse: 1.2, wx: 'out', instantRep: 8, note: '橋を直す大きな工事。単価が高い！' }
+    { id: 'teiki',   name: '日常点検',     emoji: '🔍', owned: true,  cost: 0,   ticket: 5,  siteMult: 1.00, fatigue: 11, danger: 0.9, repUse: 1.0, wx: 'out', instantRep: 0, domain: 'safety',    trust: 1.2, desc: '線路を歩いて見て回る、安全の基本。' },
+    { id: 'rail',    name: 'レール交換',   emoji: '🛤️', owned: true,  cost: 0,   ticket: 9,  siteMult: 0.74, fatigue: 19, danger: 1.6, repUse: 0.8, wx: 'out', instantRep: 0, domain: 'track',     trust: 1.2, desc: 'すり減ったレールを新品に取りかえる。' },
+    { id: 'bunki',   name: '分岐器整備',   emoji: '🔀', owned: false, cost: 110, ticket: 12, siteMult: 0.66, fatigue: 18, danger: 1.4, repUse: 0.9, wx: 'out', instantRep: 4, domain: 'track',     trust: 1.4, desc: 'ポイントを整備して、詰まりや故障を防ぐ。' },
+    { id: 'ballast', name: 'バラスト補充', emoji: '🪨', owned: false, cost: 170, ticket: 15, siteMult: 0.68, fatigue: 23, danger: 1.9, repUse: 0.9, wx: 'out', instantRep: 4, domain: 'track',     trust: 1.4, desc: '砕石を入れて、線路をがっしり支える。' },
+    { id: 'tunnel',  name: 'トンネル点検', emoji: '🚇', owned: false, cost: 270, ticket: 14, siteMult: 0.82, fatigue: 16, danger: 1.3, repUse: 1.1, wx: 'in',  instantRep: 6, domain: 'structure', trust: 1.5, desc: '雨の日でも進めやすい、トンネルの点検。' },
+    { id: 'bridge',  name: '橋りょう補修', emoji: '🌉', owned: false, cost: 400, ticket: 27, siteMult: 0.48, fatigue: 27, danger: 2.4, repUse: 1.2, wx: 'out', instantRep: 8, domain: 'structure', trust: 1.8, desc: '橋を直す大きな工事。単価が高い！' }
   ];
   const JOB_MAP = {};
   JOBS.forEach(function (j) { JOB_MAP[j.id] = j; });
@@ -691,36 +630,236 @@ button { font-family: inherit; }
     cloudy: { key: 'cloudy', label: 'くもり', emoji: '☁️', note: 'ふつうの一日',         hint: 'ふつうの一日',       siteOut: 1.00, siteIn: 1.00, riskOut: 1.00, riskIn: 1.00 },
     rain:   { key: 'rain',   label: '雨',     emoji: '🌧️', note: '雨で屋外はすすみにくい…', hint: '屋外はすくない／トンネルはOK', siteOut: 0.82, siteIn: 1.08, riskOut: 1.20, riskIn: 0.95 }
   };
+  // 特別な出来事の日は天気を固定する（猛暑の日は晴れ、台風の日は雨）
+  const FORCE_WEATHER = { 12: 'sunny', 27: 'rain' };
 
   // ---------- 特別な依頼 ----------
   const SPECIALS = {
-    patrol: { id: 'patrol', kind: 'patrol', name: '安全点検', emoji: '🦺', ticket: 4, siteMult: 0.80, fatigue: 9,  danger: 0.5, repUse: 2.4, wx: 'out', note: 'もうけは少ないが、安全がぐんぐん上がる' },
-    urgent: { id: 'urgent', kind: 'urgent', name: '緊急依頼', emoji: '🚨', ticketBase: 12, ticketScale: 0.5, siteMult: 0.55, fatigue: 27, danger: 3.2, repUse: 0.2, wx: 'out', note: '単価が高いが、つかれと事故リスクも大きい' },
-    rest:   { id: 'rest',   kind: 'rest',   name: '休養日',   emoji: '😴', note: '今日は休んで、作業班のつかれをしっかりいやす' }
+    patrol: { id: 'patrol', kind: 'patrol', name: '安全点検', emoji: '🦺', ticket: 4, siteMult: 0.80, fatigue: 9,  danger: 0.5, repUse: 2.4, wx: 'out', domain: 'safety', trust: 2.0, desc: 'もうけは少ないが、安全がぐんぐん上がる。' },
+    urgent: { id: 'urgent', kind: 'urgent', name: '緊急依頼', emoji: '🚨', ticketBase: 12, ticketScale: 0.5, siteMult: 0.55, fatigue: 27, danger: 3.2, repUse: 0.2, wx: 'out', domain: null, trust: 1.0, desc: '単価が高いが、つかれと事故リスクも大きい。' },
+    rest:   { id: 'rest',   kind: 'rest',   name: '休養日',   emoji: '😴', desc: '今日は休んで、作業班のつかれをしっかりいやす。' }
   };
 
   // ---------- 鉄道会社との契約 ----------
-  // req.rep は安全度（30 = ★1.5）。fee=前金 / bonus=完工ボーナス / breach=事故を出したときの違約金
+  // req.trust は信頼度（20ごとに段階アップ） / fee=前金 / bonus=完工ボーナス / breach=事故を出したときの違約金
   const CONTRACTS = [
-    { id: 'local',      name: 'ローカル線の点検契約',   emoji: '🚃', days: 5,  fee: 50,  bonus: 80,  breach: 50,  demand: 3, req: { rep: 28 },                    desc: '小さな路線の安全を毎日見守る契約。' },
-    { id: 'commute',    name: '通勤線の保線契約',       emoji: '🚆', days: 6,  fee: 120, bonus: 180, breach: 120, demand: 5, req: { rep: 50, crew: 1 },           desc: '朝のラッシュを支える、大事な契約。' },
-    { id: 'shinkansen', name: '新幹線の特別保線契約',   emoji: '🚄', days: 8,  fee: 250, bonus: 400, breach: 250, demand: 8, req: { rep: 72, crew: 2, machine: 2 }, desc: '日本一きびしい安全基準の契約。' }
+    { id: 'local',      name: 'ローカル線の点検契約',   emoji: '🚃', days: 5,  fee: 50,  bonus: 80,  breach: 50,  demand: 3, req: { trust: 20 },                    desc: '小さな路線の安全を毎日見守る契約。' },
+    { id: 'commute',    name: '通勤線の保線契約',       emoji: '🚆', days: 6,  fee: 120, bonus: 180, breach: 120, demand: 5, req: { trust: 40, crew: 1 },           desc: '朝のラッシュを支える、大事な契約。' },
+    { id: 'shinkansen', name: '新幹線の特別保線契約',   emoji: '🚄', days: 8,  fee: 250, bonus: 400, breach: 250, demand: 8, req: { trust: 60, crew: 2, machine: 1 }, desc: '日本一きびしい安全基準の契約。' }
   ];
   const CONTRACT_MAP = {};
   CONTRACTS.forEach(function (c) { CONTRACT_MAP[c.id] = c; });
 
   // ---------- 30日目のランク（30日間の売上で判定・単位は万円） ----------
   const RANKS = [
-    { rank: 'S', min: 8000, title: '鉄道を守る達人経営者', comment: '安全も売上も一流！ だれもが安心して任せられる、最高のチームだね！' },
-    { rank: 'A', min: 6000, title: '頼れる会社の社長',     comment: '事故に気をつけながら、しっかり会社を大きくできたね。見事な経営手腕！' },
-    { rank: 'B', min: 4400, title: 'しっかり経営',         comment: '順調に会社を大きくできた。つかれと事故に気をつけると、さらに伸びるよ！' },
-    { rank: 'C', min: 2900, title: 'かけだし社長',         comment: 'まずはここから。依頼を選ぶときは「売上・事故リスク・つかれ」を見比べよう。' },
-    { rank: 'D', min: -Infinity, title: '修行が必要',       comment: '会社を育てるコツは「依頼を選ぶ」「休む」「設備をととのえる」の3つ！' }
+    { rank: 'S', min: 5000, title: '鉄道を守る達人経営者', comment: '安全も売上も一流！ だれもが安心して任せられる、最高のチームだね！' },
+    { rank: 'A', min: 4400, title: '頼れる会社の社長',     comment: '事故に気をつけながら、しっかり会社を大きくできたね。見事な経営手腕！' },
+    { rank: 'B', min: 3500, title: 'しっかり経営',         comment: '順調に会社を大きくできた。選択の積み重ねが、ちゃんと成果になっているよ！' },
+    { rank: 'C', min: 2500, title: 'かけだし社長',         comment: 'まずはここから。安全・信頼・経験のつながりを意識すると、もっと伸びるよ！' },
+    { rank: 'D', min: -Infinity, title: '修行が必要',       comment: '会社を育てるコツは「現場を選ぶ」「休む」「人と設備に投資する」の3つ！' }
   ];
   function rankFor(totalSales) {
     for (let i = 0; i < RANKS.length; i++) if (totalSales >= RANKS[i].min) return RANKS[i];
     return RANKS[RANKS.length - 1];
   }
+
+  // ---------- 保線メモ（プレイしながら自然に学べる知識） ----------
+  // cat: 軌道 / 構造物 / 安全 / しくみ / 天気・災害 / 会社
+  const MEMOS = [
+    // 日常点検
+    { id: 'm_teiki_1', cat: '安全', title: '日常点検は線路の健康診断', body: '毎日列車が走る線路を、保線の担当者が歩いて見て回るのが日常点検（巡回）。レールの傷、ボルトのゆるみ、道床のへこみなど、小さな異変を早く見つけるのが目的です。' },
+    { id: 'm_teiki_2', cat: 'しくみ', title: '列車が通らない間に点検する', body: '線路の点検は、列車の運行を止める「線路閉鎖」の時間に行うのが基本。終電から始発までの短い時間に、限られた人数と機械で効率よく作業します。' },
+    { id: 'm_teiki_3', cat: '安全', title: 'ヒヤリハットを活かす', body: '「危なかった」という小さな気づきを記録して共有すると、大きな事故を防げます。1件の重大事故の裏には、たくさんの軽微なトラブルがあると考えられています。' },
+    // レール交換
+    { id: 'm_rail_1', cat: '軌道', title: 'レールは削れて、疲れる', body: 'レールは車輪との接触で少しずつ摩耗し、列車の重みで疲労もたまります。傷みが進むと折損につながるため、状態を見て計画的に交換します。' },
+    { id: 'm_rail_2', cat: '軌道', title: 'レールは温度で伸び縮みする', body: '鉄のレールは夏に伸び、冬に縮みます。長くつないだロングレールは特に伸縮の管理が大切で、暑い日は線路が横に曲がる「座屈」、寒い日は折損に警戒します。' },
+    { id: 'm_rail_3', cat: 'しくみ', title: 'レール交換は夜中の短い時間に', body: 'レール交換は重い部材と大がかりな段取りが必要です。列車の合間をぬって、短い線路閉鎖の中で計画的に進めます。' },
+    // 分岐器整備
+    { id: 'm_bunki_1', cat: '軌道', title: 'ポイントは線路の分かれ道', body: '分岐器（ポイント）は、列車の進路を切りかえる装置です。動く部品が多く、摩耗や異物のかみ込みで動かなくなると、列車の遅れに直結します。' },
+    { id: 'm_bunki_2', cat: '軌道', title: '転換器とクロッシング', body: '分岐器は、レールを動かして進路をかえる「転換器」と、レールが交差する「クロッシング」などからできています。すき間の管理がとても大切です。' },
+    // バラスト補充
+    { id: 'm_ballast_1', cat: '軌道', title: 'バラストは線路のクッション', body: 'レールの下に敷く砕石（バラスト）は、列車の重みを分散し、雨水を流し、線路のゆがみを抑える役割をもっています。' },
+    { id: 'm_ballast_2', cat: '軌道', title: 'マルチプルタイタンパー', body: 'バラストを突き固めて線路を正しい位置にもどすのが「マルチプルタイタンパー」などの保線機械です。人の力では時間がかかる作業を、短い線路閉鎖時間で終わらせます。' },
+    // トンネル点検
+    { id: 'm_tunnel_1', cat: '構造物', title: 'トンネルは雨に強い味方', body: 'トンネル内の点検は、屋外のような雨の影響を受けにくい作業です。雨の日に屋外工事が止まっても、トンネルの仕事は進めやすいのです。' },
+    { id: 'm_tunnel_2', cat: '構造物', title: '見えないところに水の通り道', body: 'トンネルは周りの山からの水が染み出しやすく、漏水はコンクリートや設備を傷めます。点検ではひび割れや水漏れの跡をよく見ます。' },
+    // 橋りょう補修
+    { id: 'm_bridge_1', cat: '構造物', title: '橋は列車の重みを支える', body: '鉄道橋は、列車の重い荷重と長年の風雨にさらされています。鋼材のさびやコンクリートのひび割れを早く見つけて補修することが、長持ちの秘けつです。' },
+    { id: 'm_bridge_2', cat: '構造物', title: '近接目視で構造物を点検', body: '橋やトンネルなどの構造物は、近くで目視する「近接目視」を中心に定期点検し、変状の進み具合を記録して補修の優先順位を決めます。' },
+    // 安全点検
+    { id: 'm_patrol_1', cat: '安全', title: '安全点検は「転ばぬ先の杖」', body: '売上は少なくても、線路や設備の危ないところを先回りして直すのが安全点検です。安全への取り組みは、鉄道会社からの信頼にもつながります。' },
+    { id: 'm_patrol_2', cat: '安全', title: '指差呼称と声出し確認', body: '「よし！」の指差呼称や声出し確認は、うっかりミスを防ぐ基本です。地味ですが、鉄道の安全を支える大切な習慣です。' },
+    // 緊急依頼
+    { id: 'm_urgent_1', cat: '安全', title: '緊急依頼の落とし穴', body: '緊急の補修は単価が高い反面、段取り不足のまま進めると事故のもとになります。つかれがたまっているときは、特に慎重に判断したいところです。' },
+    // 休養日
+    { id: 'm_rest_1', cat: '安全', title: '休むことも安全への投資', body: '夜間作業の多い保線の仕事では、睡眠不足や疲労が事故のもとになります。作業班がしっかり休める環境づくりも、経営者の大切な仕事です。' },
+    // 特別な出来事
+    { id: 'm_lineblock', cat: 'しくみ', title: '「線路閉鎖」と「作業間合」', body: '列車を止めている時間を「線路閉鎖」、実際に作業できる時間帯を「作業間合（かんかく）」と呼びます。終電後から始発まで、実作業は2〜3時間しかないことも多いのです。' },
+    { id: 'm_trackirreg', cat: '軌道', title: '軌道変位と軌道検測車', body: '線路のゆがみを「軌道変位」と呼び、高低・通り・水準・軌間などの項目で管理します。専用の軌道検測車（通称「マヤ」）で測り、少しのゆがみも見逃しません。' },
+    { id: 'm_lookout', cat: '安全', title: '列車見張員は命を守る最後の砦', body: '線路の作業中に列車の接近を知らせるのが列車見張員です。見張りを置けないときは作業をしない——それが鉄道工事の鉄則です。' },
+    { id: 'm_heat', cat: '軌道', title: 'レール温度と座屈', body: '夏の暑い日、レールの温度は気温よりずっと高くなり、50〜60℃をこえることもあります。レールが伸びすぎて線路が横に曲がる「座屈」を防ぐため、温度の管理と点検を強化します。' },
+    { id: 'm_nearmiss', cat: '安全', title: 'ヒヤリハットとハインリッヒの法則', body: '1件の重大事故の背景には、約29件の軽い事故と約300件のヒヤリハットがある——これが「ハインリッヒの法則」です。小さな報告を活かすほど、事故は減らせます。' },
+    { id: 'm_audit', cat: '会社', title: '安全監査は日ごろの積み重ね', body: '鉄道会社や国は、工事現場の安全管理がきちんとされているか確認します。監査の日にだけ取りつくろうのではなく、日ごろの安全への取り組みがそのまま評価につながります。' },
+    { id: 'm_cert', cat: '会社', title: '軌道整備士という資格', body: '線路の点検・整備の専門家として「軌道整備士」という国家資格があります。資格をもつ社員が育つと、会社の技術力と信用が上がります。' },
+    { id: 'm_crossing', cat: '安全', title: '踏切は地域と線路の交差点', body: '踏切は地域の人たちの暮らしと線路が交わる場所です。遮断機や警報機の点検、見通しの確認など、踏切の安全も保線の大切な仕事のひとつです。' },
+    { id: 'm_typhoon', cat: '天気・災害', title: '台風・大雨の日は安全第一', body: '大雨のときは、線路際の斜面の崩れや冠水、川の増水に注意が必要です。無理に工事を続けず、作業を止めて見回りや安全確認に切りかえる判断も立派な仕事です。' },
+    // 設備投資
+    { id: 'm_gear_crew', cat: '会社', title: '作業班をふやすと回れる現場が増える', body: '一度に回れる現場の数は、作業班の人数で決まります。ただし、人数を増やすだけでは事故は減りません。安全教育とセットで考えることが大切です。' },
+    { id: 'm_gear_machine', cat: '会社', title: '保線機械で精度とスピードを上げる', body: 'バラストを突き固めるマルチプルタイタンパーや、線路のゆがみを測る軌道検測車など、保線機械は作業の精度とスピードを上げ、事故リスクも下げます。' },
+    { id: 'm_gear_safety', cat: '会社', title: '安全教育で危険に気づく力を育てる', body: '安全教育や訓練を重ねると、作業員が危険に気づく力が上がります。会社全体の安全レベルが上がると、事故リスクが下がり、鉄道会社からの信頼も高まります。' },
+    { id: 'm_gear_rest', cat: '会社', title: '休憩室をととのえる', body: '夜間作業の多い保線の仕事では、休憩と睡眠が安全の基本です。休憩室を整えると、作業班のつかれが抜けやすくなります。' },
+    // 新しい工事の請負
+    { id: 'm_job_bunki', cat: '軌道', title: '分岐器整備を請け負うと', body: '分岐器の整備は高い技術が求められますが、単価の高い仕事です。請け負うと、安全への取り組みが評価され、会社の安全度も上がります。' },
+    { id: 'm_job_ballast', cat: '軌道', title: 'バラスト補充を請け負うと', body: 'バラスト補充は線路をがっしり支える大切な仕事。単価が高く、つかれも大きいので、作業班の状態を見ながら計画的に入れましょう。' },
+    { id: 'm_job_tunnel', cat: '構造物', title: 'トンネル点検を請け負うと', body: 'トンネル点検は雨の日でも進めやすいのが強み。天気に関係なく依頼が来るので、雨予報の日の味方になります。' },
+    { id: 'm_job_bridge', cat: '構造物', title: '橋りょう補修を請け負うと', body: '橋りょう補修は単価がとても高い大きな工事。その分、つかれと事故リスクも大きいので、安全教育や保線機械で備えてから挑みましょう。' },
+    // 契約
+    { id: 'm_contract_local', cat: '会社', title: 'ローカル線の点検契約', body: '地方の小さな路線は、利用者にとって大切な足。毎日の点検を任されることは、会社にとって大きな信用の証です。' },
+    { id: 'm_contract_commute', cat: '会社', title: '通勤線の保線契約', body: '朝のラッシュを支える通勤線は、時間に厳しい路線。少しの遅れも許されないため、鉄道会社は安全実績のある会社に工事を任せます。' },
+    { id: 'm_contract_shinkansen', cat: '会社', title: '新幹線の特別保線契約', body: '新幹線はスピードが速く、線路のゆがみや部材の傷がわずかでも大きく影響します。点検・工事に使える時間は限られるので、計画性と精度が特に求められます。' }
+  ];
+  const MEMO_MAP = {};
+  MEMOS.forEach(function (m) { MEMO_MAP[m.id] = m; });
+
+  // 仕事をしたときに表示するメモ（順番に表示。全部見たら最初にもどる）
+  const JOB_MEMOS = {
+    teiki:   ['m_teiki_1', 'm_teiki_2', 'm_teiki_3'],
+    rail:    ['m_rail_1', 'm_rail_2', 'm_rail_3'],
+    bunki:   ['m_bunki_1', 'm_bunki_2'],
+    ballast: ['m_ballast_1', 'm_ballast_2'],
+    tunnel:  ['m_tunnel_1', 'm_tunnel_2'],
+    bridge:  ['m_bridge_1', 'm_bridge_2'],
+    patrol:  ['m_patrol_1', 'm_patrol_2'],
+    urgent:  ['m_urgent_1'],
+    rest:    ['m_rest_1']
+  };
+  const GEAR_MEMOS = { crew: 'm_gear_crew', machine: 'm_gear_machine', safety: 'm_gear_safety', rest: 'm_gear_rest' };
+  const JOB_UNLOCK_MEMOS = { bunki: 'm_job_bunki', ballast: 'm_job_ballast', tunnel: 'm_job_tunnel', bridge: 'm_job_bridge' };
+  const CONTRACT_MEMOS = { local: 'm_contract_local', commute: 'm_contract_commute', shinkansen: 'm_contract_shinkansen' };
+
+  // ---------- 特別な出来事（3日ごとに1回・全9回） ----------
+  // fx: salesPct=基準売上(レール交換の売上)に対する割合 / money=直接の増減(万円) / rep / trust / fatigue / exp / cert
+  const EVENTS = [
+    {
+      id: 'lineblock', day: 3, emoji: '🌙', title: '終電後の線路閉鎖',
+      text: '今夜のレール交換に使えるのは、終電後から始発までの約2時間だけ。どう段取りする？',
+      memo: 'm_lineblock',
+      options: [
+        { key: 'a', emoji: '💡', label: '照明と見張りを万全にして、確実に終わらせる', desc: '安全第一。決められた時間でしっかり仕上げる。',
+          fx: { salesPct: 0.55, fatigue: 12, rep: 2.5, trust: 3, exp: { track: 1 } },
+          result: '照明と見張りを整え、短い時間の中でも安全にレール交換を終えた。' },
+        { key: 'b', emoji: '⚡', label: '手分けして、一気に進める', desc: '段取りを省いてスピード勝負。たくさん現場を回れる。',
+          fx: { salesPct: 1.05, fatigue: 24, rep: 0.3, trust: -2, exp: { track: 1 } },
+          result: '短い時間で多くの作業を終えたが、バタバタで危ない場面が何度もあった…。' }
+      ]
+    },
+    {
+      id: 'trackirreg', day: 6, emoji: '📈', title: '線路のゆがみが見つかった',
+      text: '軌道検測車（マヤ）のデータで、線路のゆがみ「軌道変位」が見つかった。どうする？',
+      memo: 'm_trackirreg',
+      options: [
+        { key: 'a', emoji: '🛠️', label: '予定を切りかえて、すぐ補修する', desc: '小さなゆがみのうちに直しておく。',
+          fx: { salesPct: 0.35, fatigue: 14, rep: 3, trust: 2.5, exp: { track: 1 } },
+          result: 'ゆがみを早めに直し、列車はスムーズに走っている。先手の仕事は信頼につながる。' },
+        { key: 'b', emoji: '📅', label: '記録して、定期工事の日にまとめて直す', desc: '今日は予定どおりの仕事を進める。',
+          fx: { salesPct: 0.85, fatigue: 12, rep: 0.3, trust: -0.5, exp: { track: 1 } },
+          result: '今日の売上は伸びたが、線路のゆがみは少し残ったまま…。' }
+      ]
+    },
+    {
+      id: 'lookout', day: 9, emoji: '👀', title: '列車見張りの人手が足りない',
+      text: '作業中に列車の接近を知らせる「列車見張り」の人手が足りない。どうする？',
+      memo: 'm_lookout',
+      options: [
+        { key: 'a', emoji: '🤝', label: '応援を頼んで、専任の見張りを置く', desc: '費用はかかるが、見張りを最優先で確保する。',
+          fx: { money: -25, rep: 2, trust: 2.5 },
+          result: '専任の見張りが付き、作業員は目の前の仕事に集中できた。' },
+        { key: 'b', emoji: '👷', label: '自分たちで見張りながら作業する', desc: '費用はかけないが、手元がおろそかになりやすい。',
+          fx: { salesPct: 0.15, fatigue: 8, rep: -1.5, trust: -1 },
+          result: '費用は節約できたが、作業員は気が気でない。見張りの目は、作業員の命を守る最後の砦だ。' }
+      ]
+    },
+    {
+      id: 'heat', day: 12, emoji: '🔥', title: '猛暑日、レールが熱い',
+      text: '気温35℃。強い日ざしでレールは熱くなっている。夏のレールは伸びやすく、線路が横に曲がる「座屈」のおそれも。今日の点検、どうする？',
+      memo: 'm_heat',
+      options: [
+        { key: 'a', emoji: '🌡️', label: '作業を短縮し、レール温度をこまめに測る', desc: '温度を見ながら、無理のない範囲で進める。',
+          fx: { salesPct: 0.4, fatigue: 8, rep: 2.5, trust: 2.5, exp: { track: 1 } },
+          result: 'レールの温度を見ながら作業を進め、暑さの中でも事故なく終えた。' },
+        { key: 'b', emoji: '💪', label: '予定どおり、がっつり稼ぐ', desc: '暑さを押して、いつもどおりの量をこなす。',
+          fx: { salesPct: 1.25, fatigue: 20, rep: -1, trust: -0.5, exp: { track: 1 } },
+          result: '売上は大きく伸びたが、熱くなったレールにひやりとする場面があった。' }
+      ]
+    },
+    {
+      id: 'nearmiss', day: 15, emoji: '📝', title: '新人がヒヤリハットを報告してきた',
+      text: '新人が「作業中に転びかけた」とヒヤリハットを報告してきた。どうする？',
+      memo: 'm_nearmiss',
+      options: [
+        { key: 'a', emoji: '💬', label: 'みんなで共有して、対策を話し合う', desc: '時間はかかるが、同じ失敗を二度と繰り返さない。',
+          fx: { fatigue: 3, rep: 3, trust: 3, exp: { safety: 1 } },
+          result: '「次はこうしよう」と対策を決めた。報告しやすい空気が、事故を遠ざける。' },
+        { key: 'b', emoji: '📦', label: '忙しいので、あとで聞く', desc: 'その分、現場を1か所多く回る。',
+          fx: { salesPct: 0.35, fatigue: 6, rep: -1.5, trust: -2 },
+          result: '報告はうやむやに…。同じ危ない場面が、また起きるかもしれない。' }
+      ]
+    },
+    {
+      id: 'audit', day: 18, emoji: '🔍', title: '鉄道会社の抜き打ち安全監査',
+      text: '鉄道会社の担当者が、抜き打ちで現場の安全監査に来た。どう対応する？',
+      memo: 'm_audit',
+      options: [
+        { key: 'a', emoji: '😊', label: 'ふだんどおりの現場をそのまま見てもらう', desc: '日ごろの安全への取り組みが、そのまま評価になる。',
+          fx: function (s) { const good = s.rep >= 45; return { rep: 1, trust: good ? 5 : 1.5, exp: { safety: 1 } }; },
+          result: function (s) { return s.rep >= 46 ? '日ごろの安全への取り組みが伝わり、監査員から高い評価をもらった！' : 'ふだんの様子を見てもらったが、指摘もいくつか…。安全を積み上げれば、次はもっと良くなる。'; } },
+        { key: 'b', emoji: '🧹', label: '念入りに清掃・点検しなおしてから迎える', desc: '費用と時間をかけて、現場を整えきる。',
+          fx: { money: -30, fatigue: 8, rep: 1.5, trust: 2.5 },
+          result: '時間をかけて整えた現場はきれいだったが、費用とつかれもかかった。' }
+      ]
+    },
+    {
+      id: 'cert', day: 21, emoji: '🎓', title: '社員が資格に挑戦したいと言っている',
+      text: '社員が「軌道整備士」の資格に挑戦したいと言っている。どうする？',
+      memo: 'm_cert',
+      options: [
+        { key: 'a', emoji: '📚', label: '費用を出して、勉強を応援する', desc: '費用はかかるが、資格は会社の技術力になる。',
+          fx: { money: -20, fatigue: 4, rep: 1.5, trust: 3, exp: { safety: 1 }, cert: true },
+          result: '社員は見事に軌道整備士の資格を取得！ 会社の技術力が上がり、これからの仕事の単価もアップする。' },
+        { key: 'b', emoji: '🛠️', label: '今は現場を優先してもらう', desc: '資格のことはあとまわし。今日は現場を回す。',
+          fx: { salesPct: 0.5, fatigue: 8 },
+          result: '資格のことはまた今度。今日は現場を回した。' }
+      ]
+    },
+    {
+      id: 'crossing', day: 24, emoji: '🚸', title: '通学路の踏切が心配',
+      text: '地元の自治会から「通学路の踏切が心配」と相談された。どうする？',
+      memo: 'm_crossing',
+      options: [
+        { key: 'a', emoji: '❤️', label: '無料で踏切の点検を引き受ける', desc: 'もうけはないが、地域からの信頼は大きい。',
+          fx: { money: -10, fatigue: 8, rep: 1.5, trust: 5, exp: { safety: 1 } },
+          result: '踏切の安全を確認し、地域の人たちから感謝された。会社の評判が上がった！' },
+        { key: 'b', emoji: '💴', label: '有料の点検として請ける', desc: '仕事として報酬をもらう。',
+          fx: { salesPct: 0.45, fatigue: 9, rep: 0.8, trust: 1, exp: { safety: 1 } },
+          result: '点検の報酬をもらった。地域との関係は、ほどほどの距離感だ。' }
+      ]
+    },
+    {
+      id: 'typhoon', day: 27, emoji: '🌀', title: '大型台風が近づいている',
+      text: '大型台風が近づき、明日は大雨になりそうだ。今日の現場、どうする？',
+      memo: 'm_typhoon',
+      options: [
+        { key: 'a', emoji: '🛑', label: '安全第一で作業を止め、線路の見回りに切りかえる', desc: '無理をしない。鉄道会社も安心して任せられる。',
+          fx: { fatigue: -4, rep: 2, trust: 3, exp: { safety: 1 } },
+          result: '危険な作業は中止し、見回りで異常がないか確認した。無事に台風をやり過ごした。' },
+        { key: 'b', emoji: '⚡', label: '雨が強まる前に、屋外工事を急いで終わらせる', desc: '売上は伸びるが、風雨の中の作業は危ない。',
+          fx: { salesPct: 0.85, fatigue: 18, rep: -1, trust: -1 },
+          result: '工事は終わったが、風雨の中で危ない場面があった。' }
+      ]
+    }
+  ];
+  const EVENT_MAP = {};
+  EVENTS.forEach(function (e) { EVENT_MAP[e.id] = e; });
 
   // ---------- 乱数（決定的） ----------
   function hashRand(a, b) {
@@ -733,9 +872,18 @@ button { font-family: inherit; }
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
   function round1(v) { return Math.round(v * 10) / 10; }
   function round2(v) { return Math.round(v * 100) / 100; }
+  function fmtMoney(n) {
+    const v = Math.round(n);
+    return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ja-JP') + '万円';
+  }
+  function fmtDelta(n) {
+    const v = round1(n);
+    return (v > 0 ? '+' : '') + v;
+  }
 
   // ---------- 天気（シードと日で決まる。明日の予報も先にわかる） ----------
   function weatherKeyOn(seed, day) {
+    if (FORCE_WEATHER[day]) return FORCE_WEATHER[day];
     const r = hashRand((seed ^ 0x51ed270b) | 0, day * 13 + 5);
     if (r < 0.40) return 'sunny';
     if (r < 0.75) return 'cloudy';
@@ -753,11 +901,16 @@ button { font-family: inherit; }
     const contracts = {};
     CONTRACTS.forEach(function (c) { contracts[c.id] = { done: false, paid: false, failed: 0 }; });
     return {
-      v: 2, seed: seed, day: 1,
-      money: CFG.startMoney, rep: CFG.startRep, fatigue: 0,
+      v: 3, seed: seed, day: 1,
+      phase: 'day', evening: null,
+      money: CFG.startMoney, rep: CFG.startRep, fatigue: 0, trust: CFG.startTrust,
+      exp: { track: 0, structure: 0, safety: 0 },
+      cert: false,
       jobs: jobs,
       gear: { crew: 0, machine: 0, safety: 0, rest: 0 },
       contract: null, contracts: contracts, featured: null,
+      offers: { investDay: 0, jobDay: 0, contract: {}, job: {} },
+      learned: {}, memoIdx: {},
       totalSales: 0, totalSites: 0, accidents: 0, nearMisses: 0,
       contractsDone: 0, maxFatigue: 0,
       history: [], goalDone: false, continued: false
@@ -768,6 +921,20 @@ button { font-family: inherit; }
   function starsOf(rep) { return clamp(rep / 20, 0, 5); }
   function starText(rep) { return starsOf(rep).toFixed(1); }
 
+  // ---------- 経験・信頼・単価 ----------
+  function domainLevel(s, d) {
+    if (!d) return 0;
+    const e = s.exp[d] || 0;
+    let lv = 0;
+    for (let i = 0; i < EXP_THRESHOLDS.length; i++) if (e >= EXP_THRESHOLDS[i]) lv++;
+    return lv;
+  }
+  function trustTierOf(trust) { return clamp(Math.floor(trust / CFG.trustStep), 0, CFG.trustMaxTier); }
+  function ticketMult(s, domain) {
+    const dl = domainLevel(s, domain);
+    return (1 + CFG.expBonus * dl) * (1 + CFG.trustTicket * trustTierOf(s.trust)) * (s.cert ? CFG.certBonus : 1);
+  }
+
   // ---------- いまの会社の力 ----------
   function calc(s) {
     const w = weatherOf(s);
@@ -777,25 +944,35 @@ button { font-family: inherit; }
     });
     const capacity = CFG.baseCapacity + s.gear.crew * CFG.crewStep;
     // つかれが65をこえると、回れる現場が少しずつへる（100で約2割減）
-    const capPenalty = Math.round(capacity) - Math.round(capacity * (1 - 0.005 * Math.max(0, s.fatigue - 65)));
     const capacityNow = Math.max(1, Math.round(capacity * (1 - 0.005 * Math.max(0, s.fatigue - 65))));
     const ticketBonus = s.gear.machine * CFG.machineTicket;
     const contract = s.contract ? CONTRACT_MAP[s.contract.id] : null;
     const contractDemand = contract ? contract.demand : 0;
-    const demand = CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites + contractDemand;
+    const tier = trustTierOf(s.trust);
+    const demand = CFG.baseSites + s.rep * 0.25 + s.gear.machine * CFG.machineSites + contractDemand + tier * CFG.trustDemand;
     const recover = CFG.baseRecover + s.gear.rest * CFG.restRecover;
     const gainCut = 1 - s.gear.rest * CFG.restCut;
+    const levels = { track: domainLevel(s, 'track'), structure: domainLevel(s, 'structure'), safety: domainLevel(s, 'safety') };
     return {
       weather: w, weatherNext: weatherNext(s), owned: owned, bestTicket: bestTicket,
-      capacity: capacity, capacityNow: capacityNow, capPenalty: capPenalty, ticketBonus: ticketBonus, contract: contract,
+      capacity: capacity, capacityNow: capacityNow, ticketBonus: ticketBonus, contract: contract,
       contractDemand: contractDemand, demand: demand, recover: recover, gainCut: gainCut,
       full: demand > capacityNow + 0.5,
-      stars: starsOf(s.rep), starText: starText(s.rep)
+      stars: starsOf(s.rep), starText: starText(s.rep), tier: tier,
+      ticketPct: tier * CFG.trustTicket * 100, levels: levels,
+      cheapGear: cheapestGearCost(s)
     };
+  }
+  function cheapestGearCost(s) {
+    let min = null;
+    GEAR.forEach(function (g) {
+      const c = gearCost(s, g.id);
+      if (c !== null && (min === null || c < min)) min = c;
+    });
+    return min;
   }
 
   // ---------- 事故リスクの計算 ----------
-  // 安全★が高いほど下がり、つかれが高いほど急に上がる
   function safetyRiskMult(rep) { return clamp(1.25 - (rep / 100) * 0.9, 0.35, 1.25); }
   function fatigueRiskMult(f) {
     f = clamp(f, 0, 100);
@@ -806,7 +983,8 @@ button { font-family: inherit; }
   function riskOf(s, spec, wxKey) {
     const w = WEATHERS[wxKey];
     const riskWx = spec.wx === 'in' ? w.riskIn : w.riskOut;
-    const p = spec.danger * riskWx * fatigueRiskMult(s.fatigue) * safetyRiskMult(s.rep) * Math.pow(CFG.machineRisk, s.gear.machine);
+    const dl = spec.domain ? domainLevel(s, spec.domain) : 0;
+    const p = spec.danger * riskWx * fatigueRiskMult(s.fatigue) * safetyRiskMult(s.rep) * Math.pow(CFG.machineRisk, s.gear.machine) * Math.pow(CFG.expRisk, dl);
     return clamp(p, 0.1, 40);
   }
   function calcRepGain(s, spec, m) {
@@ -816,9 +994,15 @@ button { font-family: inherit; }
   function calcFatigueAdd(s, spec, m) {
     return Math.max(1, Math.round(spec.fatigue * m.gainCut));
   }
+  function ticketOf(s, m, spec) {
+    let t;
+    if (spec.kind === 'urgent') t = (spec.ticketBase + m.bestTicket * spec.ticketScale) * (1 + CFG.trustTicket * m.tier) * (s.cert ? CFG.certBonus : 1) + m.ticketBonus;
+    else t = spec.ticket * ticketMult(s, spec.domain) + m.ticketBonus;
+    return round1(t);
+  }
 
-  // ---------- 今日の依頼をつくる ----------
-  function makeOffer(s, m, spec, kind, slot, wxKey) {
+  // ---------- 今日の現場の選択肢（仕事） ----------
+  function makeOffer(s, m, spec, slot, wxKey) {
     const w = WEATHERS[wxKey];
     const wxType = spec.wx || 'out';
     const noise = 0.95 + 0.10 * hashRand((s.seed ^ 0x68e31da4) | 0, s.day * 53 + slot * 17 + 3);
@@ -826,131 +1010,546 @@ button { font-family: inherit; }
     const sites = Math.max(1, Math.round(m.demand * spec.siteMult * affinity * noise));
     const served = Math.min(m.capacityNow, sites);
     const lost = Math.max(0, sites - m.capacityNow);
-    const ticket = kind === 'urgent'
-      ? Math.round(spec.ticketBase + m.bestTicket * spec.ticketScale) + m.ticketBonus
-      : spec.ticket + m.ticketBonus;
-    const risk = riskOf(s, { danger: spec.danger, wx: wxType }, wxKey);
+    const ticket = ticketOf(s, m, spec);
+    const risk = riskOf(s, spec, wxKey);
     const repGain = calcRepGain(s, spec, m);
     const fatigueAdd = calcFatigueAdd(s, spec, m);
     const fatigueAfter = clamp(s.fatigue + fatigueAdd - m.recover, 0, CFG.fatigueMax);
     return {
-      id: spec.id, kind: kind, jobId: kind === 'job' ? spec.id : null,
-      name: spec.name, emoji: spec.emoji, wxType: wxType, note: spec.note || '',
-      ticket: ticket, sites: sites, served: served, lost: lost, sales: served * ticket,
-      risk: round2(risk), repGain: round2(repGain), fatigueAdd: fatigueAdd, fatigueAfter: Math.round(fatigueAfter),
-      recover: 0
+      key: spec.id, kind: spec.kind || 'job', jobId: spec.kind ? null : spec.id,
+      name: spec.name, emoji: spec.emoji, wxType: wxType, desc: spec.desc || '',
+      ticket: ticket, sites: sites, served: served, lost: lost, sales: Math.round(served * ticket),
+      risk: round2(risk), repGain: round2(repGain), trustGain: spec.trust || 0,
+      fatigueAdd: fatigueAdd, fatigueAfter: Math.round(fatigueAfter), recover: 0,
+      domain: spec.domain || null, domainLv: spec.domain ? domainLevel(s, spec.domain) : 0
     };
   }
-
   function restOffer(s, m) {
     const recover = Math.min(CFG.fatigueMax, CFG.restDayBase + s.gear.rest * CFG.restDayGear + m.recover);
     const after = Math.max(0, s.fatigue - recover);
     return {
-      id: 'rest', kind: 'rest', jobId: null, name: '休養日', emoji: '😴', wxType: '-',
-      note: 'つかれをいやして、また元気に！', ticket: 0, sites: 0, served: 0, lost: 0, sales: 0,
-      risk: 0, repGain: 0, fatigueAdd: 0, fatigueAfter: after, recover: recover
+      key: 'rest', kind: 'rest', jobId: null, name: '休養日', emoji: '😴', wxType: '-',
+      desc: '今日は休んで、作業班のつかれをしっかりいやす。', ticket: 0, sites: 0, served: 0, lost: 0, sales: 0,
+      risk: 0, repGain: 0, trustGain: 0, fatigueAdd: 0, fatigueAfter: Math.round(after), recover: Math.round(recover),
+      domain: null, domainLv: 0
     };
   }
 
-  // つかれの「将来コスト」：40までは気にならず、そこから上は急に高くつく
-  function fatigueValue(f, lam) {
-    f = clamp(f, 0, 100);
-    let v = Math.max(0, f - 40) * lam;
-    if (f > 65) v += (f - 65) * (f - 65) * 0.06 * lam;
-    return v;
+  function wpick(items, r) {
+    let total = 0;
+    items.forEach(function (it) { total += it.w; });
+    let x = r * total;
+    for (let i = 0; i < items.length; i++) { x -= items[i].w; if (x < 0) return items[i].id; }
+    return items[items.length - 1].id;
   }
 
-  // 「おすすめ」の点数づけ
-  // 「売上 − 事故のこわさ − つかれをためる将来コスト ＋ 安全アップの価値」で比べる
-  function offerScore(s, o, m, lam) {
-    const c = m.contract;
-    if (o.kind === 'rest') {
-      let v = fatigueValue(s.fatigue, lam) - fatigueValue(o.fatigueAfter, lam) - 4;
-      if (c && s.fatigue >= 55) v += 12;   // 契約中は無理をしない
-      return v;
-    }
-    const p = o.risk / 100;
-    // 事故でうしなうもの：その日の売上がほぼ消える＋お詫び・修繕費＋安全ダウンの痛み（＋契約の違約金と失うボーナス）
-    let loss = o.sales + 75;
-    if (c) loss += c.breach + c.bonus * 0.8;
-    const netAdd = Math.max(0, o.fatigueAdd - m.recover);
-    const f2 = clamp(s.fatigue + netAdd, 0, 100);
-    const fatigueCost = fatigueValue(f2, lam) - fatigueValue(s.fatigue, lam);
-    return o.sales - p * loss - fatigueCost + o.repGain * 12 - o.lost * o.ticket;
-  }
-
-  function getRestOffer(s, m) { return restOffer(s, m); }
-
-  // 今日の依頼（4つ：日常点検・おすすめの仕事・特別な依頼・休養日）
-  function getOffers(s) {
+  // 今日の現場の選択肢（2〜3個）
+  // ・堅実な仕事（日常点検／安全点検）＋攻めの仕事（単価の高い請負仕事）
+  // ・つかれが40以上のときは「休養日」も出る
+  // ・3日目以降はときどき「緊急依頼」が出る
+  function fieldOptions(s) {
     const m = calc(s);
     const wxKey = m.weather.key;
     const day = s.day;
-    // 今日のボード：日常点検＋（請け負っている仕事から1〜2件）＋（緊急依頼か安全点検）
-    // 請け負っている仕事は単価が高いほど出やすく、新しく請け負った仕事は翌日に必ず出る
-    const ownedOther = JOBS.filter(function (j) { return s.jobs[j.id] && j.id !== 'teiki'; });
-    function wpick(items, r) {
-      let total = 0;
-      items.forEach(function (it) { total += it.w; });
-      let x = r * total;
-      for (let i = 0; i < items.length; i++) { x -= items[i].w; if (x < 0) return items[i].id; }
-      return items[items.length - 1].id;
+    const last = s.history.length ? s.history[s.history.length - 1] : null;
+    const lastKey = last && last.jobId ? last.jobId : null;
+    const rSteady = hashRand((s.seed ^ 0x1b873593) | 0, day * 37 + 1);
+    const rAttack = hashRand((s.seed ^ 0x2f5b1d3d) | 0, day * 41 + 2);
+    const rUrgent = hashRand((s.seed ^ 0x7f4a7c15) | 0, day * 43 + 3);
+    const rThird = hashRand((s.seed ^ 0x51ed270b) | 0, day * 47 + 4);
+
+    // 堅実な仕事：日常点検か安全点検。前の日と同じなら入れかえる
+    let steadyId = (day === 1) ? 'teiki' : ((s.rep < 42 || rSteady < 0.3) ? 'patrol' : 'teiki');
+    if (steadyId === lastKey) steadyId = steadyId === 'patrol' ? 'teiki' : 'patrol';
+    const steadySpec = steadyId === 'patrol' ? SPECIALS.patrol : JOBS[0];
+
+    const attackJobs = JOBS.filter(function (j) { return s.jobs[j.id] && j.id !== 'teiki'; });
+    function pickAttack(pool, r) {
+      const fresh = pool.filter(function (j) { return j.id !== lastKey; });
+      const use = fresh.length ? fresh : pool;
+      return JOB_MAP[wpick(use.map(function (j) { return { id: j.id, w: j.ticket }; }), r)];
     }
-    function jobItems(list) { return list.map(function (j) { return { id: j.id, w: j.ticket }; }); }
 
-    const rSpecial = hashRand((s.seed ^ 0x2f5b1d3d) | 0, day * 131 + 7);
-    const rPick1 = hashRand((s.seed ^ 0x7f4a7c15) | 0, day * 197 + 23);
-    const rPick2 = hashRand((s.seed ^ 0x51ed270b) | 0, day * 239 + 31);
-    const featured = (s.featured && s.jobs[s.featured] && s.featured !== 'teiki') ? s.featured : null;
-    const picks = [];           // 2枠のうち、日常点検以外の仕事
-    let specialKind = null;
+    const offers = [];
+    offers.push(makeOffer(s, m, steadySpec, 0, wxKey));
 
-    if (featured) {
-      picks.push(featured);
-      const rest = ownedOther.filter(function (j) { return j.id !== featured; });
-      if (rest.length) picks.push(wpick(jobItems(rest), rPick1));
-      else specialKind = (rSpecial < 0.5 ? 'urgent' : 'patrol');
-    } else if (day === 1) {
-      specialKind = 'patrol';
-      picks.push(wpick(jobItems(ownedOther), rPick1));
-    } else if (rSpecial < 0.24) {
-      specialKind = 'urgent';
-      picks.push(wpick(jobItems(ownedOther), rPick1));
-    } else if (rSpecial < 0.48) {
-      specialKind = 'patrol';
-      picks.push(wpick(jobItems(ownedOther), rPick1));
-    } else if (ownedOther.length >= 2) {
-      const a = wpick(jobItems(ownedOther), rPick1);
-      picks.push(a);
-      picks.push(wpick(jobItems(ownedOther.filter(function (j) { return j.id !== a; })), rPick2));
+    const useUrgent = day >= 3 && rUrgent < CFG.urgentChance;
+    let attackJob = null;
+    if (useUrgent) {
+      offers.push(makeOffer(s, m, SPECIALS.urgent, 1, wxKey));
+    } else if (s.featured && s.jobs[s.featured] && s.featured !== steadyId) {
+      attackJob = JOB_MAP[s.featured];
+      offers.push(makeOffer(s, m, attackJob, 1, wxKey));
     } else {
-      // 請け負っている仕事が1つだけのときは、特別な依頼で3枚そろえる
-      picks.push(ownedOther[0].id);
-      specialKind = (rSpecial < 0.74 ? 'urgent' : 'patrol');
+      attackJob = pickAttack(attackJobs, rAttack);
+      offers.push(makeOffer(s, m, attackJob, 1, wxKey));
     }
 
-    const list = [];
-    list.push(makeOffer(s, m, JOBS[0], 'job', 0, wxKey));
-    list.push(makeOffer(s, m, JOB_MAP[picks[0]], 'job', 1, wxKey));
-    if (picks[1]) list.push(makeOffer(s, m, JOB_MAP[picks[1]], 'job', 2, wxKey));
-    else list.push(makeOffer(s, m, SPECIALS[specialKind || 'patrol'], specialKind || 'patrol', 2, wxKey));
-    list.push(restOffer(s, m));
-
-    const rest = list[list.length - 1];
-    let maxSales = 0;
-    list.forEach(function (o) { if (o.kind !== 'rest' && o.sales > maxSales) maxSales = o.sales; });
-    // つかれ1ポイントを休みで解消するといくらかかるか（売上の機会損失で考える）
-    const valuePerFatigue = (maxSales * 0.9) / Math.max(20, rest.recover);
-    let best = null, bestScore = -Infinity;
-    list.forEach(function (o) {
-      o.score = Math.round(offerScore(s, o, m, valuePerFatigue));
-      if (o.score > bestScore) { bestScore = o.score; best = o; }
-    });
-    list.forEach(function (o) { o.rec = o === best; });
-    return list;
+    if (!useUrgent && s.fatigue < CFG.restOfferAt) {
+      const pool2 = attackJobs.filter(function (j) { return j.id !== steadyId && (!attackJob || j.id !== attackJob.id); });
+      if (pool2.length && rThird < 0.5) offers.push(makeOffer(s, m, pickAttack(pool2, rThird), 2, wxKey));
+    }
+    if (s.fatigue >= CFG.restOfferAt) offers.push(restOffer(s, m));
+    return offers;
   }
 
-  // ---------- 工事メニューを請け負う ----------
+  // ---------- 会社の決断（夜の選択肢） ----------
+  function nextContract(s) {
+    if (s.contract) return { contract: CONTRACT_MAP[s.contract.id], status: 'active' };
+    for (let i = 0; i < CONTRACTS.length; i++) {
+      const c = CONTRACTS[i];
+      if (!s.contracts[c.id].done) return { contract: c, status: reqMet(s, c) ? 'available' : 'locked' };
+    }
+    return null;
+  }
+  function reqList(s, c) {
+    const out = [];
+    if (c.req.trust) out.push({ label: '信頼 ' + c.req.trust + '以上', ok: s.trust >= c.req.trust, cur: 'いま ' + Math.round(s.trust) });
+    if (c.req.crew) out.push({ label: '作業班 Lv' + c.req.crew, ok: s.gear.crew >= c.req.crew, cur: 'いま Lv' + s.gear.crew });
+    if (c.req.machine) out.push({ label: '保線機械 Lv' + c.req.machine, ok: s.gear.machine >= c.req.machine, cur: 'いま Lv' + s.gear.machine });
+    return out;
+  }
+  function reqMet(s, c) { return reqList(s, c).every(function (r) { return r.ok; }); }
+
+  function gearCost(s, id) {
+    const def = GEAR_MAP[id];
+    if (!def) return null;
+    const lv = s.gear[id];
+    if (lv >= def.costs.length) return null;
+    return def.costs[lv];
+  }
+  function gearEffectText(s, id) {
+    const lv = s.gear[id];
+    if (id === 'crew') {
+      const cap = CFG.baseCapacity + lv * CFG.crewStep;
+      return '回れる現場 ' + cap + ' → ' + (cap + CFG.crewStep) + 'か所';
+    }
+    if (id === 'machine') return '依頼 +' + CFG.machineSites + 'か所 ／ 単価 +' + fmtMoney(CFG.machineTicket) + ' ／ 事故リスク ×' + CFG.machineRisk;
+    if (id === 'safety') return '安全 +' + CFG.safetyRep + '（すぐ） ／ 毎日の安全アップ +' + CFG.safetyDaily;
+    return '毎日の回復 +' + CFG.restRecover + ' ／ つかれの増加 -' + Math.round(CFG.restCut * 100) + '%';
+  }
+  function gearShortText(id) {
+    if (id === 'crew') return '現場 +' + CFG.crewStep + 'か所';
+    if (id === 'machine') return '依頼+2・単価+1・リスク↓';
+    if (id === 'safety') return '安全+8・成長↑';
+    return '回復+3・つかれ↓';
+  }
+
+  // 設備投資の候補（現場力：作業班・保線機械 ／ 人と安全：安全教育・休憩室 から1つずつ）
+  function investCandidates(s) {
+    const m = calc(s);
+    function affordable(id) {
+      if (s.gear[id] >= CFG.maxLevel) return false;
+      return s.money >= gearCost(s, id);
+    }
+    function score(id) {
+      if (id === 'crew') return 4 + (m.full ? 6 : 0) + (m.demand > m.capacityNow - 3 ? 2 : 0) + (m.contract ? 2 : 0);
+      if (id === 'machine') return 5 + (s.jobs.bunki || s.jobs.ballast || s.jobs.bridge ? 2 : 0) + s.gear.machine;
+      if (id === 'safety') return 4 + (s.rep < 60 ? 3 : 0) + (s.day >= 15 ? 1 : 0);
+      return 3 + (s.fatigue >= 55 ? 5 : 0) + (s.fatigue >= 40 ? 1 : 0) + (s.fatigue >= 30 ? 1 : 0);
+    }
+    const groups = [['crew', 'machine'], ['safety', 'rest']];
+    const out = [];
+    groups.forEach(function (g) {
+      const cands = g.filter(affordable).sort(function (a, b) { return score(b) - score(a); });
+      if (cands.length) out.push(cands[0]);
+    });
+    if (out.length === 1) {
+      const other = groups[0].concat(groups[1]).filter(function (id) { return affordable(id) && out.indexOf(id) < 0; })
+        .sort(function (a, b) { return score(b) - score(a); });
+      if (other.length) out.push(other[0]);
+    }
+    return out;
+  }
+
+  // 夜の会社の決断が必要かどうか
+  function makeEvening(s, justCompleted) {
+    if (!s.offers) s.offers = { investDay: 0, jobDay: 0, contract: {}, job: {} };
+    if (!s.offers.contract) s.offers.contract = {};
+    if (!s.offers.job) s.offers.job = {};
+    // 1) 鉄道会社との契約の打診
+    if (!s.contract && !justCompleted) {
+      const nx = nextContract(s);
+      if (nx && nx.status === 'available') {
+        const id = nx.contract.id;
+        const until = s.offers.contract[id] || 0;
+        if (s.day >= until) return { type: 'contract', id: id };
+      }
+    }
+    // 2) 新しい工事の打診（4日目以降・前回から3日あける）
+    if (s.day >= 4 && s.day - (s.offers.jobDay || 0) >= 3) {
+      const cands = JOBS.filter(function (j) {
+        return !j.owned && !s.jobs[j.id] && s.money >= j.cost && s.day >= (s.offers.job[j.id] || 0);
+      }).sort(function (a, b) { return a.cost - b.cost; });
+      if (cands.length) return { type: 'newjob', ids: cands.slice(0, 2).map(function (j) { return j.id; }) };
+    }
+    // 3) 設備投資の打診（4日目以降・前回から3日あける）
+    if (s.day >= 4 && s.day - (s.offers.investDay || 0) >= CFG.investEvery) {
+      const ids = investCandidates(s);
+      if (ids.length) return { type: 'invest', ids: ids };
+    }
+    return null;
+  }
+
+  function optionChip(text, tone) { return { text: text, tone: tone || 'neutral' }; }
+
+  function buildEveningDecision(s) {
+    const ev = s.evening;
+    if (!ev) return null;
+    const m = calc(s);
+    const base = { phase: 'evening', tag: '会社の決断', tagIcon: '🌙', emoji: '🌙', day: s.day, weather: m.weather, weatherNext: m.weatherNext, brief: null };
+    if (ev.type === 'contract') {
+      const c = CONTRACT_MAP[ev.id];
+      return Object.assign(base, {
+        kind: 'contract', contractId: c.id, emoji: c.emoji, title: c.name + 'の打診',
+        text: '鉄道会社から契約の打診が来た！ 契約中は毎日の依頼が増える。期間中に事故を起こさずにやり切れば、完工ボーナスがもらえるよ。',
+        options: [
+          { key: 'take', emoji: '🤝', label: c.name + 'を結ぶ', desc: c.desc,
+            chips: [optionChip('前金 +' + c.fee + '万円', 'money'), optionChip('毎日 依頼 +' + c.demand + 'か所', 'good'), optionChip('完工ボーナス +' + c.bonus + '万円', 'good'), optionChip('事故を起こすと違約金 -' + c.breach + '万円', 'bad'), optionChip('期間 ' + c.days + '日', 'neutral')] },
+          { key: 'skip', emoji: '🙅', label: '今回は見送る', desc: '実力がついてから、また声をかけてもらおう。',
+            chips: [optionChip('前金なし', 'neutral'), optionChip('信頼はそのまま', 'neutral')] }
+        ]
+      });
+    }
+    if (ev.type === 'newjob') {
+      const defs = ev.ids.map(function (id) { return JOB_MAP[id]; });
+      const options = defs.map(function (j) {
+        return { key: 'job:' + j.id, emoji: j.emoji, label: j.name + 'を請け負う', desc: j.desc,
+          chips: [optionChip('費用 -' + j.cost + '万円', 'cost'), optionChip('単価 ' + j.ticket + '万円/か所', 'money'), optionChip('安全 +' + j.instantRep + '（すぐ）', 'good'), optionChip('つかれ +' + j.fatigue, 'warn'), optionChip('事故 ' + j.danger.toFixed(1) + '%', 'neutral')] };
+      });
+      options.push({ key: 'skip', emoji: '🙅', label: '今回は見送る', desc: 'お金と人手に余裕ができたら、また考えよう。',
+        chips: [optionChip('費用 0万円', 'neutral')] });
+      return Object.assign(base, {
+        kind: 'newjob', emoji: '📨', title: '新しい工事の打診',
+        text: '鉄道会社から、新しい工事を請け負わないかと打診があった。請け負うと、つぎの現場からその仕事の依頼が来るようになる。',
+        options: options
+      });
+    }
+    if (ev.type === 'invest') {
+      const defs = ev.ids.map(function (id) { return GEAR_MAP[id]; });
+      const options = defs.map(function (g) {
+        const cost = gearCost(s, g.id);
+        const lv = s.gear[g.id];
+        return { key: 'gear:' + g.id, emoji: g.emoji, label: g.name + '（Lv' + lv + '→' + (lv + 1) + '）', desc: gearEffectText(s, g.id),
+          chips: [optionChip('費用 -' + cost + '万円', 'cost'), optionChip(gearShortText(g.id), 'good'), optionChip('所持金 ' + (s.money - cost) + '万円に', 'neutral')] };
+      });
+      options.push({ key: 'skip', emoji: '💰', label: '今は投資しない', desc: '現金を手元に残しておく。',
+        chips: [optionChip('所持金 ' + Math.round(s.money) + '万円のまま', 'neutral')] });
+      return Object.assign(base, {
+        kind: 'invest', emoji: '🌙', title: '利益をどう使う？',
+        text: '所持金は ' + Math.round(s.money) + '万円。会社の力を伸ばすチャンスだ。どこに投資する？',
+        options: options
+      });
+    }
+    return null;
+  }
+
+  // ---------- 経験・信頼の変化（連鎖メッセージ） ----------
+  function buildChain(before, after) {
+    const msgs = [];
+    DOMAIN_ORDER.forEach(function (d) {
+      if (after.levels[d] > before.levels[d]) {
+        const lv = after.levels[d];
+        msgs.push({ tone: 'up', text: DOMAINS[d].name + 'Lv' + lv + 'にアップ！ ' + DOMAINS[d].name + 'の仕事の単価 +' + Math.round(CFG.expBonus * 100 * lv) + '% ／ 事故リスク ×' + Math.pow(CFG.expRisk, lv).toFixed(2) });
+      }
+    });
+    if (after.tier > before.tier) {
+      msgs.push({ tone: 'up', text: '信頼アップ！ 単価 +' + Math.round(after.tier * CFG.trustTicket * 100) + '% ／ 毎日の依頼 +' + (after.tier * CFG.trustDemand) + 'か所（累計）' });
+    }
+    if (after.tier < before.tier) {
+      msgs.push({ tone: 'down', text: '信頼ダウン… 単価ボーナスと依頼がへってしまった。' });
+    }
+    if (!before.cert && after.cert) {
+      msgs.push({ tone: 'up', text: '軌道整備士の資格を取得！ すべての仕事の単価 +' + Math.round((CFG.certBonus - 1) * 100) + '%' });
+    }
+    return msgs;
+  }
+
+  // ---------- メモ ----------
+  function takeJobMemo(s, group) {
+    const list = JOB_MEMOS[group];
+    if (!list || !list.length) return null;
+    const idx = s.memoIdx[group] || 0;
+    s.memoIdx[group] = idx + 1;
+    return list[idx % list.length];
+  }
+  function memoObject(s, id) {
+    if (!id || !MEMO_MAP[id]) return null;
+    const memo = MEMO_MAP[id];
+    const isNew = !s.learned[id];
+    s.learned[id] = true;
+    return { id: memo.id, cat: memo.cat, title: memo.title, body: memo.body, isNew: isNew };
+  }
+
+  // ---------- 特別な出来事 ----------
+  function eventForDay(s) {
+    for (let i = 0; i < EVENTS.length; i++) if (EVENTS[i].day === s.day) return EVENTS[i];
+    return null;
+  }
+  // 出来事の売上の基準（その日のレール交換の売上）
+  function refSales(s) {
+    const m = calc(s);
+    return makeOffer(s, m, JOB_MAP.rail, 0, m.weather.key).sales;
+  }
+  function resolveEventFx(s, opt) {
+    let fx = typeof opt.fx === 'function' ? opt.fx(s) : opt.fx;
+    fx = Object.assign({}, fx);
+    if (fx.salesPct != null) { fx.sales = Math.round(refSales(s) * fx.salesPct); delete fx.salesPct; }
+    return fx;
+  }
+  function eventOptionChips(s, opt) {
+    const fx = resolveEventFx(s, opt);
+    const chips = [];
+    if (fx.sales) chips.push(optionChip('売上 +' + fx.sales + '万円', 'money'));
+    if (fx.money) chips.push(optionChip((fx.money < 0 ? '費用 -' : '収入 +') + Math.abs(fx.money) + '万円', fx.money < 0 ? 'cost' : 'money'));
+    if (fx.rep) chips.push(optionChip('安全 ' + (fx.rep > 0 ? '+' : '') + round1(fx.rep), fx.rep > 0 ? 'good' : 'bad'));
+    if (fx.trust) chips.push(optionChip('信頼 ' + (fx.trust > 0 ? '+' : '') + round1(fx.trust), fx.trust > 0 ? 'good' : 'bad'));
+    if (fx.fatigue) chips.push(optionChip('つかれ ' + (fx.fatigue > 0 ? '+' : '') + Math.round(fx.fatigue) + '%', fx.fatigue > 0 ? 'warn' : 'good'));
+    if (fx.exp) Object.keys(fx.exp).forEach(function (d) { chips.push(optionChip(DOMAINS[d].name + 'の経験 +' + fx.exp[d], 'exp')); });
+    if (fx.cert) chips.push(optionChip('全仕事の単価 +3%（ずっと）', 'good'));
+    return chips;
+  }
+  function buildEventDecision(s, ev) {
+    const m = calc(s);
+    return {
+      phase: 'day', kind: 'event', tag: '特別な出来事', tagIcon: '📌', eventId: ev.id,
+      emoji: ev.emoji, title: ev.title, text: ev.text, brief: null,
+      day: s.day, weather: m.weather, weatherNext: m.weatherNext,
+      options: ev.options.map(function (o) {
+        return { key: o.key, emoji: o.emoji, label: o.label, desc: o.desc, chips: eventOptionChips(s, o) };
+      })
+    };
+  }
+  function buildFieldDecision(s) {
+    const m = calc(s);
+    const offers = fieldOptions(s);
+    const missing = Math.max(0, Math.round(m.demand - m.capacityNow));
+    return {
+      phase: 'day', kind: 'field', tag: '今日の現場', tagIcon: '📋',
+      emoji: '🛠️', title: '今日の現場、どう動く？',
+      text: '売上・事故リスク・つかれ・経験をよく見て、今日の現場をえらぼう。',
+      brief: { demand: Math.round(m.demand), capacity: m.capacityNow, full: m.full, missing: missing },
+      day: s.day, weather: m.weather, weatherNext: m.weatherNext,
+      options: offers
+    };
+  }
+
+  // ---------- 今日の判断（いま画面に出すべき問い） ----------
+  function getDecision(s) {
+    if (s.phase === 'evening' && s.evening) return buildEveningDecision(s);
+    const ev = eventForDay(s);
+    if (ev) return buildEventDecision(s, ev);
+    return buildFieldDecision(s);
+  }
+
+  // ---------- 効果の適用 ----------
+  function applyFx(s, fx) {
+    if (fx.sales) { s.totalSales += fx.sales; s.money += fx.sales; }
+    if (fx.money) s.money += fx.money;
+    if (fx.rep) s.rep = clamp(s.rep + fx.rep, 0, 100);
+    if (fx.trust) s.trust = clamp(s.trust + fx.trust, 0, 100);
+    if (fx.fatigue) s.fatigue = clamp(s.fatigue + fx.fatigue, 0, CFG.fatigueMax);
+    if (fx.exp) Object.keys(fx.exp).forEach(function (d) { s.exp[d] = (s.exp[d] || 0) + fx.exp[d]; });
+    if (fx.cert) s.cert = true;
+    s.money = Math.max(0, s.money);
+  }
+
+  function snapshot(s) {
+    return {
+      money: s.money, rep: s.rep, trust: s.trust, fatigue: s.fatigue, totalSales: s.totalSales,
+      exp: { track: s.exp.track, structure: s.exp.structure, safety: s.exp.safety },
+      levels: { track: domainLevel(s, 'track'), structure: domainLevel(s, 'structure'), safety: domainLevel(s, 'safety') },
+      tier: trustTierOf(s.trust), cert: !!s.cert
+    };
+  }
+  function deltaOf(before, after) {
+    return {
+      money: round1(after.money - before.money), sales: Math.round(after.totalSales - before.totalSales),
+      rep: round2(after.rep - before.rep), trust: round1(after.trust - before.trust),
+      fatigue: Math.round(after.fatigue - before.fatigue)
+    };
+  }
+
+  function finishDay(s) {
+    let goal = null;
+    if (s.day === CFG.goalDays && !s.goalDone) {
+      s.goalDone = true;
+      goal = makeGoal(s);
+    }
+    s.day += 1;
+    return goal;
+  }
+  function makeGoal(s) {
+    const rk = rankFor(s.totalSales);
+    return {
+      rank: rk.rank, title: rk.title, comment: rk.comment,
+      totalSales: s.totalSales, totalSites: s.totalSites,
+      rep: s.rep, stars: starsOf(s.rep), trust: s.trust, money: s.money,
+      accidents: s.accidents, contractsDone: s.contractsDone, days: CFG.goalDays,
+      learned: Object.keys(s.learned).length, totalMemos: MEMOS.length
+    };
+  }
+
+  // ---------- 1日の判断を選ぶ ----------
+  function chooseDay(s, key) {
+    if (s.phase === 'evening') return { ok: false, msg: 'いまは会社の決断の番です' };
+    const dec = getDecision(s);
+    let opt = dec.options[0];
+    for (let i = 0; i < dec.options.length; i++) if (dec.options[i].key === key) opt = dec.options[i];
+    const m = calc(s);
+    const before = snapshot(s);
+    const day = s.day;
+    const hadContract = m.contract;
+
+    const report = {
+      ok: true, day: day, kind: dec.kind, eventId: dec.eventId || null,
+      emoji: opt.emoji, name: dec.kind === 'event' ? dec.title : opt.name,
+      choiceLabel: dec.kind === 'event' ? opt.label : opt.name,
+      weather: m.weather, wxNext: m.weatherNext,
+      accident: false, nearMiss: false,
+      sales: 0, comp: 0, breach: 0, bonus: 0,
+      served: 0, sites: 0, lost: 0, ticket: 0, risk: 0, capacity: m.capacityNow
+    };
+    let memoId = null, contractDoneFlag = false, contractFailedFlag = false, expGain = null;
+
+    if (dec.kind === 'field') {
+      if (opt.kind === 'rest') {
+        s.fatigue = clamp(s.fatigue - opt.recover, 0, CFG.fatigueMax);
+        report.resultKind = 'rest';
+        report.headline = 'ゆっくり休んで、元気チャージ！';
+        report.narrative = '今日は作業を休んで、作業班のつかれをいやした。また元気に現場へもどろう。';
+        memoId = takeJobMemo(s, 'rest');
+      } else {
+        report.served = opt.served; report.sites = opt.sites; report.lost = opt.lost;
+        report.ticket = opt.ticket; report.risk = opt.risk;
+        const roll = hashRand((s.seed ^ 0x2545f491) | 0, day * 97 + 13) * 100;
+        let accident = roll < opt.risk;
+        let nearMiss = !accident && roll < Math.min(60, opt.risk * 1.8);
+        let sales = 0, comp = 0, repGain = 0, repLoss = 0, trustGain = 0, trustLoss = 0, extraFatigue = 0;
+        if (accident) {
+          sales = Math.round(opt.sales * CFG.accidentSales);
+          comp = Math.round(opt.sales * CFG.accidentCompPct + CFG.accidentCompFlat);
+          repLoss = CFG.accidentRep;
+          trustLoss = CFG.accidentTrust;
+          extraFatigue = CFG.accidentFatigue;
+          s.accidents += 1;
+        } else {
+          sales = opt.sales;
+          repGain = round2(opt.repGain + (nearMiss ? 0.3 : 0));
+          trustGain = (opt.trustGain || 0) + (nearMiss ? 0.3 : 0);
+          if (nearMiss) s.nearMisses += 1;
+          expGain = {};
+          if (opt.domain) { expGain[opt.domain] = 1; s.exp[opt.domain] = (s.exp[opt.domain] || 0) + 1; }
+        }
+        s.fatigue = clamp(s.fatigue + opt.fatigueAdd + extraFatigue - m.recover, 0, CFG.fatigueMax);
+        s.rep = clamp(s.rep + repGain - repLoss, 0, 100);
+        s.trust = clamp(s.trust + trustGain - trustLoss, 0, 100);
+        s.totalSites += opt.served;
+        s.totalSales += sales;
+        s.money = Math.max(0, s.money + sales - comp);
+        report.accident = accident; report.nearMiss = nearMiss;
+        report.sales = sales; report.comp = comp;
+        report.resultKind = accident ? 'accident' : 'good';
+        if (accident) {
+          report.headline = '事故が発生…';
+          report.narrative = opt.name + 'の現場で事故が起きた。予定していた売上はほとんど入らず、お詫びと修繕費がかさんだ。安全★も信頼もダウン…。';
+        } else {
+          report.headline = opt.name + ' 完了！';
+          report.narrative = opt.served + 'か所の' + opt.name + 'を無事に終えた。' + (opt.lost > 0 ? '作業班が足りず、' + opt.lost + 'か所は断ることになった。' : '');
+          if (nearMiss) report.narrative += ' ⚠️ あやうく事故になりかけた場面があり、ヒヤリハットとして記録した。';
+        }
+        memoId = takeJobMemo(s, opt.jobId || opt.id);
+      }
+      if (s.featured && dec.options.some(function (o) { return o.jobId === s.featured; })) s.featured = null;
+    } else {
+      // 特別な出来事
+      const ev = EVENT_MAP[dec.eventId];
+      let eo = ev.options[0];
+      for (let i = 0; i < ev.options.length; i++) if (ev.options[i].key === opt.key) eo = ev.options[i];
+      const fx = resolveEventFx(s, eo);
+      applyFx(s, fx);
+      if (fx.sales) report.sales = fx.sales;
+      report.resultKind = 'event';
+      report.emoji = ev.emoji;
+      report.headline = ev.title;
+      report.narrative = typeof eo.result === 'function' ? eo.result(s) : eo.result;
+      memoId = ev.memo;
+    }
+
+    // 契約の進み具合（仕事・出来事・休養日のどの日も1日として数える）
+    if (hadContract) {
+      if (report.accident) {
+        contractFailedFlag = true;
+        report.breach = hadContract.breach;
+        s.money = Math.max(0, s.money - hadContract.breach);
+        s.contracts[hadContract.id].failed += 1;
+        s.trust = clamp(s.trust - CFG.contractFailTrust, 0, 100);
+        s.contract = null;
+      } else {
+        s.contract.daysLeft -= 1;
+        if (s.contract.daysLeft <= 0) {
+          contractDoneFlag = true;
+          report.bonus = hadContract.bonus;
+          s.money += hadContract.bonus;
+          s.contracts[hadContract.id].done = true;
+          s.contractsDone += 1;
+          s.trust = clamp(s.trust + CFG.contractDoneTrust, 0, 100);
+          s.contract = null;
+        }
+      }
+      report.contract = {
+        id: hadContract.id, name: hadContract.name, emoji: hadContract.emoji,
+        daysLeft: s.contract && s.contract.id === hadContract.id ? s.contract.daysLeft : 0,
+        done: contractDoneFlag, failed: contractFailedFlag,
+        bonus: contractDoneFlag ? hadContract.bonus : 0, breach: contractFailedFlag ? hadContract.breach : 0,
+        trustBonus: contractDoneFlag ? CFG.contractDoneTrust : 0
+      };
+    } else {
+      report.contract = null;
+    }
+
+    s.history.push({ day: day, key: opt.key, kind: opt.kind || dec.kind, jobId: opt.jobId || null, sales: report.sales, accident: report.accident, eventId: dec.eventId || null });
+    if (s.history.length > 60) s.history.shift();
+    if (s.fatigue > s.maxFatigue) s.maxFatigue = s.fatigue;
+
+    const after = snapshot(s);
+    report.before = before; report.after = after;
+    report.delta = deltaOf(before, after);
+    report.expGain = expGain;
+    report.chain = buildChain(before, after);
+    report.memo = memoObject(s, memoId);
+
+    // 夜の会社の決断 or 1日おわり
+    const evn = makeEvening(s, contractDoneFlag);
+    if (evn) {
+      s.phase = 'evening'; s.evening = evn;
+      report.evening = buildEveningDecision(s);
+      report.dayFinished = false;
+      report.goal = null;
+    } else {
+      report.evening = null;
+      report.dayFinished = true;
+      report.goal = finishDay(s);
+    }
+    return report;
+  }
+
+  // ---------- 会社の決断を選ぶ ----------
+  function signContract(s, id) {
+    const c = CONTRACT_MAP[id];
+    if (!c) return { ok: false, msg: '契約が見つかりません' };
+    if (s.contract) return { ok: false, msg: 'いまは「' + CONTRACT_MAP[s.contract.id].name + '」の最中だよ' };
+    const rec = s.contracts[id];
+    if (!rec) return { ok: false, msg: '契約が見つかりません' };
+    if (rec.done) return { ok: false, msg: 'この契約はもう完工しているよ' };
+    const nx = nextContract(s);
+    if (!nx || nx.contract.id !== id) return { ok: false, msg: 'まだ前の契約がのこっているよ' };
+    if (!reqMet(s, c)) return { ok: false, msg: '契約の条件がまだととのっていないよ' };
+    let fee = 0;
+    if (!rec.paid) { rec.paid = true; fee = c.fee; s.money += fee; }
+    s.contract = { id: id, daysLeft: c.days };
+    return { ok: true, fee: fee, msg: c.name + 'を結んだ！' + (fee ? ' 前金 +' + fmtMoney(fee) : '') + ' ／ 毎日 依頼 +' + c.demand + 'か所' };
+  }
   function buyJob(s, id) {
     const item = JOB_MAP[id];
     if (!item) return { ok: false, msg: '工事メニューが見つかりません' };
@@ -960,16 +1559,7 @@ button { font-family: inherit; }
     s.jobs[id] = true;
     if (item.instantRep) s.rep = clamp(s.rep + item.instantRep, 0, 100);
     s.featured = id;
-    return { ok: true, msg: item.name + 'を請け負った！ 安全 +' + item.instantRep + '／明日の依頼に登場するよ' };
-  }
-
-  // ---------- 会社をグレードアップ ----------
-  function gearCost(s, id) {
-    const def = GEAR_MAP[id];
-    if (!def) return null;
-    const lv = s.gear[id];
-    if (lv >= def.costs.length) return null;
-    return def.costs[lv];
+    return { ok: true, msg: item.name + 'を請け負った！ 安全 +' + item.instantRep + ' ／ つぎの現場から登場するよ' };
   }
   function buyGear(s, id) {
     const def = GEAR_MAP[id];
@@ -987,177 +1577,125 @@ button { font-family: inherit; }
     return { ok: true, msg: msg };
   }
 
-  // ---------- 契約 ----------
-  function reqList(s, c) {
-    const out = [];
-    if (c.req.rep) out.push({ label: '安全 ★' + (c.req.rep / 20).toFixed(1), ok: s.rep >= c.req.rep, cur: '★' + starText(s.rep) });
-    if (c.req.crew) out.push({ label: '作業班 Lv' + c.req.crew, ok: s.gear.crew >= c.req.crew, cur: 'Lv' + s.gear.crew });
-    if (c.req.machine) out.push({ label: '保線機械 Lv' + c.req.machine, ok: s.gear.machine >= c.req.machine, cur: 'Lv' + s.gear.machine });
-    return out;
-  }
-  function reqMet(s, c) { return reqList(s, c).every(function (r) { return r.ok; }); }
-  function nextContract(s) {
-    if (s.contract) return { contract: CONTRACT_MAP[s.contract.id], status: 'active' };
-    for (let i = 0; i < CONTRACTS.length; i++) {
-      const c = CONTRACTS[i];
-      if (!s.contracts[c.id].done) return { contract: c, status: reqMet(s, c) ? 'available' : 'locked' };
-    }
-    return null;
-  }
-  function signableContract(s) {
-    const nx = nextContract(s);
-    return nx && nx.status === 'available' ? nx.contract.id : '';
-  }
-  function signContract(s, id) {
-    const c = CONTRACT_MAP[id];
-    if (!c) return { ok: false, msg: '契約が見つかりません' };
-    if (s.contract) return { ok: false, msg: 'いまは「' + CONTRACT_MAP[s.contract.id].name + '」の最中だよ' };
-    const rec = s.contracts[id];
-    if (!rec) return { ok: false, msg: '契約が見つかりません' };
-    if (rec.done) return { ok: false, msg: 'この契約はもう完工しているよ' };
-    const nx = nextContract(s);
-    if (!nx || nx.contract.id !== id) return { ok: false, msg: 'まだ前の契約がのこっているよ' };
-    if (!reqMet(s, c)) return { ok: false, msg: '契約の条件がまだととのっていないよ' };
-    let fee = 0;
-    if (!rec.paid) { rec.paid = true; fee = c.fee; s.money += fee; }
-    s.contract = { id: id, daysLeft: c.days };
-    return { ok: true, fee: fee, msg: c.name + 'を結んだ！' + (fee ? ' 前金 +' + fmtMoney(fee) : '') + ' ／ 毎日 依頼 +' + c.demand + 'か所' };
-  }
-
-  // ---------- 1日作業する ----------
-  function simulateDay(s, offerId) {
-    const m = calc(s);
-    const offers = getOffers(s);
-    let offer = null;
-    if (offerId) offer = offers.filter(function (o) { return o.id === offerId; })[0] || null;
-    if (!offer) offer = offers.filter(function (o) { return o.rec; })[0] || offers[0];
-
+  function chooseEvening(s, key) {
+    if (s.phase !== 'evening' || !s.evening) return { ok: false, msg: 'いまは会社の決断の番ではありません' };
+    const dec = buildEveningDecision(s);
+    let opt = dec.options[dec.options.length - 1];
+    for (let i = 0; i < dec.options.length; i++) if (dec.options[i].key === key) opt = dec.options[i];
+    const before = snapshot(s);
+    const ev = s.evening;
     const day = s.day;
-    const weatherKey = m.weather.key;
-    const c = m.contract;
-    const before = { money: s.money, rep: s.rep, fatigue: s.fatigue };
+    let msg = '', memoId = null, skipped = false;
 
-    let sales = 0, comp = 0, breach = 0, accident = false, nearMiss = false;
-    let repGain = 0, repLoss = 0, fatigueAdd = 0, extraFatigue = 0;
-    let contractDone = false, contractFailed = false, contractBonus = 0, contractLeft = null;
-
-    if (offer.kind !== 'rest') {
-      // 事故は日付とシードで決まる（同じ日・同じ作戦なら結果は同じ）
-      const roll = hashRand((s.seed ^ 0x2545f491) | 0, day * 97 + 13) * 100;
-      if (roll < offer.risk) accident = true;
-      else if (roll < Math.min(60, offer.risk * 1.8)) nearMiss = true;
-
-      if (accident) {
-        sales = Math.round(offer.sales * 0.12);
-        comp = Math.round(offer.sales * 0.25 + 15);
-        repLoss = 10;
-        extraFatigue = 10;
-        fatigueAdd = offer.fatigueAdd;
-        s.accidents += 1;
-        if (c) { contractFailed = true; breach = c.breach; }
+    if (dec.kind === 'contract') {
+      if (opt.key === 'take') {
+        const r = signContract(s, ev.id);
+        if (r.ok) { msg = r.msg; memoId = CONTRACT_MEMOS[ev.id]; } else { msg = r.msg; skipped = true; }
       } else {
-        sales = offer.sales;
-        fatigueAdd = offer.fatigueAdd;
-        repGain = round2(offer.repGain + (nearMiss ? 0.3 : 0));
-        if (nearMiss) s.nearMisses += 1;
+        s.offers.contract[ev.id] = s.day + 5;
+        skipped = true;
+        msg = '今回は見送った。実力がついたら、また声がかかるかもしれない。';
       }
-      s.totalSites += offer.served;
-      s.totalSales += sales;
-      s.fatigue = clamp(s.fatigue + fatigueAdd + extraFatigue - m.recover, 0, CFG.fatigueMax);
-      s.rep = clamp(s.rep + repGain - repLoss, 0, 100);
-      s.money = Math.max(0, s.money + sales - comp - breach);
-    } else {
-      s.fatigue = clamp(s.fatigue - offer.recover, 0, CFG.fatigueMax);
-    }
-    if (s.fatigue > s.maxFatigue) s.maxFatigue = s.fatigue;
-
-    // 契約の残り日数
-    if (s.contract) {
-      if (contractFailed) {
-        s.contracts[c.id].failed += 1;
-        s.contract = null;
+    } else if (dec.kind === 'newjob') {
+      s.offers.jobDay = s.day;
+      if (opt.key === 'skip') {
+        skipped = true;
+        ev.ids.forEach(function (id) { s.offers.job[id] = s.day + 4; });
+        msg = '今回は見送った。お金と人手に余裕ができたら、また考えよう。';
       } else {
-        s.contract.daysLeft -= 1;
-        contractLeft = s.contract.daysLeft;
-        if (s.contract.daysLeft <= 0) {
-          contractDone = true;
-          contractBonus = c.bonus;
-          s.money += contractBonus;
-          s.contracts[c.id].done = true;
-          s.contractsDone += 1;
-          s.contract = null;
-        }
+        const id = opt.key.slice(4);
+        const r = buyJob(s, id);
+        if (r.ok) { msg = r.msg; memoId = JOB_UNLOCK_MEMOS[id]; } else { msg = r.msg; skipped = true; }
+        ev.ids.forEach(function (x) { if (x !== id) s.offers.job[x] = s.day + 4; });
+      }
+    } else if (dec.kind === 'invest') {
+      s.offers.investDay = s.day;
+      if (opt.key === 'skip') {
+        skipped = true;
+        msg = '今回は投資を見送った。現金を手元に残しておこう。';
+      } else {
+        const id = opt.key.slice(5);
+        const r = buyGear(s, id);
+        if (r.ok) { msg = r.msg; memoId = GEAR_MEMOS[id]; } else { msg = r.msg; skipped = true; }
       }
     }
 
-    s.history.push({ day: day, sales: sales, sites: offer.served, accident: accident, offer: offer.id });
-    if (s.history.length > 90) s.history.shift();
-    if (s.featured) s.featured = null;
-
-    // ---------- 30日目の成績発表 ----------
-    let goal = null;
-    if (day === CFG.goalDays && !s.goalDone) {
-      s.goalDone = true;
-      const rk = rankFor(s.totalSales);
-      goal = {
-        rank: rk.rank, title: rk.title, comment: rk.comment,
-        totalSales: s.totalSales, totalSites: s.totalSites,
-        rep: s.rep, stars: starsOf(s.rep), money: s.money,
-        accidents: s.accidents, contractsDone: s.contractsDone, days: CFG.goalDays
-      };
-    }
-
-    const report = {
-      day: day, weatherKey: weatherKey, weather: m.weather, weatherNext: weatherNext(s),
-      offerId: offer.id, kind: offer.kind, name: offer.name, emoji: offer.emoji,
-      served: offer.served, sites: offer.sites, lost: offer.lost, ticket: offer.ticket,
-      risk: offer.risk, capacity: m.capacityNow, sales: sales, gross: offer.sales,
-      compensation: comp, breach: breach, accident: accident, nearMiss: nearMiss,
-      repBefore: before.rep, repAfter: s.rep, repGain: repGain, repLoss: repLoss,
-      fatigueBefore: before.fatigue, fatigueAfter: s.fatigue, fatigueAdd: fatigueAdd,
-      extraFatigue: extraFatigue, recover: m.recover,
-      moneyBefore: before.money, moneyAfter: s.money,
-      contract: c ? {
-        id: c.id, name: c.name, emoji: c.emoji, daysLeft: contractLeft,
-        done: contractDone, failed: contractFailed, bonus: contractBonus, breach: breach
-      } : null,
-      goal: goal
+    const after = snapshot(s);
+    const memo = memoObject(s, memoId);
+    s.phase = 'day'; s.evening = null;
+    const goal = finishDay(s);
+    return {
+      ok: true, kind: dec.kind, key: opt.key, emoji: opt.emoji || '', label: opt.label,
+      msg: msg, skipped: skipped, day: day,
+      before: before, after: after, delta: deltaOf(before, after),
+      chain: buildChain(before, after), memo: memo, goal: goal
     };
-
-    s.day += 1;
-    return report;
   }
 
-  // ---------- いま買えるもの（工事メニュー・グレードアップ）の一覧 ----------
-  function affordable(s) {
-    const list = [];
-    JOBS.forEach(function (j) {
-      if (!s.jobs[j.id] && j.cost > 0 && s.money >= j.cost) list.push('job:' + j.id);
+  // ---------- いま進めるとおすすめの選択肢（自動テスト・バランス確認用） ----------
+  function suggest(s) {
+    const dec = getDecision(s);
+    const m = calc(s);
+    const ref = Math.max(1, refSales(s));
+    const lambda = (ref * 1.0) / Math.max(20, CFG.restDayBase + s.gear.rest * CFG.restDayGear + m.recover);
+    function fv(f) {
+      f = clamp(f, 0, 100);
+      let v = Math.max(0, f - 45) * lambda * 0.45;
+      if (f > 65) v += (f - 65) * (f - 65) * 0.12 * lambda;
+      return v;
+    }
+    let bestKey = dec.options[0].key, bestV = -Infinity;
+    dec.options.forEach(function (o, idx) {
+      let v = 0;
+      if (dec.kind === 'field') {
+        if (o.kind === 'rest') {
+          v = fv(s.fatigue) - fv(o.fatigueAfter) - ref * 0.4;
+        } else {
+          const p = o.risk / 100;
+          const c = m.contract;
+          const loss = o.sales + CFG.accidentCompFlat + (c ? c.breach + c.bonus * 0.8 : 0);
+          const f2 = clamp(s.fatigue + Math.max(0, o.fatigueAdd - m.recover), 0, 100);
+          v = o.sales - p * loss - (fv(f2) - fv(s.fatigue)) + o.repGain * 12 + (o.trustGain || 0) * 14 + 8 - (o.lost * o.ticket * 0.3);
+        }
+      } else if (dec.kind === 'event') {
+        const ev = EVENT_MAP[dec.eventId];
+        let eo = ev.options[0];
+        for (let i = 0; i < ev.options.length; i++) if (ev.options[i].key === o.key) eo = ev.options[i];
+        const fx = resolveEventFx(s, eo);
+        v = (fx.sales || 0) + (fx.money || 0) + (fx.rep || 0) * 12 + (fx.trust || 0) * 14 - (fx.fatigue || 0) * lambda + (fx.cert ? 120 : 0);
+        if (fx.exp) Object.keys(fx.exp).forEach(function (d) { v += fx.exp[d] * 10; });
+      } else if (dec.kind === 'contract') {
+        v = o.key === 'take' ? 100 : 0;
+      } else if (dec.kind === 'newjob') {
+        if (o.key === 'skip') v = 10;
+        else {
+          const id = o.key.slice(4); const j = JOB_MAP[id];
+          v = 50 + j.ticket * 2 + j.instantRep - (s.money - j.cost < 25 ? 45 : 0);
+        }
+      } else if (dec.kind === 'invest') {
+        v = o.key === 'skip' ? 15 : 60 - idx * 5;
+      }
+      if (v > bestV) { bestV = v; bestKey = o.key; }
     });
-    GEAR.forEach(function (g) {
-      const c = gearCost(s, g.id);
-      if (c !== null && s.money >= c) list.push('gear:' + g.id);
-    });
-    return list;
-  }
-
-  // 金額は「万円」で表示する
-  function fmtMoney(n) {
-    const v = Math.round(n);
-    return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ja-JP') + '万円';
+    return bestKey;
   }
 
   return {
-    CFG: CFG, JOBS: JOBS, JOB_MAP: JOB_MAP, GEAR: GEAR, GEAR_MAP: GEAR_MAP,
+    CFG: CFG, DOMAINS: DOMAINS, DOMAIN_ORDER: DOMAIN_ORDER, EXP_THRESHOLDS: EXP_THRESHOLDS,
+    JOBS: JOBS, JOB_MAP: JOB_MAP, GEAR: GEAR, GEAR_MAP: GEAR_MAP,
     WEATHERS: WEATHERS, SPECIALS: SPECIALS, CONTRACTS: CONTRACTS, CONTRACT_MAP: CONTRACT_MAP,
-    RANKS: RANKS,
-    newGame: newGame, calc: calc, getOffers: getOffers,
+    RANKS: RANKS, MEMOS: MEMOS, MEMO_MAP: MEMO_MAP, EVENTS: EVENTS,
+    newGame: newGame, calc: calc,
+    getDecision: getDecision, chooseDay: chooseDay, chooseEvening: chooseEvening,
+    fieldOptions: fieldOptions, eventForDay: eventForDay, makeEvening: makeEvening,
     weatherOf: weatherOf, weatherNext: weatherNext, weatherKeyOn: weatherKeyOn,
-    buyJob: buyJob, buyGear: buyGear, gearCost: gearCost, affordable: affordable,
-    reqList: reqList, reqMet: reqMet, nextContract: nextContract, signableContract: signableContract, signContract: signContract,
-    simulateDay: simulateDay, rankFor: rankFor,
+    buyJob: buyJob, buyGear: buyGear, gearCost: gearCost, gearEffectText: gearEffectText, gearShortText: gearShortText,
+    reqList: reqList, reqMet: reqMet, nextContract: nextContract, signContract: signContract,
+    rankFor: rankFor, suggest: suggest,
     safetyRiskMult: safetyRiskMult, fatigueRiskMult: fatigueRiskMult, riskOf: riskOf,
-    starsOf: starsOf, starText: starText, round1: round1, round2: round2, clamp: clamp, fmtMoney: fmtMoney
+    domainLevel: domainLevel, trustTierOf: trustTierOf, ticketMult: ticketMult, ticketOf: ticketOf,
+    starsOf: starsOf, starText: starText, round1: round1, round2: round2, clamp: clamp,
+    fmtMoney: fmtMoney, fmtDelta: fmtDelta
   };
 });
 
@@ -1687,28 +2225,25 @@ button { font-family: inherit; }
 </script>
 <script>
 /* ============================================================
-   線路メンテ経営記（奥深さアップ版） - 画面まわり
-   1画面のまま「今日の依頼をえらぶ」「休む」「契約する」で経営する。
+   線路メンテ経営記（1日1判断版） - 画面まわり
+   ・1画面に問いは1つだけ。2〜3個の選択肢をタップすると、すぐ結果が出る
+   ・結果 → 保線メモ → （夜の会社の決断）→ つぎの日へ
    ============================================================ */
 (function () {
   'use strict';
 
   var E = window.Engine;
   var I = window.ILLUS;
-  var SAVE_KEY = 'rail-maint-keiei-v2';
-  var OLD_KEY = 'rail-maint-keiei-v1';
+  var SAVE_KEY = 'rail-maint-keiei-v3';
+  var OLD_KEYS = ['rail-maint-keiei-v2', 'rail-maint-keiei-v1'];
 
   function $(sel) { return document.querySelector(sel); }
   var viewEl, hudEl, overlayEl, sheetEl, titleEl, toastEl;
 
   var S = null;
-  var selOfferId = null;   // 今日えらんでいる依頼（null なら「おすすめ」）
-  var last = null;         // 直前の1日の結果 { r, auto }（画面をとばさず、ボタンの下に表示する）
-  var sheetState = { mode: null, report: null };
+  var last = null;   // 直前の結果 { report, evening, eveningOnly }
   var sheetSeq = 0;
   var toastTimer = null;
-  var auto = { on: false, timer: null, base: [], baseSign: '' };
-  var AUTO_MS = 900;   // 自動で進めるときの1日あたりの間隔（ミリ秒）
 
   function fmt(n) { return E.fmtMoney(n); }
 
@@ -1722,22 +2257,25 @@ button { font-family: inherit; }
       var raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       var s = JSON.parse(raw);
-      if (!s || s.v !== 2 || typeof s.day !== 'number' || typeof s.money !== 'number' ||
-          typeof s.rep !== 'number' || typeof s.fatigue !== 'number' ||
-          !s.jobs || !s.gear || !s.contracts || !Array.isArray(s.history)) return null;
-      if (typeof s.gear.rest !== 'number') s.gear.rest = 0;
-      if (typeof s.contractsDone !== 'number') s.contractsDone = 0;
-      if (typeof s.accidents !== 'number') s.accidents = 0;
-      if (typeof s.nearMisses !== 'number') s.nearMisses = 0;
-      if (typeof s.maxFatigue !== 'number') s.maxFatigue = 0;
-      if (!('contract' in s)) s.contract = null;
-      if (!('featured' in s)) s.featured = null;
-      if (typeof s.seed !== 'number' || typeof s.totalSales !== 'number') return null;
+      if (!s || s.v !== 3 || typeof s.day !== 'number' || typeof s.money !== 'number' ||
+          typeof s.rep !== 'number' || typeof s.fatigue !== 'number' || typeof s.trust !== 'number' ||
+          !s.jobs || !s.gear || !s.contracts || !Array.isArray(s.history) || !s.exp || !s.learned) return null;
+      if (!s.offers) s.offers = { investDay: 0, jobDay: 0, contract: {}, job: {} };
+      if (!s.offers.contract) s.offers.contract = {};
+      if (!s.offers.job) s.offers.job = {};
+      if (!s.memoIdx) s.memoIdx = {};
+      if (!('cert' in s)) s.cert = false;
+      if (!('phase' in s)) s.phase = 'day';
+      if (!('evening' in s)) s.evening = null;
+      if (s.phase === 'evening' && !s.evening) { s.phase = 'day'; s.evening = null; }
       return s;
     } catch (e) { return null; }
   }
   function delSave() {
-    try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) {}
+    try {
+      localStorage.removeItem(SAVE_KEY);
+      OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
   }
 
   // ---------- トースト ----------
@@ -1746,7 +2284,7 @@ button { font-family: inherit; }
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
   // ---------- ボトムシート ----------
@@ -1763,100 +2301,11 @@ button { font-family: inherit; }
   function closeSheet() {
     var seq = ++sheetSeq;
     overlayEl.classList.remove('show');
-    sheetState = { mode: null, report: null };
     setTimeout(function () {
       if (seq !== sheetSeq) return;
       overlayEl.classList.add('hidden');
       sheetEl.innerHTML = '';
     }, 230);
-  }
-
-  // ---------- えらんでいる依頼 ----------
-  function selectedOffer(offers) {
-    offers = offers || E.getOffers(S);
-    var i;
-    for (i = 0; i < offers.length; i++) if (offers[i].id === selOfferId) return offers[i];
-    for (i = 0; i < offers.length; i++) if (offers[i].rec) return offers[i];
-    return offers[0];
-  }
-  function pickOffer(id) {
-    if (auto.on) { stopAuto(); if (last) last.auto = false; }
-    selOfferId = id;
-    render(true);
-  }
-
-  // 直前の結果（.now-strip）が画面内に見えるように、必要な分だけスクロールする
-  function ensureResultVisible() {
-    var el = viewEl.querySelector('.now-strip');
-    if (!el) return;
-    var vr = viewEl.getBoundingClientRect();
-    var er = el.getBoundingClientRect();
-    var pad = 10;
-    if (er.bottom > vr.bottom - pad) viewEl.scrollTop += (er.bottom - (vr.bottom - pad));
-    else if (er.top < vr.top + pad) viewEl.scrollTop -= ((vr.top + pad) - er.top);
-  }
-
-  // ============================================================
-  // 自動で進める（おすすめの依頼で1日ずつ）
-  // 買い物や契約ができるようになるか、事故・契約の節目・30日目で止まる
-  // ============================================================
-  function stopAuto() {
-    auto.on = false;
-    clearTimeout(auto.timer);
-    auto.timer = null;
-  }
-  function startAuto() {
-    if (!S || auto.on) return;
-    auto.on = true;
-    auto.base = E.affordable(S);
-    auto.baseSign = E.signableContract(S) || '';
-    last = null;
-    render(true);
-    ensureResultVisible();
-    scheduleAuto(220);
-  }
-  function scheduleAuto(ms) {
-    clearTimeout(auto.timer);
-    auto.timer = setTimeout(autoStep, ms);
-  }
-  function autoStep() {
-    auto.timer = null;
-    if (!auto.on || !S) return;
-    var r = E.simulateDay(S);   // 引数なし＝おすすめの依頼
-    selOfferId = null;
-    last = { r: r, auto: true };
-    save();
-    if (r.goal) {
-      stopAuto();
-      last.auto = false;
-      render(true);
-      ensureResultVisible();
-      showGoal(r.goal);
-      return;
-    }
-    // 事故・契約の節目は、その場で止まって結果をよく見せる
-    if (r.accident || (r.contract && (r.contract.done || r.contract.failed))) {
-      stopAuto();
-      last.auto = false;
-      render(true);
-      ensureResultVisible();
-      toast(r.accident ? '🚨 事故が起きたよ！ つかれと依頼を確認しよう' : '🎉 契約の節目だよ！');
-      return;
-    }
-    // 始めたときには買えなかった「新しい買い物」や「契約」ができるようになったら止まる
-    var fresh = E.affordable(S).filter(function (id) { return auto.base.indexOf(id) < 0; });
-    var signNow = E.signableContract(S) || '';
-    if (fresh.length || (signNow && signNow !== auto.baseSign)) {
-      stopAuto();
-      last.auto = false;
-      render(true);
-      ensureResultVisible();
-      toast(fresh.length ? '✨ 買い物できるようになったよ！' : '🤝 契約できるようになったよ！');
-      return;
-    }
-    render(true);
-    ensureResultVisible();
-    scheduleAuto(AUTO_MS);
   }
 
   // ============================================================
@@ -1873,34 +2322,27 @@ button { font-family: inherit; }
       html += '<button class="btn big" data-act="title-continue" style="animation:none"><span>▶ つづきから</span><span class="big-sub">' + sv.day + '日目・所持金 ' + fmt(sv.money) + '・安全 ★' + E.starText(sv.rep) + '</span></button>';
       html += '<button class="btn sec" data-act="title-new">✨ はじめから</button>';
     } else {
-      html += '<button class="btn big" data-act="title-new" style="animation:none"><span>▶ はじめから</span><span class="big-sub">30日で線路メンテ会社をそだてよう</span></button>';
+      html += '<button class="btn big" data-act="title-new" style="animation:none"><span>▶ はじめから</span><span class="big-sub">1日1つの判断で、30日そだてよう</span></button>';
     }
     html += '<button class="btn ghost" data-act="title-howto">📖 あそびかた</button>';
     btns.innerHTML = html;
   }
 
   function showTitleScreen() {
-    stopAuto();
     last = null;
     S = null;
-    selOfferId = null;
-    sheetState = { mode: null, report: null };
-    $('#game').classList.add('hidden');
     titleEl.classList.remove('hidden');
+    $('#game').classList.add('hidden');
     renderTitle();
   }
-
   function startNew() {
-    stopAuto();
     last = null;
-    selOfferId = null;
     delSave();
     S = E.newGame();
     save();
     closeSheet();
     showGame();
   }
-
   function showGame() {
     titleEl.classList.add('hidden');
     $('#game').classList.remove('hidden');
@@ -1911,10 +2353,13 @@ button { font-family: inherit; }
   // HUD（日数・所持金・安全の3つ）
   // ============================================================
   function renderHUD() {
-    var done = Math.min(100, Math.round(((S.day - 1) / E.CFG.goalDays) * 100));
+    var dayShown = S.day;
+    if (last && last.report) dayShown = last.report.day;
+    else if (last && last.eveningOnly) dayShown = last.eveningOnly.day;
+    var done = Math.min(100, Math.round(((dayShown - 1) / E.CFG.goalDays) * 100));
     hudEl.innerHTML =
       '<div class="hud-row">' +
-        '<div class="hud-pill day"><span class="pill-ico">📅</span><b>' + S.day + '</b><span class="pill-unit">日目</span></div>' +
+        '<div class="hud-pill day"><span class="pill-ico">📅</span><b>' + dayShown + '</b><span class="pill-unit">日目</span></div>' +
         '<div class="hud-pill money"><span class="pill-ico">💰</span><b>' + fmt(S.money) + '</b></div>' +
         '<div class="hud-pill star"><span class="pill-ico">🦺</span><b>' + E.starText(S.rep) + '</b><span class="pill-unit">安全</span></div>' +
       '</div>' +
@@ -1924,270 +2369,272 @@ button { font-family: inherit; }
   function render(keepScroll) {
     var st = viewEl.scrollTop;
     renderHUD();
-    viewEl.innerHTML = viewHome();
+    viewEl.innerHTML = last ? viewResult() : viewDecision();
     viewEl.scrollTop = keepScroll ? st : 0;
   }
 
-  function refresh() {
-    save();
-    render(true);
+  // ============================================================
+  // 判断画面（朝の現場・特別な出来事・夜の会社の決断）
+  // ============================================================
+  function learnedCount() { return S ? Object.keys(S.learned).length : 0; }
+  function notebookLinkHTML() {
+    return '<div class="notebook-link"><button type="button" class="btn ghost sm" data-act="notebook">📒 保線手帳（' + learnedCount() + ' / ' + E.MEMOS.length + '）</button></div>';
   }
 
-  // ============================================================
-  // メイン画面
-  // ============================================================
-  function fatigueBox() {
-    var f = Math.round(S.fatigue);
-    var lv = f >= 85 ? 4 : f >= 70 ? 3 : f >= 50 ? 2 : 1;
-    var msg = f >= 85 ? '限界！早く休もう' : f >= 70 ? 'つかれ気味…事故に注意' : f >= 50 ? '少しつかれてきた' : 'まだ元気いっぱい';
-    return '<div class="fatigue lv' + lv + '">' +
-      '<div class="fatigue-top"><span class="fatigue-label">😴 作業班のつかれ</span><span class="fatigue-msg">' + msg + '</span><b>' + f + '%</b></div>' +
-      '<div class="fatigue-bar"><i style="width:' + f + '%"></i></div>' +
+  function skillPill(name, lv) {
+    return '<span class="skill' + (lv > 0 ? ' on' : '') + '">' + name + '<b>Lv' + lv + '</b></span>';
+  }
+
+  function gaugesHTML(m) {
+    var trust = Math.round(S.trust);
+    var tier = m.tier;
+    var fatigue = Math.round(S.fatigue);
+    var lv = fatigue >= 85 ? 4 : fatigue >= 70 ? 3 : fatigue >= 50 ? 2 : 1;
+    var fmsg = fatigue >= 85 ? '限界！早く休もう' : fatigue >= 70 ? 'つかれ気味…事故に注意' : fatigue >= 50 ? '少しつかれてきた' : 'まだ元気いっぱい';
+    var tnote = tier > 0
+      ? '単価 +' + (tier * 5) + '%・依頼 +' + tier + 'か所'
+      : 'あと' + Math.max(0, 20 - Math.round(S.trust)) + 'で単価+5%・依頼+1';
+    var html = '<div class="gauges">' +
+      '<div class="gauge trust">' +
+        '<div class="gauge-top"><span>🤝 信頼</span><b>' + trust + '</b></div>' +
+        '<div class="gauge-bar"><i style="width:' + Math.min(100, trust) + '%"></i></div>' +
+        '<div class="gauge-note">' + tnote + '</div>' +
+      '</div>' +
+      '<div class="gauge fatigue lv' + lv + '">' +
+        '<div class="gauge-top"><span>😴 つかれ</span><b>' + fatigue + '%</b></div>' +
+        '<div class="gauge-bar"><i style="width:' + Math.min(100, fatigue) + '%"></i></div>' +
+        '<div class="gauge-note">' + fmsg + '</div>' +
+      '</div>' +
     '</div>';
-  }
-
-  function offerCard(o, isSel) {
-    var isRest = o.kind === 'rest';
-    var riskCls = o.risk < 2 ? 'low' : o.risk < 5 ? 'mid' : 'high';
-    var cls = 'offer-card' + (isRest ? ' rest' : '') + (o.rec ? ' rec' : '') + (isSel ? ' selected' : '');
-    var html = '<button type="button" class="' + cls + '" data-act="pick" data-id="' + o.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">';
-    if (o.rec) html += '<span class="offer-badge">★おすすめ</span>';
-    if (isSel) html += '<span class="offer-check">✔</span>';
-    html += '<span class="offer-head"><span class="offer-emoji">' + o.emoji + '</span><span class="offer-name">' + o.name + '</span></span>';
-    if (isRest) {
-      html += '<span class="offer-main"><small>つかれ回復</small><b>-' + o.recover + '</b></span>';
-      html += '<span class="offer-chips"><span class="ochip risk-low">事故なし</span><span class="ochip">つかれ ' + o.fatigueAfter + '%</span></span>';
-      html += '<span class="offer-foot">休んで元気チャージ</span>';
-    } else {
-      html += '<span class="offer-main"><small>売上よそう</small><b>' + fmt(o.sales) + '</b></span>';
-      html += '<span class="offer-chips">' +
-        '<span class="ochip risk-' + riskCls + '">事故 ' + o.risk.toFixed(1) + '%</span>' +
-        '<span class="ochip">つかれ +' + o.fatigueAdd + '</span>' +
-        '<span class="ochip">' + o.served + 'か所</span>' +
-        (o.lost > 0 ? '<span class="ochip warn">' + o.lost + 'か所断る</span>' : '') +
-      '</span>';
-      html += '<span class="offer-foot">安全 +' + o.repGain.toFixed(1) + '</span>';
-    }
-    html += '</button>';
+    html += '<div class="skills-row">' +
+      skillPill('軌道', m.levels.track) +
+      skillPill('構造物', m.levels.structure) +
+      skillPill('安全管理', m.levels.safety) +
+      (S.cert ? '<span class="skill cert">🎓 軌道整備士</span>' : '') +
+    '</div>';
     return html;
   }
 
-  function contractSection() {
-    var nx = E.nextContract(S);
-    var html = '<div class="sec-h"><span>🤝 鉄道会社と契約</span><small>前金＆ボーナスをねらおう</small></div>';
-    if (!nx) {
-      return html + '<div class="contract-card done">' +
-        '<div class="contract-done-title">🏅 すべての契約を完工！</div>' +
-        '<div class="contract-desc">鉄道会社からの信頼はバッチリ。このまま会社をそだて続けよう。</div>' +
-      '</div>';
-    }
-    var c = nx.contract, st = nx.status;
-    if (st === 'active') {
-      var left = S.contract.daysLeft;
-      var pips = '';
-      for (var i = 0; i < c.days; i++) pips += '<i' + (i < left ? ' class="on"' : '') + '></i>';
-      return html + '<div class="contract-card active">' +
-        '<div class="contract-head"><span class="contract-emoji">' + c.emoji + '</span>' +
-          '<div class="contract-ttl"><div class="contract-name">' + c.name + ' <span class="c-badge">契約中</span></div>' +
-          '<div class="contract-desc">' + c.desc + '</div></div></div>' +
-        '<div class="contract-progress"><span>のこり <b>' + left + '日</b></span><span class="contract-pips">' + pips + '</span></div>' +
-        '<div class="contract-chips"><span class="cchip good">毎日 依頼 +' + c.demand + 'か所</span><span class="cchip good">完工ボーナス +' + fmt(c.bonus) + '</span><span class="cchip bad">事故で違約金 -' + fmt(c.breach) + '</span></div>' +
-        '<div class="contract-note">💡 事故を起こさずに期間をまっとうすると、ボーナスがもらえるよ。</div>' +
-      '</div>';
-    }
-    var reqs = E.reqList(S, c).map(function (r) {
-      return '<span class="creq ' + (r.ok ? 'ok' : 'ng') + '">' + (r.ok ? '✔' : '✖') + ' ' + r.label + '（いま ' + r.cur + '）</span>';
-    }).join('');
-    reqs += '<span class="creq period">期間 ' + c.days + '日</span>';
-    return html + '<div class="contract-card ' + st + '">' +
-      '<div class="contract-head"><span class="contract-emoji">' + c.emoji + '</span>' +
-        '<div class="contract-ttl"><div class="contract-name">' + c.name + '</div>' +
-        '<div class="contract-desc">' + c.desc + '</div></div></div>' +
-      '<div class="contract-chips"><span class="cchip good">前金 +' + fmt(c.fee) + '</span><span class="cchip good">毎日 依頼 +' + c.demand + 'か所</span><span class="cchip good">完工 +' + fmt(c.bonus) + '</span><span class="cchip bad">事故で -' + fmt(c.breach) + '</span></div>' +
-      '<div class="contract-reqs">' + reqs + '</div>' +
-      (st === 'available'
-        ? '<button class="btn sm contract-btn" data-act="sign" data-id="' + c.id + '">🤝 この契約を結ぶ（前金 +' + fmt(c.fee) + '）</button>'
-        : '<div class="contract-lock">条件をクリアすると契約できるよ</div>') +
-    '</div>';
-  }
-
-  function viewHome() {
-    var m = E.calc(S);
-    var offers = E.getOffers(S);
-    var sel = selectedOffer(offers);
+  function briefRow(dec, m) {
     var w = m.weather, wn = m.weatherNext;
-    var remaining = E.CFG.goalDays - S.day + 1;
-    var goalText = (S.goalDone || remaining < 1)
-      ? '🎉 ランクはっぴょうは終わったよ。このまま会社をそだて続けよう！'
-      : '🎯 30日目にランクはっぴょう！（あと' + remaining + '日）';
-
-    // ヒーローの操作（ふだんは「この依頼ではじめる」＋「自動で進める」）
-    var heroAction;
-    if (auto.on) {
-      heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>' +
-        resultStrip(last ? last.r : null, true);
+    var main;
+    if (dec.kind === 'field') {
+      main = '今日は <b>約' + dec.brief.demand + 'か所</b>の依頼！ 作業班は <b>' + dec.brief.capacity + 'か所</b>まで回れる。';
     } else {
-      var btnMain, btnSub;
-      if (sel.kind === 'rest') {
-        btnMain = '😴 今日は休む';
-        btnSub = 'つかれが ' + Math.min(Math.round(S.fatigue), sel.recover) + ' もどる（売上なし）';
-      } else {
-        btnMain = '🛠️ この依頼ではじめる';
-        btnSub = sel.name + '・売上よそう ' + fmt(sel.sales) + '・事故 ' + sel.risk.toFixed(1) + '%';
-      }
-      heroAction = '<button class="btn big hero-open" data-act="open"><span>' + btnMain + '</span><span class="big-sub">' + btnSub + '</span></button>' +
-        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">おすすめの依頼で進める（買い物・契約できると止まる）</span></button>' +
-        resultStrip(last ? last.r : null, false);
+      main = '今日は<b>特別な出来事</b>が起きた。落ち着いて判断しよう。';
     }
-
-    var warns = '';
-    if (m.full) warns += '<div class="bubble-warn">😥 作業班が足りず ' + Math.max(1, Math.round(m.demand - m.capacityNow)) + 'か所ほど断りそう…</div>';
-    if (S.fatigue >= 85) warns += '<div class="bubble-warn danger">🥵 つかれが限界！ 事故リスクがとても高いよ</div>';
-    else if (S.fatigue >= 70) warns += '<div class="bubble-warn">😴 つかれがたまってきた…休むか軽い仕事にしよう</div>';
-
-    var html = '';
-
-    // --- ヒーロー ---
-    html += '<section class="card hero">' +
-      '<div class="hero-art">' + I.scene('scene-svg') + '</div>' +
-      '<div class="owner-row">' +
-        '<div class="owner-avatar">' + I.worker('worker-svg') + '</div>' +
-        '<div class="bubble">' +
-          '<div class="bubble-wx">' + I.weather(w.key, 'wx-svg') + '<span>' + w.label + '・' + w.note + '</span></div>' +
-          '<div class="bubble-main">今日は <b>約' + Math.round(m.demand) + 'か所分</b> の依頼！<br><span>作業班は <b>' + m.capacityNow + 'か所</b>まで回れる</span></div>' +
-          '<div class="bubble-fc">' + I.weather(wn.key, 'wx-svg') + '<span>明日: ' + wn.label + '（' + wn.hint + '）</span></div>' +
-          warns +
-        '</div>' +
+    var warn = '';
+    if (dec.kind === 'field' && dec.brief.full) {
+      warn += '<div class="speech-warn">😥 作業班が足りず、あふれた ' + Math.max(1, dec.brief.missing) + 'か所は断りそう…</div>';
+    }
+    if (S.fatigue >= 70) warn += '<div class="speech-warn">🥵 つかれ ' + Math.round(S.fatigue) + '%。事故リスクがぐんと上がっている！</div>';
+    return '<div class="brief-row">' +
+      '<div class="avatar">' + I.worker('') + '</div>' +
+      '<div class="speech">' +
+        '<div class="speech-wx"><span class="wx-today">' + I.weather(w.key, '') + '<b>' + w.label + '</b>・' + w.note + '</span>' +
+          '<span class="wx-next">' + I.weather(wn.key, '') + '明日: <b>' + wn.label + '</b>（' + wn.hint + '）</span></div>' +
+        '<div class="speech-main">' + main + '</div>' +
+        warn +
       '</div>' +
-      fatigueBox() +
-      '<div class="offer-h"><span>📋 今日の依頼</span><small>えらんで はじめる</small></div>' +
-      '<div class="offer-grid">' + offers.map(function (o) { return offerCard(o, o.id === sel.id); }).join('') + '</div>' +
-      heroAction +
-      '<div class="hero-goal">' + goalText + '</div>' +
+    '</div>';
+  }
+
+  function briefRowEvening() {
+    return '<div class="brief-row">' +
+      '<div class="avatar">' + I.worker('') + '</div>' +
+      '<div class="speech">' +
+        '<div class="speech-main">🌙 夜の<b>会社の決断</b>。<br>今日の成果を、明日につながる力に変えよう。</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function chipHTML(text, tone) { return '<span class="ochip ' + (tone || 'neutral') + '">' + text + '</span>'; }
+
+  function offerChips(o) {
+    var f = Math.round(S.fatigue);
+    if (o.kind === 'rest') {
+      return chipHTML('つかれ ' + f + '%→' + o.fatigueAfter + '%', 'good') +
+        chipHTML('回復 -' + o.recover, 'good') +
+        chipHTML('売上 0万円', 'neutral');
+    }
+    var riskCls = o.risk < 2 ? 'risk-low' : o.risk < 5 ? 'risk-mid' : 'risk-high';
+    return chipHTML('売上 +' + o.sales + '万円', 'money') +
+      chipHTML('事故 ' + o.risk.toFixed(1) + '%', riskCls) +
+      chipHTML('つかれ ' + f + '%→' + o.fatigueAfter + '%', 'neutral') +
+      chipHTML('安全 +' + o.repGain.toFixed(1), 'good');
+  }
+  function offerFoot(o) {
+    if (o.kind === 'rest') return '休んで元気チャージ（売上なし）';
+    var parts = ['信頼 +' + (o.trustGain || 0).toFixed(1)];
+    if (o.domain) parts.push(E.DOMAINS[o.domain].name + 'の経験 +1（Lv' + o.domainLv + '）');
+    if (o.lost > 0) parts.push('⚠ 作業班が足りず ' + o.lost + 'か所あふれる');
+    return parts.join(' ／ ');
+  }
+
+  function optionButtonHTML(o, act) {
+    if (o.chips) {
+      return '<button type="button" class="opt" data-act="' + act + '" data-key="' + o.key + '">' +
+        '<span class="opt-head"><span class="opt-emoji">' + o.emoji + '</span><span class="opt-name">' + o.label + '</span><span class="opt-arrow">›</span></span>' +
+        (o.desc ? '<span class="opt-desc">' + o.desc + '</span>' : '') +
+        '<span class="opt-chips">' + o.chips.map(function (c) { return chipHTML(c.text, c.tone); }).join('') + '</span>' +
+      '</button>';
+    }
+    var isRest = o.kind === 'rest';
+    return '<button type="button" class="opt' + (isRest ? ' rest' : '') + '" data-act="' + act + '" data-key="' + o.key + '">' +
+      '<span class="opt-head"><span class="opt-emoji">' + o.emoji + '</span><span class="opt-name">' + o.name + '</span><span class="opt-arrow">›</span></span>' +
+      '<span class="opt-desc">' + o.desc + '</span>' +
+      '<span class="opt-chips">' + offerChips(o) + '</span>' +
+      '<span class="opt-foot">' + offerFoot(o) + '</span>' +
+    '</button>';
+  }
+
+  function decisionCardHTML(dec, act) {
+    var isEvening = dec.phase === 'evening';
+    var ico = isEvening ? '🌙' : (dec.kind === 'event' ? '📌' : '📋');
+    return '<section class="decision-card' + (isEvening ? ' evening' : '') + '">' +
+      '<div class="dec-head"><span class="dec-tag">' + ico + ' ' + dec.tag + '</span><span class="dec-day">' + dec.day + '日目</span></div>' +
+      '<h2 class="dec-title">' + dec.emoji + ' ' + dec.title + '</h2>' +
+      '<p class="dec-text">' + dec.text + '</p>' +
+      '<div class="options">' + dec.options.map(function (o) { return optionButtonHTML(o, act); }).join('') + '</div>' +
     '</section>';
-
-    // --- 契約 ---
-    html += contractSection();
-
-    // --- 工事メニュー ---
-    html += '<div class="sec-h"><span>🛠️ 工事メニューをふやす</span><small>請け負うと翌日の依頼に登場 →</small></div>';
-    html += '<div class="menu-scroll">';
-    E.JOBS.forEach(function (item) { html += jobCard(item); });
-    html += '</div>';
-
-    // --- 会社グレードアップ ---
-    html += '<div class="sec-h"><span>🏢 会社をグレードアップ</span><small>それぞれ3回まで</small></div>';
-    html += '<div class="shop-list">';
-    E.GEAR.forEach(function (def) { html += gearCard(def); });
-    html += '</div>';
-
-    return html;
   }
 
-  function jobCard(item) {
-    var tag = item.wx === 'in' ? '<span class="menu-tag in">🌧️ 雨OK</span>' : '<span class="menu-tag">☀️ 屋外</span>';
-    if (S.jobs[item.id]) {
-      var eff = '単価 ' + fmt(item.ticket) + '／つかれ ' + item.fatigue + '<br>安全 +' + item.repUse.toFixed(1) + '／事故 ' + item.danger.toFixed(1) + '%';
-      return '<div class="menu-card owned">' +
-        '<div class="menu-illus">' + I.job(item.id) + tag + '</div>' +
-        '<div class="menu-name">' + item.name + '</div>' +
-        '<div class="menu-effect">' + eff + '</div>' +
-        '<div class="menu-foot"><span class="owned-badge">✔ 請負中</span></div>' +
-      '</div>';
+  function viewDecision() {
+    var dec = E.getDecision(S);
+    var m = E.calc(S);
+    if (dec.phase === 'evening') {
+      return '<section class="brief-card">' + briefRowEvening() + gaugesHTML(m) + '</section>' +
+        decisionCardHTML(dec, 'choose-evening') + notebookLinkHTML();
     }
-    var poor = S.money < item.cost;
-    return '<div class="menu-card locked">' +
-      '<div class="menu-illus">' + I.job(item.id) + tag + '</div>' +
-      '<div class="menu-name">' + item.name + '</div>' +
-      '<div class="menu-effect">単価 ' + fmt(item.ticket) + '／つかれ ' + item.fatigue + '<br>安全 +' + item.instantRep + '／事故 ' + item.danger.toFixed(1) + '%</div>' +
-      '<div class="menu-foot"><button class="btn sm" data-act="job" data-id="' + item.id + '"' + (poor ? ' disabled' : '') + '>導入 ' + fmt(item.cost) + '</button></div>' +
-    '</div>';
+    return '<section class="brief-card">' +
+        '<div class="scene-banner">' + I.scene('scene-svg') + '</div>' +
+        briefRow(dec, m) + gaugesHTML(m) +
+      '</section>' +
+      decisionCardHTML(dec, 'choose') + notebookLinkHTML();
   }
 
-  function gearCard(def) {
-    var lv = S.gear[def.id];
-    var cost = E.gearCost(S, def.id);
-    var max = cost === null;
-    var dots = '';
-    for (var i = 0; i < E.CFG.maxLevel; i++) {
-      dots += '<span' + (i < lv ? '' : ' class="off"') + '>' + (i < lv ? '●' : '○') + '</span>';
+  // ============================================================
+  // 結果画面
+  // ============================================================
+  function bigHTML(label, value, unit) {
+    return '<div class="res-big"><small>' + label + '</small><b>' + value + '</b><span>' + unit + '</span></div>';
+  }
+
+  function star2(rep) { return (Math.round(E.starsOf(rep) * 100) / 100).toFixed(2); }
+
+  function resultCardHTML(r) {
+    var tone = 'good';
+    if (r.accident) tone = 'accident';
+    else if (r.kind === 'event') tone = 'event';
+    else if (r.resultKind === 'rest') tone = 'rest';
+    else if (r.nearMiss) tone = 'nearmiss';
+    var ico = r.accident ? '🚨' : r.kind === 'event' ? r.emoji : r.resultKind === 'rest' ? '😴' : r.nearMiss ? '⚠️' : '✅';
+
+    var big = '', bigIsSales = false;
+    if (r.kind === 'field' && r.resultKind !== 'rest') {
+      big = bigHTML('売上', '+' + r.sales, '万円'); bigIsSales = true;
+    } else if (r.resultKind === 'rest') {
+      big = bigHTML('つかれ回復', '−' + Math.round(r.before.fatigue - r.after.fatigue), '%');
+    } else if (r.sales > 0) {
+      big = bigHTML('売上', '+' + r.sales, '万円'); bigIsSales = true;
+    } else if (r.delta.money !== 0) {
+      big = bigHTML('所持金', (r.delta.money > 0 ? '+' : '−') + Math.abs(Math.round(r.delta.money)), '万円');
     }
-    var desc;
-    if (def.id === 'crew') {
-      var cap = E.CFG.baseCapacity + lv * E.CFG.crewStep;
-      desc = max ? ('1日に ' + cap + 'か所まで回れる！') : ('回れる現場 ' + cap + 'か所 → ' + (cap + E.CFG.crewStep) + 'か所');
-    } else if (def.id === 'machine') {
-      desc = '依頼 +' + E.CFG.machineSites + 'か所 ／ 単価 +' + fmt(E.CFG.machineTicket) + ' ／ 事故リスク ×' + E.CFG.machineRisk;
-    } else if (def.id === 'safety') {
-      desc = '安全 +' + E.CFG.safetyRep + '（★+0.4）／ 毎日の安全アップ +' + E.CFG.safetyDaily;
-    } else {
-      desc = '毎日の回復 +' + E.CFG.restRecover + ' ／ つかれの増加 -' + Math.round(E.CFG.restCut * 100) + '%';
-    }
-    return '<div class="shop-card' + (max ? ' maxed' : '') + '">' +
-      '<div class="shop-illus">' + I.gear(def.id) + '</div>' +
-      '<div class="shop-info">' +
-        '<div class="shop-name">' + def.name + ' <span class="dots">' + dots + '</span></div>' +
-        '<div class="shop-desc">' + desc + '</div>' +
+
+    var chips = [];
+    if (r.kind !== 'field' && r.sales > 0 && !bigIsSales) chips.push(chipHTML('売上 +' + r.sales + '万円', 'money'));
+    if (r.comp > 0) chips.push(chipHTML('お詫び・修繕費 -' + r.comp + '万円', 'bad'));
+    if (r.breach > 0) chips.push(chipHTML('違約金 -' + r.breach + '万円', 'bad'));
+    if (r.bonus > 0) chips.push(chipHTML('完工ボーナス +' + r.bonus + '万円', 'good'));
+    if (r.delta.rep !== 0) chips.push(chipHTML('安全 ' + E.fmtDelta(r.delta.rep) + '（★' + star2(r.before.rep) + '→★' + star2(r.after.rep) + '）', r.delta.rep > 0 ? 'good' : 'bad'));
+    if (r.delta.trust !== 0) chips.push(chipHTML('信頼 ' + E.fmtDelta(r.delta.trust) + '（' + Math.round(r.after.trust) + '）', r.delta.trust > 0 ? 'good' : 'bad'));
+    if (r.delta.fatigue !== 0 && r.resultKind !== 'rest') chips.push(chipHTML('つかれ ' + (r.delta.fatigue > 0 ? '+' : '') + r.delta.fatigue + '%（' + Math.round(r.after.fatigue) + '%）', r.delta.fatigue > 0 ? (r.after.fatigue >= 70 ? 'bad' : 'warn') : 'good'));
+    if (r.expGain) Object.keys(r.expGain).forEach(function (d) { chips.push(chipHTML(E.DOMAINS[d].name + 'の経験 +' + r.expGain[d], 'exp')); });
+    if (r.kind === 'field' && r.resultKind !== 'rest' && r.lost > 0) chips.push(chipHTML('断った現場 ' + r.lost + 'か所', 'warn'));
+    if (r.kind === 'field' && r.resultKind !== 'rest') chips.push(chipHTML('所持金 ' + Math.round(r.after.money) + '万円', 'neutral'));
+
+    return '<section class="result-card tone-' + tone + '">' +
+      '<div class="res-kicker">' + r.day + '日目の結果</div>' +
+      '<div class="res-head"><span class="res-emoji">' + ico + '</span><span class="res-title">' + r.headline + '</span></div>' +
+      big +
+      '<p class="res-narrative">' + r.narrative + '</p>' +
+      (chips.length ? '<div class="res-chips">' + chips.join('') + '</div>' : '') +
+    '</section>';
+  }
+
+  function contractLineHTML(c) {
+    if (c.done) return '<div class="contract-line done">🎉 契約完工！「' + c.name + '」完工ボーナス <b>+' + c.bonus + '万円</b> ／ 信頼 +' + c.trustBonus + '</div>';
+    if (c.failed) return '<div class="contract-line failed">💥 契約は失敗…「' + c.name + '」違約金 <b>-' + c.breach + '万円</b></div>';
+    return '<div class="contract-line">' + c.emoji + ' 「' + c.name + '」契約中 — のこり <b>' + c.daysLeft + '日</b></div>';
+  }
+
+  function chainHTML(list) {
+    return '<div class="chain-list">' + list.map(function (c) {
+      return '<div class="chain-item ' + c.tone + '"><span class="chain-ico">' + (c.tone === 'down' ? '⚠️' : '⛓') + '</span><span>' + c.text + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function memoCardHTML(memo, kicker) {
+    return '<section class="memo-card">' +
+      '<div class="memo-head"><span class="memo-kicker">📖 ' + kicker + '</span><span class="memo-cat">' + memo.cat + '</span>' +
+        (memo.isNew ? '<span class="memo-new">✨ 手帳に追加</span>' : '<span class="memo-seen">手帳で復習できます</span>') +
       '</div>' +
-      (max
-        ? '<span class="shop-max">MAX</span>'
-        : '<button class="btn sm shop-btn" data-act="gear" data-key="' + def.id + '"' + (S.money < cost ? ' disabled' : '') + '>' + fmt(cost) + '</button>') +
-    '</div>';
+      '<div class="memo-title">' + memo.title + '</div>' +
+      '<p class="memo-body">' + memo.body + '</p>' +
+    '</section>';
   }
 
-  // ============================================================
-  // 1日の結果（画面をひらかず、ボタンの下にそのまま表示する）
-  // ============================================================
-  function resultStrip(r, isAuto) {
-    if (!r) return '';
-    var isRest = r.kind === 'rest';
-    var contractDone = !!(r.contract && r.contract.done);
-    var cls = 'now-strip' +
-      (r.accident ? ' accident' : r.nearMiss ? ' nearmiss' : contractDone ? ' done' : '') +
-      (isAuto ? ' running' : '');
-    var ico = isAuto ? '⏩' : r.accident ? '🚨' : isRest ? '😴' : contractDone ? '🎉' : '✅';
-    var main, sub;
+  function eveningResultHTML(er) {
+    var chips = [];
+    if (er.delta.money !== 0) chips.push(chipHTML('所持金 ' + E.fmtDelta(er.delta.money) + '万円（' + Math.round(er.after.money) + '万円）', er.delta.money > 0 ? 'money' : 'cost'));
+    if (er.delta.rep !== 0) chips.push(chipHTML('安全 ' + E.fmtDelta(er.delta.rep), er.delta.rep > 0 ? 'good' : 'bad'));
+    if (er.delta.trust !== 0) chips.push(chipHTML('信頼 ' + E.fmtDelta(er.delta.trust) + '（' + Math.round(er.after.trust) + '）', er.delta.trust > 0 ? 'good' : 'bad'));
+    return '<section class="evening-result' + (er.skipped ? ' skipped' : '') + '">' +
+      '<div class="er-kicker">🌙 会社の決断の結果</div>' +
+      '<div class="er-choice"><span class="er-emoji">' + er.emoji + '</span><span class="er-label">' + er.label + '</span></div>' +
+      '<p class="er-msg">' + er.msg + '</p>' +
+      (chips.length ? '<div class="res-chips">' + chips.join('') + '</div>' : '') +
+    '</section>';
+  }
 
-    if (r.accident) {
-      main = r.day + '日目 事故発生！ 売上 <b>+' + fmt(r.sales) + '</b>（' + r.name + '）';
-      sub = 'お詫び・修繕費 <b class="bad">-' + fmt(r.compensation) + '</b>' +
-        (r.contract && r.contract.failed ? ' ／ 違約金 <b class="bad">-' + fmt(r.breach) + '</b>（契約は失敗…）' : '') +
-        ' ／ 安全 -' + r.repLoss.toFixed(1) +
-        ' ／ つかれ +' + Math.round(r.fatigueAfter - r.fatigueBefore) + '%';
-    } else if (isRest) {
-      main = r.day + '日目 休養日（売上 +0万円）';
-      sub = 'つかれ ' + Math.round(r.fatigueBefore) + '% → ' + Math.round(r.fatigueAfter) + '%（-' + Math.round(r.fatigueBefore - r.fatigueAfter) + '）';
+  function viewResult() {
+    var r = last.report;
+    var er = last.evening || last.eveningOnly || null;
+    var html = '';
+    if (r) {
+      html += resultCardHTML(r);
+      if (r.contract) html += contractLineHTML(r.contract);
+      if (r.chain && r.chain.length) html += chainHTML(r.chain);
+      if (r.memo) html += memoCardHTML(r.memo, '保線メモ');
+    }
+    if (er) {
+      html += eveningResultHTML(er);
+      if (er.chain && er.chain.length) html += chainHTML(er.chain);
+      if (er.memo) html += memoCardHTML(er.memo, '会社メモ');
+    }
+    if (r && r.evening && !last.evening) {
+      html += '<div class="evening-sep"><span>🌙 夜 — 会社の決断</span></div>';
+      html += decisionCardHTML(r.evening, 'choose-evening');
     } else {
-      main = r.day + '日目の売上 <b>+' + fmt(r.sales) + '</b>（' + r.name + '・' + r.served + 'か所・' + r.weather.label + '）';
-      sub = '安全 +' + r.repGain.toFixed(1) +
-        ' ／ つかれ ' + Math.round(r.fatigueBefore) + '% → ' + Math.round(r.fatigueAfter) + '%' +
-        '（' + (Math.round(r.fatigueAfter) - Math.round(r.fatigueBefore) >= 0 ? '+' : '') + (Math.round(r.fatigueAfter) - Math.round(r.fatigueBefore)) + '）';
-      if (r.lost > 0) sub += ' ／ 😥 ' + r.lost + 'か所断った';
-      if (r.nearMiss) sub += ' ／ ⚠️ ヒヤリハット';
+      var goal = (er && er.goal) || (r && r.goal) || null;
+      if (goal) {
+        html += '<button type="button" class="btn big next-btn" data-act="show-goal"><span>🏁 成績はっぴょうを見る</span><span class="big-sub">30日間の売上と覚えた保線メモをチェック！</span></button>';
+      } else {
+        html += '<button type="button" class="btn big next-btn" data-act="next-day"><span>▶ つぎの日へ（' + S.day + '日目）</span><span class="big-sub">つぎの判断へワンタップ</span></button>';
+      }
     }
-
-    var extra = '';
-    if (r.contract) {
-      var c = r.contract;
-      if (c.done) extra = '<div class="ns-line good">🎉 契約完工！「' + c.name + '」完工ボーナス <b>+' + fmt(c.bonus) + '</b></div>';
-      else if (!c.failed && c.daysLeft !== null) extra = '<div class="ns-line">' + c.emoji + ' 「' + c.name + '」のこり <b>' + c.daysLeft + '日</b></div>';
-    }
-
-    return '<div class="' + cls + '" role="status">' +
-      '<div class="ns-main"><span class="ns-ico">' + ico + '</span><span>' + main + '</span></div>' +
-      '<div class="ns-sub">' + sub + '</div>' + extra +
-    '</div>';
+    html += notebookLinkHTML();
+    return html;
   }
 
   // ============================================================
   // 30日目の成績発表シート
   // ============================================================
   function showGoal(g) {
-    sheetState = { mode: 'goal', report: null };
     var tiers = E.RANKS.filter(function (r) { return isFinite(r.min); }).map(function (r) { return r.rank + ' ' + fmt(r.min); }).join(' ／ ');
     var html = '<div class="sheet-handle"></div>' +
       '<div class="goal">' +
-        '<div class="goal-kicker">30日間の作業、おつかれさま！</div>' +
+        '<div class="goal-kicker">30日間の判断、おつかれさま！</div>' +
         '<div class="goal-top">' +
           '<div class="goal-illus">' + I.happy('') + '</div>' +
           '<div class="goal-rank ' + g.rank + '">' + g.rank + '</div>' +
@@ -2199,13 +2646,48 @@ button { font-family: inherit; }
         '<div class="goal-stats">' +
           '<div><span>のべ作業現場</span><b>' + g.totalSites + 'か所</b></div>' +
           '<div><span>さいごの安全</span><b>★' + g.stars.toFixed(1) + '</b></div>' +
+          '<div><span>さいごの信頼</span><b>' + Math.round(g.trust) + '</b></div>' +
           '<div><span>事故の回数</span><b>' + g.accidents + '回</b></div>' +
           '<div><span>契約の完工</span><b>' + g.contractsDone + '件</b></div>' +
+          '<div><span>覚えた保線メモ</span><b>' + g.learned + ' / ' + g.totalMemos + '</b></div>' +
         '</div>' +
         '<div class="goal-next">ランクの目安：' + tiers + '</div>' +
         '<button class="btn big" data-act="goal-continue"><span>🛠️ このままつづける</span></button>' +
         '<button class="btn ghost" data-act="goal-title">タイトルへ</button>' +
       '</div>';
+    openSheet(html, false);
+  }
+
+  // ============================================================
+  // 保線手帳（覚えたメモの一覧）
+  // ============================================================
+  function showNotebook() {
+    var learned = S ? S.learned : {};
+    var total = E.MEMOS.length, got = 0;
+    E.MEMOS.forEach(function (m) { if (learned[m.id]) got++; });
+    var cats = ['軌道', '構造物', '安全', 'しくみ', '天気・災害', '会社'];
+    var html = '<div class="sheet-handle"></div>' +
+      '<div class="nb-head"><div class="nb-title">📒 保線手帳</div><div class="nb-count">覚えたメモ <b>' + got + '</b> / ' + total + '</div></div>' +
+      '<p class="nb-lead">現場で判断するたびに、鉄道保全の知識が1つずつ手に入ります。タイトルをタップすると、メモを読み返せます。</p>';
+    cats.forEach(function (cat) {
+      var items = E.MEMOS.filter(function (m) { return m.cat === cat; });
+      if (!items.length) return;
+      var gotCat = items.filter(function (m) { return learned[m.id]; }).length;
+      html += '<div class="nb-cat"><div class="nb-cat-h"><span>' + cat + '</span><small>' + gotCat + ' / ' + items.length + '</small></div>';
+      items.forEach(function (m) {
+        if (learned[m.id]) {
+          html += '<details class="nb-item"><summary><span class="nb-item-title">' + m.title + '</span></summary><p>' + m.body + '</p></details>';
+        }
+      });
+      var locked = items.length - gotCat;
+      if (locked > 0) {
+        html += '<div class="nb-locked-row"><span class="nb-locked-label">まだ出会っていないメモ</span>';
+        for (var i = 0; i < locked; i++) html += '<span class="nb-lock">？？？</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    html += '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
     openSheet(html, false);
   }
 
@@ -2220,13 +2702,13 @@ button { font-family: inherit; }
     var html = '<div class="sheet-handle"></div>' +
       '<div class="howto-title">📖 あそびかた</div>' +
       '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div><b>「今日の依頼」</b>から1つえらんで「🛠️ この依頼ではじめる」をタップ。売上と結果はボタンの下にすぐ表示され、そのまま次の日へ進めるよ。売上・事故リスク・つかれを見比べてえらぼう。★おすすめは迷ったときの目安。</div></li>' +
-        '<li><span class="num">2</span><div>仕事をすると<b>つかれ</b>がたまる。つかれがたまると回れる現場がへり、70%をこえると事故リスクが一気に上がるよ。<b>😴 休養日</b>でしっかり休もう。</div></li>' +
-        '<li><span class="num">3</span><div><b>事故</b>が起きると売上はほとんど入らず、お詫び代をはらって安全★もダウン。安全★が高いほど事故は起きにくくなる。</div></li>' +
-        '<li><span class="num">4</span><div>天気は<b>明日の分まで予報</b>でわかる。雨の日は屋外の依頼がへるけど、🚇トンネル点検は雨でもOK。明日を見こんで今日を決めよう。</div></li>' +
-        '<li><span class="num">5</span><div>もうけで<b>工事メニュー</b>（請け負うと依頼の種類がふえる）や<b>グレードアップ</b>（作業班・保線機械・安全教育・休憩室）を買おう。</div></li>' +
-        '<li><span class="num">6</span><div><b>🤝契約</b>すると前金と毎日の依頼アップ。でも期間中に事故を起こすと違約金。条件をととのえて結ぼう。</div></li>' +
-        '<li><span class="num">7</span><div>忙しいときは<b>「⏩ 自動で進める」</b>が便利（おすすめの依頼で進み、買い物や契約ができると止まる）。<b>30日目</b>にランクはっぴょう！</div></li>' +
+        '<li><span class="num">1</span><div>毎日くるのは<b>「1つの判断」</b>だけ。2〜3この選択肢から、いちばん良いと思うものをタップしよう。選ぶとすぐに結果と<b>保線メモ</b>が出るよ。</div></li>' +
+        '<li><span class="num">2</span><div>結果は<b>安全★・信頼・つかれ・経験</b>に積み重なっていく。同じ分野の仕事を続けると経験Lvが上がって単価アップ、信頼が上がると単価と依頼が増える——これが<b>成果の連鎖</b>！</div></li>' +
+        '<li><span class="num">3</span><div>つかれが40%をこえると<b>😴休養日</b>が選択肢に出る。70%をこえると事故リスクが急に上がるので、無理は禁物。事故ると売上・安全★・信頼が大きくダウンするよ。</div></li>' +
+        '<li><span class="num">4</span><div>日によって、夜に<b>🌙会社の決断</b>がある（契約・新しい工事・設備投資）。これも2〜3この選択肢から選ぶだけ。</div></li>' +
+        '<li><span class="num">5</span><div>3日ごとに<b>特別な出来事</b>が起きる。天気は明日の分まで予報でわかる。雨の日は屋外が不利で、🚇トンネル点検は雨に強いよ。</div></li>' +
+        '<li><span class="num">6</span><div>📒<b>保線手帳</b>には、これまでに覚えた鉄道保全のメモがたまる。いつでも開いて読み返せるよ。</div></li>' +
+        '<li><span class="num">7</span><div><b>30日目</b>にランクはっぴょう！ 30日間の売上でランクが決まる。その後は「このままつづける」でエンドレスに遊べるよ。</div></li>' +
       '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
@@ -2258,9 +2740,7 @@ button { font-family: inherit; }
     if (act === 'title-continue') {
       var sv = loadSave();
       if (!sv) { renderTitle(); return; }
-      stopAuto();
       last = null;
-      selOfferId = null;
       S = sv;
       showGame();
       return;
@@ -2268,10 +2748,15 @@ button { font-family: inherit; }
     if (act === 'title-howto') { showHowto(); return; }
     if (act === 'confirm-new') { startNew(); return; }
     if (act === 'close-sheet') { closeSheet(); return; }
+    if (act === 'notebook') { showNotebook(); return; }
+    if (act === 'show-goal') {
+      var goal = last && ((last.evening && last.evening.goal) || (last.report && last.report.goal) || (last.eveningOnly && last.eveningOnly.goal));
+      if (goal) showGoal(goal);
+      return;
+    }
     if (act === 'goal-continue') {
-      save(); closeSheet(); selOfferId = null;
-      render(true);
-      ensureResultVisible();
+      save(); closeSheet(); last = null;
+      render(false);
       toast('このまま会社をそだてよう！');
       return;
     }
@@ -2279,55 +2764,29 @@ button { font-family: inherit; }
 
     if (!S) return;
 
-    if (act === 'auto-start') { startAuto(); return; }
-    if (act === 'auto-stop') {
-      stopAuto();
-      if (last) last.auto = false;
-      render(true); ensureResultVisible();
-      toast('自動を止めたよ');
+    if (act === 'choose') {
+      if (S.phase !== 'day') return;
+      var r = E.chooseDay(S, el.dataset.key);
+      if (!r || !r.ok) return;
+      last = { report: r, evening: null };
+      save();
+      render(false);
       return;
     }
-
-    switch (act) {
-      case 'pick': {
-        pickOffer(el.dataset.id);
-        break;
-      }
-      case 'open': {
-        if (auto.on) stopAuto();
-        var offers = E.getOffers(S);
-        var sel = selectedOffer(offers);
-        var rep = E.simulateDay(S, sel.id);
-        selOfferId = null;
-        last = { r: rep, auto: false };
-        save();
-        render(true);
-        ensureResultVisible();
-        if (rep.goal) showGoal(rep.goal);
-        break;
-      }
-      case 'sign': {
-        if (auto.on) { stopAuto(); if (last) last.auto = false; }
-        var rsg = E.signContract(S, el.dataset.id);
-        toast(rsg.msg);
-        if (rsg.ok) refresh();
-        break;
-      }
-      case 'job': {
-        if (auto.on) { stopAuto(); if (last) last.auto = false; }
-        var rm = E.buyJob(S, el.dataset.id);
-        toast(rm.msg);
-        if (rm.ok) refresh();
-        break;
-      }
-      case 'gear': {
-        if (auto.on) { stopAuto(); if (last) last.auto = false; }
-        var rg = E.buyGear(S, el.dataset.key);
-        toast(rg.msg);
-        if (rg.ok) refresh();
-        break;
-      }
-      default: break;
+    if (act === 'choose-evening') {
+      if (S.phase !== 'evening') return;
+      var er = E.chooseEvening(S, el.dataset.key);
+      if (!er || !er.ok) return;
+      if (last && last.report) last.evening = er;
+      else last = { report: null, eveningOnly: er };
+      save();
+      render(false);
+      return;
+    }
+    if (act === 'next-day') {
+      last = null;
+      render(false);
+      return;
     }
   }
 
