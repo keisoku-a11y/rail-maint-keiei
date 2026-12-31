@@ -140,16 +140,18 @@ button { font-family: inherit; }
   text-shadow: 0 1px 0 rgba(120, 35, 25, .3);
 }
 .btn.big.stop .big-sub { opacity: .92; }
-.auto-now {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+.now-strip {
   margin-top: 8px; padding: 7px 10px; border-radius: 13px;
   background: #eaf4fb; border: 1px solid #cfe2f1;
   font-size: 12.5px; font-weight: 800; color: #2c5f8c; line-height: 1.5; text-align: center;
   animation: autoPop .22s ease;
 }
-.auto-now .auto-ico { font-size: 14px; flex: none; }
-.auto-now b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-@keyframes autoPop { from { transform: translateY(3px); opacity: .4; } to { transform: none; opacity: 1; } }
+.now-strip.running { background: #e6f3fb; border-color: #c3ddf1; }
+.now-strip .ns-main { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.now-strip .ns-ico { font-size: 14px; flex: none; }
+.now-strip .ns-main b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.now-strip .ns-sub { font-size: 10.5px; font-weight: 700; color: #5e7e99; margin-top: 1px; line-height: 1.5; }
+@keyframes autoPop { from { transform: translateY(3px); opacity: .75; } to { transform: none; opacity: 1; } }
 
 /* ============================================================
    HUD（3つの数字だけ）
@@ -302,26 +304,7 @@ button { font-family: inherit; }
 #overlay.center #sheet { border-radius: 24px; max-height: 88%; padding-top: 16px; }
 .sheet-handle { width: 42px; height: 5px; border-radius: 3px; background: #d8d2c0; margin: 2px auto 12px; }
 
-/* --- 1日の結果 --- */
-.res { text-align: center; }
-.res-head { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
-.res-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(40, 58, 80, .18); }
-.res-day { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.35; }
-.res-wx { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #5f7285; margin-top: 2px; }
-.res-wx .illus { width: 20px; height: 20px; flex: none; }
-.res-label { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--blue-d); margin-top: 16px; }
-.res-money { font-size: clamp(38px, 12vw, 48px); font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-top: 2px; }
-.res-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-.tag { display: inline-flex; align-items: center; gap: 4px; background: #eef2f6; border: 1px solid #dbe5ec; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: #4f6072; line-height: 1.5; }
-.tag b { color: var(--navy); font-weight: 900; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.tag.warn { background: var(--amber-bg); border-color: #f1dcb4; color: #855611; }
-.res-rows { margin: 14px 0 0; background: #f3f0e4; border: 1px solid #e2ddcc; border-radius: 16px; padding: 6px 12px; text-align: left; }
-.res-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: #5c6773; border-bottom: 1px dashed #ddd7c5; }
-.res-row:last-child { border-bottom: none; }
-.res-row b { font-size: 15px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.res-row em { font-style: normal; font-size: 12px; font-weight: 800; margin-left: 3px; }
-.res-row em.up { color: var(--green); }
-.res .note { margin-top: 10px; text-align: left; }
+/* --- シート内の操作ボタン --- */
 .sheet-action { margin-top: 16px; }
 .sheet-action .btn { width: 100%; }
 
@@ -1212,7 +1195,8 @@ button { font-family: inherit; }
   var sheetState = { mode: null, report: null };
   var sheetSeq = 0;
   var toastTimer = null;
-  var auto = { on: false, timer: null, last: null, base: [] };
+  var auto = { on: false, timer: null, base: [] };
+  var last = null;     // 直前に終わった1日の結果 { r: report, auto: true/false }
   var AUTO_MS = 900;   // 自動で進めるときの1日あたりの間隔（ミリ秒）
 
   function fmt(n) { return E.fmtMoney(n); }
@@ -1266,19 +1250,6 @@ button { font-family: inherit; }
     }, 230);
   }
 
-  function animateNumber(el, target, dur) {
-    if (!el) return;
-    var start = null;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur);
-      var ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(Math.round(target * ease));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
   // ============================================================
   // 自動で進める（まとめておまかせ）
   // 買えるものが出てくるか、30日目（成績発表）まで1日ずつ進む
@@ -1292,7 +1263,7 @@ button { font-family: inherit; }
     if (!S || auto.on) return;
     auto.on = true;
     auto.base = E.affordable(S);
-    auto.last = null;
+    last = null;
     render(false);
     viewEl.scrollTop = 0;
     scheduleAuto(220);
@@ -1305,7 +1276,7 @@ button { font-family: inherit; }
     auto.timer = null;
     if (!auto.on || !S) return;
     var r = E.simulateDay(S);
-    auto.last = r;
+    last = { r: r, auto: true };
     save();
     if (r.goal) {
       stopAuto();
@@ -1347,7 +1318,7 @@ button { font-family: inherit; }
 
   function showTitleScreen() {
     stopAuto();
-    auto.last = null;
+    last = null;
     S = null;
     sheetState = { mode: null, report: null };
     $('#game').classList.add('hidden');
@@ -1357,7 +1328,7 @@ button { font-family: inherit; }
 
   function startNew() {
     stopAuto();
-    auto.last = null;
+    last = null;
     S = E.newGame();
     save();
     closeSheet();
@@ -1411,13 +1382,22 @@ button { font-family: inherit; }
     var heroAction;
     if (auto.on) {
       heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>';
-      if (auto.last) {
-        var lr = auto.last;
-        heroAction += '<div class="auto-now"><span class="auto-ico">⏩</span><span>' + lr.day + '日目の売上 <b>+' + fmt(lr.sales) + '</b>（' + lr.served + 'か所・' + lr.weather.label + '）</span></div>';
-      }
     } else {
       heroAction = '<button class="btn big hero-open" data-act="open"><span>🛠️ 作業をはじめる</span></button>' +
         '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">買えるものが出るか30日目までおまかせ</span></button>';
+    }
+
+    // 直前の1日の結果は、結果画面をひらかずにボタンの下へそのまま表示する
+    var resultHtml = '';
+    if (last) {
+      var rr = last.r;
+      var sub = '1か所あたり単価 ' + fmt(rr.ticket) + ' ／ 安全 +' + rr.repGain.toFixed(1);
+      if (rr.lost > 0) sub += ' ／ 😥 ' + rr.lost + 'か所は断ったよ（作業班をふやそう）';
+      else if (rr.served >= rr.capacity) sub += ' ／ 💪 フル稼働！';
+      resultHtml = '<div class="now-strip' + (last.auto ? ' running' : '') + '">' +
+        '<div class="ns-main"><span class="ns-ico">' + (last.auto ? '⏩' : '✅') + '</span><span>' + rr.day + '日目の売上 <b>+' + fmt(rr.sales) + '</b>（' + rr.served + 'か所・' + rr.weather.label + '）</span></div>' +
+        '<div class="ns-sub">' + sub + '</div>' +
+      '</div>';
     }
 
     var html = '';
@@ -1434,6 +1414,7 @@ button { font-family: inherit; }
         '</div>' +
       '</div>' +
       heroAction +
+      resultHtml +
       '<div class="hero-goal">' + goalText + '</div>' +
     '</section>';
 
@@ -1501,41 +1482,6 @@ button { font-family: inherit; }
   }
 
   // ============================================================
-  // 1日の結果シート
-  // ============================================================
-  function showResult(r) {
-    sheetState = { mode: 'result', report: r };
-    var w = r.weather;
-    var fullNoLost = r.lost === 0 && r.served >= r.capacity;
-    var html = '<div class="sheet-handle"></div>' +
-      '<div class="res">' +
-        '<div class="res-head">' +
-          '<div class="res-avatar">' + I.worker('') + '</div>' +
-          '<div>' +
-            '<div class="res-day">' + r.day + '日目の作業、おつかれさま！</div>' +
-            '<div class="res-wx">' + I.weather(r.weatherKey) + '<span>' + w.label + '・' + w.note + '</span></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="res-label">今日の売上</div>' +
-        '<div class="res-money" id="res-money">0万円</div>' +
-        '<div class="res-tags">' +
-          '<span class="tag">🛠️ 作業した現場 <b>' + r.served + 'か所</b></span>' +
-          (r.lost > 0 ? '<span class="tag warn">😥 断った依頼 ' + r.lost + 'か所</span>' : '') +
-          (fullNoLost ? '<span class="tag">💪 フル稼働！</span>' : '') +
-        '</div>' +
-        '<div class="res-rows">' +
-          '<div class="res-row"><span>1か所あたり単価</span><b>' + fmt(r.ticket) + '</b></div>' +
-          '<div class="res-row"><span>安全</span><b>★' + E.starText(r.repAfter) + '<em class="up">+' + r.repGain.toFixed(1) + '</em></b></div>' +
-          '<div class="res-row"><span>所持金</span><b>' + fmt(r.moneyAfter) + '</b></div>' +
-        '</div>' +
-        (r.lost > 0 ? '<div class="note warn">💡 作業班が足りず、断った依頼があるよ。下の「作業班をふやす」で、もっと現場を回れるようにしよう！</div>' : '') +
-        '<div class="sheet-action"><button class="btn big" data-act="result-next"><span>' + (r.goal ? '🏆 30日間の成績を見る' : 'つぎの日へ ▶') + '</span></button></div>' +
-      '</div>';
-    openSheet(html, false);
-    animateNumber($('#res-money'), r.sales, 650);
-  }
-
-  // ============================================================
   // 30日目の成績発表シート
   // ============================================================
   function showGoal(g) {
@@ -1574,7 +1520,7 @@ button { font-family: inherit; }
     var html = '<div class="sheet-handle"></div>' +
       '<div class="howto-title">📖 あそびかた</div>' +
       '<ul class="howto-list">' +
-        '<li><span class="num">1</span><div><b>「🛠️ 作業をはじめる」</b>をタップすると1日の仕事スタート。鉄道会社から届いた依頼をこなして、売上が会社に入るよ。</div></li>' +
+        '<li><span class="num">1</span><div><b>「🛠️ 作業をはじめる」</b>をタップすると1日の仕事スタート。売上はボタンの下にすぐ表示されて、そのままつぎの日も作業できるよ。</div></li>' +
         '<li><span class="num">2</span><div>売上で<b>工事メニュー</b>や<b>会社のグレードアップ</b>を買おう。単価・安全・作業班が増えて、もっと売上が伸びる！</div></li>' +
         '<li><span class="num">3</span><div>会社の<b>安全（★）</b>が上がると、毎日届く依頼が増えるよ。安全は作業・工事メニュー・安全教育でアップ。</div></li>' +
         '<li><span class="num">4</span><div>忙しいときは<b>「⏩ 自動で進める」</b>が便利。買えるメニューが出てくるか30日目まで、まとめて進めてくれるよ。<b>「⏹ 自動を止める」</b>でいつでも止められる。</div></li>' +
@@ -1611,7 +1557,7 @@ button { font-family: inherit; }
       var sv = loadSave();
       if (!sv) { renderTitle(); return; }
       stopAuto();
-      auto.last = null;
+      last = null;
       S = sv;
       if (!S.today || S.today.day !== S.day) E.prepareDay(S);
       showGame();
@@ -1632,34 +1578,27 @@ button { font-family: inherit; }
     if (!S) return;
 
     if (act === 'auto-start') { startAuto(); return; }
-    if (act === 'auto-stop') { stopAuto(); auto.last = null; render(true); toast('自動を止めたよ'); return; }
+    if (act === 'auto-stop') { stopAuto(); render(true); toast('自動を止めたよ'); return; }
 
     switch (act) {
       case 'open': {
         if (auto.on) stopAuto();
         var rep = E.simulateDay(S);
-        showResult(rep);
-        break;
-      }
-      case 'result-next': {
-        var r = sheetState.report;
-        if (!r) { closeSheet(); break; }
-        if (r.goal) { showGoal(r.goal); break; }
+        last = { r: rep, auto: false };
         save();
-        closeSheet();
-        render(false);
-        viewEl.scrollTop = 0;
+        render(true);
+        if (rep.goal) showGoal(rep.goal);
         break;
       }
       case 'job': {
-        if (auto.on) { stopAuto(); auto.last = null; }
+        if (auto.on) stopAuto();
         var rm = E.buyJob(S, el.dataset.id);
         toast(rm.msg);
         if (rm.ok) refresh();
         break;
       }
       case 'gear': {
-        if (auto.on) { stopAuto(); auto.last = null; }
+        if (auto.on) stopAuto();
         var rs = E.buyGear(S, el.dataset.key);
         toast(rs.msg);
         if (rs.ok) refresh();
