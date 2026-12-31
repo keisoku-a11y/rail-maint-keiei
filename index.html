@@ -125,6 +125,31 @@ button { font-family: inherit; }
 }
 .btn.big:active { transform: translateY(3px); box-shadow: 0 2px 0 #b07c10; }
 .btn .big-sub { font-size: 10.5px; font-weight: 700; opacity: .82; letter-spacing: .02em; }
+.btn.auto {
+  display: flex; flex-direction: column; gap: 0; width: 100%; min-height: 50px; margin-top: 8px;
+  font-size: 15px; border-radius: 16px; letter-spacing: .04em;
+  background: linear-gradient(180deg, #5b9bd0 0%, #3a77ad 100%); color: #fff;
+  box-shadow: 0 4px 0 #285a87, 0 7px 14px rgba(40, 90, 140, .22);
+  text-shadow: 0 1px 0 rgba(20, 55, 90, .3);
+}
+.btn.auto:active { transform: translateY(2px); box-shadow: 0 2px 0 #285a87; }
+.btn .auto-sub { font-size: 10px; font-weight: 700; opacity: .92; letter-spacing: .01em; text-shadow: none; }
+.btn.big.stop {
+  background: linear-gradient(180deg, #ec8a78 0%, #d45847 100%);
+  color: #fff; box-shadow: 0 5px 0 #a63c2f, 0 10px 22px rgba(170, 70, 55, .28);
+  text-shadow: 0 1px 0 rgba(120, 35, 25, .3);
+}
+.btn.big.stop .big-sub { opacity: .92; }
+.auto-now {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 8px; padding: 7px 10px; border-radius: 13px;
+  background: #eaf4fb; border: 1px solid #cfe2f1;
+  font-size: 12.5px; font-weight: 800; color: #2c5f8c; line-height: 1.5; text-align: center;
+  animation: autoPop .22s ease;
+}
+.auto-now .auto-ico { font-size: 14px; flex: none; }
+.auto-now b { color: #b06f0a; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+@keyframes autoPop { from { transform: translateY(3px); opacity: .4; } to { transform: none; opacity: 1; } }
 
 /* ============================================================
    HUD（3つの数字だけ）
@@ -643,6 +668,19 @@ button { font-family: inherit; }
     return report;
   }
 
+  // ---------- いま買えるもの（工事メニュー・グレードアップ）の一覧 ----------
+  function affordable(s) {
+    const list = [];
+    JOBS.forEach(function (j) {
+      if (!s.jobs[j.id] && s.money >= j.cost) list.push('job:' + j.id);
+    });
+    GEAR.forEach(function (g) {
+      const c = gearCost(s, g.id);
+      if (c !== null && s.money >= c) list.push('gear:' + g.id);
+    });
+    return list;
+  }
+
   // 金額は「万円」で表示する
   function fmtMoney(n) {
     const v = Math.round(n);
@@ -654,6 +692,7 @@ button { font-family: inherit; }
     WEATHERS: WEATHERS, RANKS: RANKS,
     newGame: newGame, prepareDay: prepareDay, calc: calc,
     buyJob: buyJob, buyGear: buyGear, gearCost: gearCost,
+    affordable: affordable,
     simulateDay: simulateDay, rankFor: rankFor,
     starsOf: starsOf, starText: starText,
     round1: round1, clamp: clamp, fmtMoney: fmtMoney
@@ -1173,6 +1212,8 @@ button { font-family: inherit; }
   var sheetState = { mode: null, report: null };
   var sheetSeq = 0;
   var toastTimer = null;
+  var auto = { on: false, timer: null, last: null, base: [] };
+  var AUTO_MS = 900;   // 自動で進めるときの1日あたりの間隔（ミリ秒）
 
   function fmt(n) { return E.fmtMoney(n); }
 
@@ -1239,6 +1280,52 @@ button { font-family: inherit; }
   }
 
   // ============================================================
+  // 自動で進める（まとめておまかせ）
+  // 買えるものが出てくるか、30日目（成績発表）まで1日ずつ進む
+  // ============================================================
+  function stopAuto() {
+    auto.on = false;
+    clearTimeout(auto.timer);
+    auto.timer = null;
+  }
+  function startAuto() {
+    if (!S || auto.on) return;
+    auto.on = true;
+    auto.base = E.affordable(S);
+    auto.last = null;
+    render(false);
+    viewEl.scrollTop = 0;
+    scheduleAuto(220);
+  }
+  function scheduleAuto(ms) {
+    clearTimeout(auto.timer);
+    auto.timer = setTimeout(autoStep, ms);
+  }
+  function autoStep() {
+    auto.timer = null;
+    if (!auto.on || !S) return;
+    var r = E.simulateDay(S);
+    auto.last = r;
+    save();
+    if (r.goal) {
+      stopAuto();
+      render(true);
+      showGoal(r.goal);
+      return;
+    }
+    // 始めたときには買えなかった「新しい買い物」ができるようになったら止まる
+    var fresh = E.affordable(S).filter(function (id) { return auto.base.indexOf(id) < 0; });
+    if (fresh.length) {
+      stopAuto();
+      render(true);
+      toast('✨ 買い物できるようになったよ！');
+      return;
+    }
+    render(true);
+    scheduleAuto(AUTO_MS);
+  }
+
+  // ============================================================
   // タイトル画面
   // ============================================================
   function renderTitle() {
@@ -1259,6 +1346,8 @@ button { font-family: inherit; }
   }
 
   function showTitleScreen() {
+    stopAuto();
+    auto.last = null;
     S = null;
     sheetState = { mode: null, report: null };
     $('#game').classList.add('hidden');
@@ -1267,6 +1356,8 @@ button { font-family: inherit; }
   }
 
   function startNew() {
+    stopAuto();
+    auto.last = null;
     S = E.newGame();
     save();
     closeSheet();
@@ -1316,6 +1407,19 @@ button { font-family: inherit; }
       ? '🎉 ランクはっぴょうは終わったよ。このまま会社をそだて続けよう！'
       : '🎯 30日目にランクはっぴょう！（あと' + remaining + '日）';
 
+    // ヒーローの操作（ふだんは「作業をはじめる」＋「自動で進める」）
+    var heroAction;
+    if (auto.on) {
+      heroAction = '<button class="btn big stop hero-open" data-act="auto-stop"><span>⏹ 自動を止める</span><span class="big-sub">自動で進めています…</span></button>';
+      if (auto.last) {
+        var lr = auto.last;
+        heroAction += '<div class="auto-now"><span class="auto-ico">⏩</span><span>' + lr.day + '日目の売上 <b>+' + fmt(lr.sales) + '</b>（' + lr.served + 'か所・' + lr.weather.label + '）</span></div>';
+      }
+    } else {
+      heroAction = '<button class="btn big hero-open" data-act="open"><span>🛠️ 作業をはじめる</span></button>' +
+        '<button class="btn auto hero-auto" data-act="auto-start"><span>⏩ 自動で進める</span><span class="auto-sub">買えるものが出るか30日目までおまかせ</span></button>';
+    }
+
     var html = '';
 
     // --- ヒーロー ---
@@ -1329,7 +1433,7 @@ button { font-family: inherit; }
           (m.full ? '<div class="bubble-warn">😥 作業班が足りず ' + (Math.round(m.potential) - m.capacity) + 'か所ほど断りそう…</div>' : '') +
         '</div>' +
       '</div>' +
-      '<button class="btn big hero-open" data-act="open"><span>🛠️ 作業をはじめる</span></button>' +
+      heroAction +
       '<div class="hero-goal">' + goalText + '</div>' +
     '</section>';
 
@@ -1473,7 +1577,8 @@ button { font-family: inherit; }
         '<li><span class="num">1</span><div><b>「🛠️ 作業をはじめる」</b>をタップすると1日の仕事スタート。鉄道会社から届いた依頼をこなして、売上が会社に入るよ。</div></li>' +
         '<li><span class="num">2</span><div>売上で<b>工事メニュー</b>や<b>会社のグレードアップ</b>を買おう。単価・安全・作業班が増えて、もっと売上が伸びる！</div></li>' +
         '<li><span class="num">3</span><div>会社の<b>安全（★）</b>が上がると、毎日届く依頼が増えるよ。安全は作業・工事メニュー・安全教育でアップ。</div></li>' +
-        '<li><span class="num">4</span><div><b>30日目</b>に「30日間の売上」でランクはっぴょう！ その後もエンドレスで続けられるよ。</div></li>' +
+        '<li><span class="num">4</span><div>忙しいときは<b>「⏩ 自動で進める」</b>が便利。買えるメニューが出てくるか30日目まで、まとめて進めてくれるよ。<b>「⏹ 自動を止める」</b>でいつでも止められる。</div></li>' +
+        '<li><span class="num">5</span><div><b>30日目</b>に「30日間の売上」でランクはっぴょう！ その後もエンドレスで続けられるよ。</div></li>' +
       '</ul>' +
       '<div class="howto-ranks">' + ranks + '</div>' +
       '<div class="sheet-action"><button class="btn big" data-act="close-sheet"><span>とじる</span></button></div>';
@@ -1505,6 +1610,8 @@ button { font-family: inherit; }
     if (act === 'title-continue') {
       var sv = loadSave();
       if (!sv) { renderTitle(); return; }
+      stopAuto();
+      auto.last = null;
       S = sv;
       if (!S.today || S.today.day !== S.day) E.prepareDay(S);
       showGame();
@@ -1524,8 +1631,12 @@ button { font-family: inherit; }
 
     if (!S) return;
 
+    if (act === 'auto-start') { startAuto(); return; }
+    if (act === 'auto-stop') { stopAuto(); auto.last = null; render(true); toast('自動を止めたよ'); return; }
+
     switch (act) {
       case 'open': {
+        if (auto.on) stopAuto();
         var rep = E.simulateDay(S);
         showResult(rep);
         break;
@@ -1541,12 +1652,14 @@ button { font-family: inherit; }
         break;
       }
       case 'job': {
+        if (auto.on) { stopAuto(); auto.last = null; }
         var rm = E.buyJob(S, el.dataset.id);
         toast(rm.msg);
         if (rm.ok) refresh();
         break;
       }
       case 'gear': {
+        if (auto.on) { stopAuto(); auto.last = null; }
         var rs = E.buyGear(S, el.dataset.key);
         toast(rs.msg);
         if (rs.ok) refresh();
